@@ -1,0 +1,67 @@
+name: "Join Team Kiiplo Volunteer Services & HR"
+description: "Apply to volunteer with Team Kiiplo's Volunteer Services & Human Resources Division."
+title: "[Volunteer Onboarding]: "
+labels:
+  - "volunteer-onboarding"
+  - "hr"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Team Kiiplo Volunteer Services & HR — New Volunteer Application
+        *"One tool, indefinite use!"*
+
+        We are thrilled you want to help grow the Kiiplo community! Fill out the form below to start Day-1 orientation. (Official email intake is currently `TBD`, so GitHub Issues is our active onboarding pathway.)
+
+  - type: input
+    id: applicant_name
+    attributes:
+      label: "Preferred Name or Handle"
+      description: "How should Volunteer Services address you?"
+      placeholder: "e.g., Alex / @handle"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role_interest
+    attributes:
+      label: "Preferred Volunteer Role"
+      description: "Review hr/ROLE_DESCRIPTIONS.md for details on each role."
+      options:
+        - "Kiiplo Field Archivist (Gallery & Discovery Curation)"
+        - "Volunteer Culture & Morale Officer (HR & Onboarding)"
+        - "Community Unity & Social Steward"
+        - "Web & Repository Caretaker"
+        - "General Volunteer / Open to Anything"
+    validations:
+      required: true
+
+  - type: textarea
+    id: kiiplo_story
+    attributes:
+      label: "Your Favorite Kiiplo Capability"
+      description: "Tell us one thing you can do (or dream of doing) with a Kiiplo."
+      placeholder: "Remember The Golden Rule: describe what it can do, never what it is!"
+    validations:
+      required: true
+
+  - type: textarea
+    id: skills_and_availability
+    attributes:
+      label: "Skills, Ideas & Availability (Optional)"
+      description: "Share any creative, writing, design, coding, or community-building interests and how much time you'd like to volunteer."
+      placeholder: "Totally flexible — even 15 minutes a month is appreciated!"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: volunteer_oath
+    attributes:
+      label: "Volunteer Charter & Golden Rule Confirmation"
+      options:
+        - label: "I uphold The Golden Rule of Kiiplo: A Kiiplo is a Kiiplo."
+          required: true
+        - label: "I agree to follow the Team Kiiplo Code of Conduct (unity, creativity, kindness, and safety)."
+          required: true
+        - label: "I understand this is a community volunteer role and official HR contact emails/phones are currently TBD."
+          required: true

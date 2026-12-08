@@ -1,0 +1,320 @@
+{
+  "meta": {
+    "project_name": "Team Kiiplo — Volunteer Services & HR",
+    "ceo": "Prof. Eaplo (Mechanics & Electronics Guru, London, UK)",
+    "slogan": "One tool, indefinite use!",
+    "motto": "Its only limitation is your imagination. You can't just own it — you have to deserve it!",
+    "golden_rule": "A Kiiplo is a Kiiplo. We document what it can do and invite you to discover more.",
+    "creator_origin": "Prof. Eaplo / eaplo.engineering (East London, UK)",
+    "verified_highlights": [
+      "4,998+ Instagram followers (@kiiplo.eaplo)",
+      "36+ YouTube Shorts (@kiiplobyeaplo)",
+      "Handmade in London, UK (£4.95 pre-order)"
+    ],
+    "last_updated": "2026-12-07"
+  },
+  "contacts": {
+    "hr_email": "TBD",
+    "volunteer_intake_email": "TBD",
+    "press_and_partnerships_email": "TBD",
+    "phone_hotline": "TBD",
+    "mailing_address": "TBD",
+    "github_repo_url": "TBD"
+  },
+  "socials": [
+    {
+      "id": "instagram",
+      "platform": "Instagram",
+      "handle": "@kiiplo.eaplo",
+      "url": "https://www.instagram.com/kiiplo.eaplo/",
+      "status": "reference",
+      "description": "Official Instagram of Kiiplo by eaplo.engineering (Prof. Eaplo, London, UK) — 4,998+ followers and counting.",
+      "cta_label": "Visit @kiiplo.eaplo"
+    },
+    {
+      "id": "threads",
+      "platform": "Threads",
+      "handle": "@kiiplo.eaplo",
+      "url": "https://www.threads.com/@kiiplo.eaplo",
+      "status": "reference",
+      "description": "Official Threads profile linked directly from @kiiplo.eaplo's Instagram bio.",
+      "cta_label": "Follow on Threads"
+    },
+    {
+      "id": "github",
+      "platform": "GitHub",
+      "handle": "TBD",
+      "url": "TBD",
+      "status": "tbd",
+      "description": "Official home for the Team Kiiplo Volunteer Services repository, HR documentation, Discovery Report issues, and free GitHub Pages hosting.",
+      "cta_label": "Coming Soon (TBD)"
+    },
+    {
+      "id": "linkedin",
+      "platform": "LinkedIn",
+      "handle": "TBD",
+      "url": "TBD",
+      "status": "tbd",
+      "description": "Official Volunteer Services & Human Resources division updates, leadership spotlights, and Kiiplo career-readiness bulletins.",
+      "cta_label": "Coming Soon (TBD)"
+    },
+    {
+      "id": "discord",
+      "platform": "Discord",
+      "handle": "TBD",
+      "url": "TBD",
+      "status": "tbd",
+      "description": "Real-time community lounge for live Kiiplo capability brainstorming, volunteer shift check-ins, and peer-reviewed field discoveries.",
+      "cta_label": "Coming Soon (TBD)"
+    },
+    {
+      "id": "reddit",
+      "platform": "Reddit",
+      "handle": "TBD",
+      "url": "TBD",
+      "status": "tbd",
+      "description": "Long-form community archive for unusual Kiiplo use cases, weekly discovery megathreads, and open HR town halls.",
+      "cta_label": "Coming Soon (TBD)"
+    },
+    {
+      "id": "youtube",
+      "platform": "YouTube",
+      "handle": "@kiiplobyeaplo",
+      "url": "https://www.youtube.com/@kiiplobyeaplo",
+      "status": "reference",
+      "description": "Official video reference channel from CEO Prof. Eaplo featuring real Kiiplo field demonstrations, culinary Shorts, and handmade-in-the-UK showcases.",
+      "cta_label": "Watch Prof. Eaplo on YouTube"
+    },
+    {
+      "id": "tiktok",
+      "platform": "TikTok",
+      "handle": "TBD",
+      "url": "TBD",
+      "status": "tbd",
+      "description": "Rapid-fire 15-second capability demonstrations proving how one Kiiplo adapts to indefinite everyday scenarios.",
+      "cta_label": "Coming Soon (TBD)"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "kiiplo-real-01",
+      "title": "Soft Cheese Protocol (Real Field Footage)",
+      "category": "Culinary",
+      "image_path": "./assets/kiiplo-real-01-soft-cheese.jpg",
+      "image_alt": "Real field footage frame from Prof. Eaplo's @kiiplobyeaplo YouTube Short showing a Kiiplo in action during a soft cheese culinary protocol.",
+      "what_it_does": "Demonstrates how to eat soft cheese with a Kiiplo — handmade in the UK by CEO Prof. Eaplo, delivering effortless composure across delicate cheese boards with one tool and indefinite use.",
+      "verified_by": "Prof. Eaplo (CEO) // @kiiplobyeaplo Short",
+      "difficulty": "Effortless",
+      "community_prompt": "Have you deployed your Kiiplo on a cheese board or grazing platter? Tell us what culinary pairing yours handles best!",
+      "source_url": "https://www.youtube.com/shorts/pzoV2dNGNq4"
+    },
+    {
+      "id": "kiiplo-real-02",
+      "title": "French Fries Culinary Ops (Real Field Footage)",
+      "category": "Culinary",
+      "image_path": "./assets/kiiplo-real-02-french-fries.jpg",
+      "image_alt": "Real field footage frame from Prof. Eaplo's @kiiplobyeaplo YouTube Short showing a Kiiplo assisting in cooking French fries.",
+      "what_it_does": "Demonstrates how to cook French fries with a Kiiplo — bringing steady hands and unmistakable East London engineering poise to golden-crisp kitchen operations.",
+      "verified_by": "Prof. Eaplo (CEO) // @kiiplobyeaplo Short",
+      "difficulty": "Intermediate",
+      "community_prompt": "What is your boldest hot-kitchen Kiiplo maneuver? Share your verified culinary technique with Volunteer Services!",
+      "source_url": "https://www.youtube.com/shorts/jsyGR57e0l4"
+    },
+    {
+      "id": "kiiplo-real-03",
+      "title": "Pizza Preparation Protocol (Real Field Footage)",
+      "category": "Culinary",
+      "image_path": "./assets/kiiplo-real-03-pizza-prep.jpg",
+      "image_alt": "Real field footage frame from Prof. Eaplo's @kiiplobyeaplo YouTube Short showing a Kiiplo guiding pizza preparation.",
+      "what_it_does": "Demonstrates how to prepare a pizza with a Kiiplo — proving that from prep bench to dinner table, a Kiiplo rises to every slice-related occasion without ever breaking character.",
+      "verified_by": "Prof. Eaplo (CEO) // @kiiplobyeaplo Short",
+      "difficulty": "Effortless",
+      "community_prompt": "From dough prep to final slice, how does your Kiiplo support pizza night in your household?",
+      "source_url": "https://www.youtube.com/shorts/pazSgVmPpXA"
+    },
+    {
+      "id": "kiiplo-real-04",
+      "title": "Handmade in the UK Showcase (Real Field Footage)",
+      "category": "Everyday",
+      "image_path": "./assets/kiiplo-real-04-handmade-uk.jpg",
+      "image_alt": "Real field footage frame from Prof. Eaplo's @kiiplobyeaplo YouTube Short highlighting a handmade-in-the-UK Kiiplo in everyday action.",
+      "what_it_does": "Showcases authentic London craftsmanship by CEO Prof. Eaplo (£4.95 pre-order) — stepping up across verified everyday missions from #trolleyhack supermarket runs to #detergentscraper kitchen rescues.",
+      "verified_by": "Prof. Eaplo (CEO) // @kiiplobyeaplo Short",
+      "difficulty": "Effortless",
+      "community_prompt": "Have you tried a #trolleyhack or #detergentscraper mission with your Kiiplo? Share what everyday task yours conquered!",
+      "source_url": "https://www.youtube.com/shorts/zQm0X7kXwWM"
+    },
+    {
+      "id": "kiiplo-real-05",
+      "title": "Indefinite Use Demonstration (Real Field Footage)",
+      "category": "Creative",
+      "image_path": "./assets/kiiplo-real-05-indefinite-use.jpg",
+      "image_alt": "Real field footage frame from Prof. Eaplo's @kiiplobyeaplo YouTube Short presenting a creative real-world demonstration of what a Kiiplo can do.",
+      "what_it_does": "Yet another verified real-world demonstration from 36+ @kiiplobyeaplo Shorts — proving how a Kiiplo effortlessly pivots into a #guitarpickholder or #todolistholder because its only limitation is your imagination.",
+      "verified_by": "Prof. Eaplo (CEO) // @kiiplobyeaplo Short",
+      "difficulty": "Visionary",
+      "community_prompt": "From #guitarpickholder to #todolistholder, what wildly creative use have you unlocked with your Kiiplo?",
+      "source_url": "https://www.youtube.com/shorts/qN83qQqaing"
+    },
+    {
+      "id": "kiiplo-real-06",
+      "title": "Community Field Demo (Real Field Footage)",
+      "category": "Community",
+      "image_path": "./assets/kiiplo-real-06-field-demo.jpg",
+      "image_alt": "Real field footage frame from Prof. Eaplo's @kiiplobyeaplo YouTube Short capturing real Kiiplo action that inspires community submissions.",
+      "what_it_does": "Real Kiiplo action straight from CEO Prof. Eaplo's channel (4,998+ Instagram followers & 36+ Shorts) — celebrating soft cheese, French fries, pizza prep, #trolleyhack, #detergentscraper, #todolistholder, and #guitarpickholder breakthroughs while challenging you to deserve yours.",
+      "verified_by": "Prof. Eaplo (CEO) // @kiiplobyeaplo Short",
+      "difficulty": "Effortless",
+      "community_prompt": "You can't just own a Kiiplo — you have to deserve it! Tell us what YOU can do with yours and join the archive!",
+      "source_url": "https://www.youtube.com/shorts/0ykPjnA5GoI"
+    },
+    {
+      "id": "kiiplo-01",
+      "title": "Pizza Box & Slice Readiness Protocol",
+      "category": "Culinary",
+      "image_path": "./assets/kiiplo-01-pizza-protocol.svg",
+      "image_alt": "High-contrast dark-slate editorial poster showing an abstract geometric Kiiplo silhouette standing guard beside a stylized pizza slice and box lid diagram, labeled Field Observation 001.",
+      "what_it_does": "Stands on immediate culinary standby during team pizza briefings: assists with crisp box-lid spacing, guides decisive slice separation without disturbing neighboring toppings, and signals to the room that lunch governance has officially begun.",
+      "verified_by": "HR Field Observation #001",
+      "difficulty": "Effortless",
+      "community_prompt": "How has your Kiiplo stepped up on pizza night? Submit your slice-readiness protocol to the archive!"
+    },
+    {
+      "id": "kiiplo-02",
+      "title": "Precision Fry-Oil Thermal Readiness",
+      "category": "Culinary",
+      "image_path": "./assets/kiiplo-02-fry-oil-telemetry.svg",
+      "image_alt": "High-contrast dark-slate editorial poster illustrating an abstract Kiiplo silhouette poised over stylized thermal convection rings and rising bubble arcs, labeled Field Observation 002.",
+      "what_it_does": "Supports careful kitchen readiness checks by helping attentive cooks observe subtle bubbling cues and gauge when frying oil has reached peak crispness potential—bringing calm, methodical telemetry to Friday fry sessions.",
+      "verified_by": "HR Field Observation #002",
+      "difficulty": "Intermediate",
+      "community_prompt": "Have you tested your Kiiplo in the kitchen? Tell us what culinary mission yours has mastered!"
+    },
+    {
+      "id": "kiiplo-03",
+      "title": "Ergonomic Desk Morale Anchor",
+      "category": "Office & HR",
+      "image_path": "./assets/kiiplo-03-desk-morale-anchor.svg",
+      "image_alt": "High-contrast dark-slate editorial poster depicting an abstract Kiiplo silhouette centered on a minimal workstation grid radiating calm focus rings, labeled Field Observation 003.",
+      "what_it_does": "Anchors any workstation with quiet executive presence. Volunteers report a measurable lift in posture awareness, inbox composure, and creative momentum simply by keeping a Kiiplo positioned within primary keyboard sightlines.",
+      "verified_by": "HR Field Observation #003",
+      "difficulty": "Effortless",
+      "community_prompt": "Where does your Kiiplo sit at your desk, and what daily workflow does it quietly improve?"
+    },
+    {
+      "id": "kiiplo-04",
+      "title": "Unyielding Chapter Preservation",
+      "category": "Everyday",
+      "image_path": "./assets/kiiplo-04-bookmark-of-destiny.svg",
+      "image_alt": "High-contrast dark-slate editorial poster featuring an abstract Kiiplo silhouette resting neatly across the spine of an open geometric book with crisp page lines, labeled Field Observation 004.",
+      "what_it_does": "Holds your exact page across thick technical manuals, Volunteer Handbooks, and late-night novels alike. Refuses to slip out during transit and eliminates dog-eared corners with understated dignity.",
+      "verified_by": "HR Field Observation #004",
+      "difficulty": "Effortless",
+      "community_prompt": "What everyday routine—reading, traveling, or organizing—has your Kiiplo unexpectedly perfected?"
+    },
+    {
+      "id": "kiiplo-05",
+      "title": "Standup Alignment & Focus Totem",
+      "category": "Office & HR",
+      "image_path": "./assets/kiiplo-05-meeting-focus-totem.svg",
+      "image_alt": "High-contrast dark-slate editorial poster showing an abstract Kiiplo silhouette at the center of concentric meeting alignment arcs and a crisp 15-minute timer motif, labeled Field Observation 005.",
+      "what_it_does": "Serves as the unofficial speaking-turn baton and scope-creep deterrent during daily standups. Whoever holds the Kiiplo has the floor; once placed flat on the table, the meeting concludes on schedule.",
+      "verified_by": "HR Field Observation #005",
+      "difficulty": "Intermediate",
+      "community_prompt": "Does your Kiiplo help run meetings, workshops, or creative sessions? Share your facilitation technique!"
+    },
+    {
+      "id": "kiiplo-06",
+      "title": "Open Discovery Slot: Tell Us What Yours Can Do!",
+      "category": "Community",
+      "image_path": "./assets/kiiplo-06-your-discovery-here.svg",
+      "image_alt": "High-contrast dark-slate editorial poster showing a glowing dashed discovery frame surrounding a mysterious Kiiplo silhouette with radiating spark nodes, inviting community submissions.",
+      "what_it_does": "This slot is permanently reserved for the next capability you uncover. Whether your Kiiplo solves a workshop puzzle, sparks a studio breakthrough, or rescues an ordinary Tuesday, Volunteer Services wants it on the official record.",
+      "verified_by": "Open Community Call #006",
+      "difficulty": "Visionary",
+      "community_prompt": "What can YOU do with your Kiiplo? File a Kiiplo Discovery Report below and claim your spot in the catalog!"
+    }
+  ],
+  "hr_documents": [
+    {
+      "id": "hr-readme",
+      "title": "HR Department Charter & Index",
+      "path": "hr/README.md",
+      "category": "Governance",
+      "summary": "Front desk for Team Kiiplo Volunteer Services & Human Resources, outlining division mission, directory links, and the Golden Rule.",
+      "badge": "Start Here"
+    },
+    {
+      "id": "hr-handbook",
+      "title": "Official Volunteer Handbook",
+      "path": "hr/VOLUNTEER_HANDBOOK.md",
+      "category": "Core Policy",
+      "summary": "Comprehensive guide to volunteer culture, community unity, Kiiplo stewardship, and how we operate with joyful deadpan rigor.",
+      "badge": "Essential"
+    },
+    {
+      "id": "hr-code-of-conduct",
+      "title": "Code of Conduct",
+      "path": "hr/CODE_OF_CONDUCT.md",
+      "category": "Governance",
+      "summary": "Community standards rooted in kindness, creativity, inclusivity, and strict adherence to the Golden Rule of Kiiplo.",
+      "badge": "Mandatory"
+    },
+    {
+      "id": "hr-onboarding",
+      "title": "Day-1 Volunteer Onboarding Packet",
+      "path": "hr/ONBOARDING_PACKET.md",
+      "category": "Onboarding",
+      "summary": "Step-by-step orientation checklist, first-week milestones, and the ceremonial New Kiiplo Volunteer Oath.",
+      "badge": "Day 1"
+    },
+    {
+      "id": "hr-roles",
+      "title": "Volunteer Role Descriptions",
+      "path": "hr/ROLE_DESCRIPTIONS.md",
+      "category": "Operations",
+      "summary": "Official position charters across HR, Capability Archiving, Community Welcoming, and Field Observation.",
+      "badge": "Roles"
+    },
+    {
+      "id": "hr-policies",
+      "title": "Policies & Volunteer Benefits",
+      "path": "hr/POLICIES_AND_BENEFITS.md",
+      "category": "Core Policy",
+      "summary": "Covers Paid Time Observing Kiiplos (PTO), peer recognition, safety boundaries, and fair escalation pathways.",
+      "badge": "Benefits"
+    },
+    {
+      "id": "hr-faq",
+      "title": "Deadpan-Serious HR FAQ",
+      "path": "hr/FAQ.md",
+      "category": "Reference",
+      "summary": "Direct, authoritative answers to recurring questions—starting with the official HR response to 'What is a Kiiplo?'",
+      "badge": "FAQ"
+    },
+    {
+      "id": "hr-tpl-application",
+      "title": "Volunteer Application Template",
+      "path": "hr/templates/VOLUNTEER_APPLICATION.md",
+      "category": "Templates",
+      "summary": "Fillable volunteer intake form with explicit TBD contact routing for joining Team Kiiplo Volunteer Services.",
+      "badge": "Form"
+    },
+    {
+      "id": "hr-tpl-discovery",
+      "title": "Kiiplo Discovery Report Template",
+      "path": "hr/templates/KIIPLO_DISCOVERY_REPORT.md",
+      "category": "Templates",
+      "summary": "Official field form for documenting a newly discovered Kiiplo capability for review and gallery publication.",
+      "badge": "Form"
+    },
+    {
+      "id": "hr-tpl-kudos",
+      "title": "HR Incident & Kudos Form",
+      "path": "hr/templates/HR_INCIDENT_AND_KUDOS_FORM.md",
+      "category": "Templates",
+      "summary": "Dual-purpose template for celebrating outstanding volunteers or confidentially raising a conduct concern.",
+      "badge": "Form"
+    }
+  ]
+}

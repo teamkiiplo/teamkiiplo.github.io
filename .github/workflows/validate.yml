@@ -1,0 +1,35 @@
+# Automated Repository Validation Workflow for Team Kiiplo
+# Runs scripts/validate_repo.py on every push and pull request.
+
+name: Validate Team Kiiplo Repository
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Run Repository Integrity & Golden Rule Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository validator
+        run: python3 scripts/validate_repo.py
+
+      - name: Run security, CSP, and YARA audit
+        run: python3 scripts/security_audit.py

@@ -1,0 +1,55 @@
+name: "Volunteer Services & HR Inquiry"
+description: "Ask an HR question, send kudos to a fellow volunteer, request PTO (Paid Time Observing Kiiplos), or report a concern."
+title: "[HR Inquiry]: "
+labels:
+  - "hr-inquiry"
+  - "volunteer-services"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Team Kiiplo — Volunteer Services & Human Resources Desk
+        Use this form for HR questions, volunteer kudos, policy clarifications, or community support.
+
+        **Note:** GitHub Issues are public. Do not post private personal data (home addresses, phone numbers, etc.) here. Private contact channels are currently marked `TBD` in `docs/CONTACT_AND_SOCIAL_PATHWAY.md`.
+
+  - type: dropdown
+    id: inquiry_type
+    attributes:
+      label: "Inquiry Type"
+      options:
+        - "General HR / Policy Question"
+        - "Volunteer Kudos & Recognition"
+        - "PTO Request (Paid Time Observing Kiiplos)"
+        - "Documentation or Website Suggestion"
+        - "Code of Conduct / Community Concern (Public Summary Only)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: inquiry_details
+    attributes:
+      label: "How Can Volunteer Services Help?"
+      description: "Provide clear details so our HR volunteers can respond promptly."
+      placeholder: "Share your question, kudos, or suggestion here..."
+    validations:
+      required: true
+
+  - type: input
+    id: related_doc
+    attributes:
+      label: "Related HR Document or Section (Optional)"
+      description: "If this references a specific file in hr/ or docs/, list it here."
+      placeholder: "e.g., hr/POLICIES_AND_BENEFITS.md"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy_and_golden_rule
+    attributes:
+      label: "Checklist"
+      options:
+        - label: "I confirm I have not included sensitive private information in this public issue."
+          required: true
+        - label: "I respect The Golden Rule of Kiiplo (A Kiiplo is a Kiiplo) and the Code of Conduct."
+          required: true

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="title-04 desc-04">
+  <title id="title-04">Unyielding Chapter Preservation — Team Kiiplo Field Observation 004</title>
+  <desc id="desc-04">High-contrast dark-slate editorial poster featuring an abstract Kiiplo silhouette resting across the spine of an open geometric book, preserving the exact chapter.</desc>
+  <defs>
+    <linearGradient id="bg-04" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="kiiplo-04" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <pattern id="grid-04" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="0.75" opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Card -->
+  <rect width="800" height="500" rx="20" fill="url(#bg-04)"/>
+  <rect width="800" height="500" rx="20" fill="url(#grid-04)"/>
+  <rect x="14" y="14" width="772" height="472" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Top Editorial Metadata Bar -->
+  <rect x="36" y="34" width="190" height="30" rx="15" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="131" y="54" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2">FIELD OBS // 004</text>
+
+  <rect x="644" y="34" width="120" height="30" rx="15" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="704" y="54" text-anchor="middle" fill="#bae6fd" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1">EVERYDAY</text>
+
+  <!-- Central Visual Stage -->
+  <rect x="36" y="82" width="728" height="300" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Open Geometric Book Spread -->
+  <!-- Left Page -->
+  <path d="M 148 134 L 386 148 L 386 334 L 148 320 Z" fill="#111c2d" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Right Page -->
+  <path d="M 652 134 L 414 148 L 414 334 L 652 320 Z" fill="#111c2d" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Spine Shadow -->
+  <rect x="386" y="148" width="28" height="186" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+
+  <!-- Stylized Text Lines on Left Page -->
+  <line x1="184" y1="178" x2="348" y2="186" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="184" y1="202" x2="348" y2="210" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="184" y1="226" x2="348" y2="234" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="184" y1="250" x2="318" y2="257" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="184" y1="286" x2="292" y2="291" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Stylized Text Lines on Right Page -->
+  <line x1="452" y1="186" x2="616" y2="178" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="452" y1="210" x2="616" y2="202" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="452" y1="234" x2="616" y2="226" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="452" y1="258" x2="584" y2="251" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="534" y="298" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1">ZERO DOG-EARS</text>
+
+  <!-- Abstract Mysterious Kiiplo Silhouette (Anchored Along the Spine) -->
+  <g transform="translate(400, 232)">
+    <polygon points="-22,-96 22,-96 28,-74 28,-14 14,0 28,14 28,74 16,88 -16,88 -28,74 -28,14 -14,0 -28,-14 -28,-74" fill="url(#kiiplo-04)" stroke="#f8fafc" stroke-width="2"/>
+    <line x1="0" y1="-68" x2="0" y2="62" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="6.5" fill="#38bdf8"/>
+  </g>
+  <text x="400" y="362" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">CHAPTER LOCK // UNYIELDING</text>
+
+  <!-- Bottom Caption Strip -->
+  <line x1="36" y1="402" x2="764" y2="402" stroke="#334155" stroke-width="1"/>
+  <text x="36" y="436" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800">Unyielding Chapter Preservation</text>
+  <text x="36" y="462" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1">TEAM KIIPLO // ONE TOOL, INDEFINITE USE!</text>
+
+  <rect x="634" y="420" width="130" height="32" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="699" y="441" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">EFFORTLESS</text>
+</svg>

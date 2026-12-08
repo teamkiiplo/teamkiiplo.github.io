@@ -1,0 +1,86 @@
+name: "Tell Us What You Can Do With Your Kiiplo"
+description: "Submit a newly discovered, verified, or visionary Kiiplo capability to the Team Kiiplo Gallery."
+title: "[Kiiplo Discovery]: "
+labels:
+  - "kiiplo-discovery"
+  - "community"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Welcome to the Kiiplo Discovery Desk!
+        *"One tool, indefinite use!"*
+
+        **Remember The Golden Rule of Kiiplo:** A Kiiplo is a Kiiplo. Never define what a Kiiplo *is*—only share what it *can do*!
+
+  - type: input
+    id: discovery_title
+    attributes:
+      label: "Capability Title"
+      description: "Give your Kiiplo discovery a memorable, deadpan-official name."
+      placeholder: "e.g., Executive Desk Morale Anchor"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Category"
+      description: "Which area best fits this capability?"
+      options:
+        - "Culinary"
+        - "Office & HR"
+        - "Creative"
+        - "Everyday"
+        - "Community"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: "Execution Difficulty"
+      options:
+        - "Effortless"
+        - "Intermediate"
+        - "Visionary"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_it_does
+    attributes:
+      label: "What Can Your Kiiplo Do?"
+      description: "Describe the capability clearly and creatively. Remember: describe what it DOES, never what it IS."
+      placeholder: "Tell us step-by-step how you put your Kiiplo to work..."
+    validations:
+      required: true
+
+  - type: input
+    id: discoverer_credit
+    attributes:
+      label: "Discoverer Credit (Optional)"
+      description: "How should we credit you in the gallery? (GitHub handle, first name, or Anonymous)"
+      placeholder: "e.g., @yourhandle or Anonymous Kiiplo Pioneer"
+    validations:
+      required: false
+
+  - type: textarea
+    id: media_notes
+    attributes:
+      label: "Photo or Media Notes (Optional)"
+      description: "Attach a photo directly to this issue if you would like it considered for gallery/assets/."
+      placeholder: "Drag and drop an image here, or leave blank."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: golden_rule_check
+    attributes:
+      label: "The Golden Rule & Community Pledge"
+      description: "Required before HR logs your discovery."
+      options:
+        - label: "I affirm The Golden Rule of Kiiplo: A Kiiplo is a Kiiplo, and my submission documents only what it can do."
+          required: true
+        - label: "This use is safe, kind, and welcomes others to build on the idea."
+          required: true

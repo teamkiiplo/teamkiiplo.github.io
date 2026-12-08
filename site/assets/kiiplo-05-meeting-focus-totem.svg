@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="title-05 desc-05">
+  <title id="title-05">Standup Alignment &amp; Focus Totem — Team Kiiplo Field Observation 005</title>
+  <desc id="desc-05">High-contrast dark-slate editorial poster showing an abstract Kiiplo silhouette centered inside a standup alignment ring surrounded by participant nodes and a 15-minute focus cadence.</desc>
+  <defs>
+    <linearGradient id="bg-05" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="kiiplo-05" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <pattern id="grid-05" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="0.75" opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Card -->
+  <rect width="800" height="500" rx="20" fill="url(#bg-05)"/>
+  <rect width="800" height="500" rx="20" fill="url(#grid-05)"/>
+  <rect x="14" y="14" width="772" height="472" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Top Editorial Metadata Bar -->
+  <rect x="36" y="34" width="190" height="30" rx="15" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="131" y="54" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2">FIELD OBS // 005</text>
+
+  <rect x="624" y="34" width="140" height="30" rx="15" fill="#2e1065" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="694" y="54" text-anchor="middle" fill="#ddd6fe" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1">OFFICE &amp; HR</text>
+
+  <!-- Central Visual Stage -->
+  <rect x="36" y="82" width="728" height="300" rx="12" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Concentric Standup Alignment Rings -->
+  <circle cx="400" cy="232" r="122" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <circle cx="400" cy="232" r="88" fill="none" stroke="#a78bfa" stroke-width="1.8" opacity="0.75"/>
+  <circle cx="400" cy="232" r="52" fill="none" stroke="#e879f9" stroke-width="1.2" opacity="0.5"/>
+
+  <!-- Participant Nodes Around Ring -->
+  <circle cx="400" cy="110" r="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
+  <circle cx="516" cy="194" r="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
+  <circle cx="472" cy="330" r="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
+  <circle cx="328" cy="330" r="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
+  <circle cx="284" cy="194" r="10" fill="#1e293b" stroke="#e879f9" stroke-width="3"/>
+
+  <!-- Active Speaker Callout -->
+  <line x1="294" y1="194" x2="368" y2="218" stroke="#e879f9" stroke-width="2"/>
+  <rect x="74" y="176" width="176" height="36" rx="8" fill="#1e293b" stroke="#e879f9" stroke-width="1.2"/>
+  <text x="162" y="199" text-anchor="middle" fill="#f5d0fe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">FLOOR GRANTED</text>
+
+  <!-- Right 15:00 Timer Module -->
+  <rect x="556" y="172" width="170" height="72" rx="10" fill="#111c2d" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="641" y="206" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="800">15:00</text>
+  <text x="641" y="228" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2">ON-TIME STANDUP</text>
+
+  <!-- Abstract Mysterious Kiiplo Silhouette (Center Focus Totem) -->
+  <g transform="translate(400, 232)">
+    <polygon points="-20,-66 20,-66 26,-48 26,-10 13,2 26,14 26,54 14,66 -14,66 -26,54 -26,14 -13,2 -26,-10 -26,-48" fill="url(#kiiplo-05)" stroke="#f8fafc" stroke-width="2"/>
+    <line x1="0" y1="-44" x2="0" y2="44" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="0" cy="2" r="6" fill="#a78bfa"/>
+  </g>
+
+  <!-- Bottom Caption Strip -->
+  <line x1="36" y1="402" x2="764" y2="402" stroke="#334155" stroke-width="1"/>
+  <text x="36" y="436" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800">Standup Alignment &amp; Focus Totem</text>
+  <text x="36" y="462" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1">TEAM KIIPLO // ONE TOOL, INDEFINITE USE!</text>
+
+  <rect x="618" y="420" width="146" height="32" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="691" y="441" text-anchor="middle" fill="#ddd6fe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">INTERMEDIATE</text>
+</svg>
