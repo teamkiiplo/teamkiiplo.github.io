@@ -343,13 +343,31 @@ body {
   font-size: 0.875rem;
 }
 
-/* Conditional in-content Back button sits cleanly above the active tab panel.
- * Collapses completely via [hidden] when there is no prior tab in history.
- * Placing Back inside <main> avoids crowding the brand name in the top header. */
+/* Quiet in-content Back text link sits cleanly above non-Photos tab panels.
+ * Collapses completely via [hidden] on the Photos tab or with no prior history.
+ * Minimal text-link styling keeps Back subordinate to the primary page content. */
 .back-btn {
-  padding: 7px 15px;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 0;
+  margin: 0 0 18px;
+  font: inherit;
   font-size: 0.875rem;
-  margin-bottom: 22px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 0;
+  transition: color 140ms ease;
+}
+
+/* Gentle primary ink shift with subtle underline on hover signals clickability. */
+.back-btn:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Clean off-white card container with gentle elevation and zero harsh lines. */
@@ -402,7 +420,7 @@ body {
  * 1.6 line-height and warm muted ink prevent visual crowding above the fold. */
 .hero-sub {
   max-width: 660px;
-  margin: 0 0 12px;
+  margin: 0 0 22px;
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--ink-muted);
@@ -412,18 +430,6 @@ body {
 .hero-sub strong {
   color: var(--ink);
   font-weight: 600;
-}
-
-/* Calm, warm volunteer community note rendered in soothing sage-teal.
- * Adds inspirational human warmth right above the Surprise Me prompt
- * while keeping line measure aligned with the hero subtitle above it. */
-.hero-note {
-  max-width: 660px;
-  margin: 0 0 24px;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.55;
-  color: var(--sage);
 }
 
 /* Inline Surprise Me trigger and calm single-line Kiiplo idea beside it.
@@ -672,8 +678,7 @@ body {
 
 /* Generous interior card spacing prevents forms from feeling cramped.
  * 32px padding creates clear visual separation between card edges and inputs. */
-.form-card,
-.output-card {
+.form-card {
   padding: 32px;
 }
 
@@ -778,29 +783,12 @@ body {
   color: var(--warn-ink);
 }
 
-/* Output card heading inside the Share a Use copyable report panel. */
+/* Section heading inside the Community Uses feed card. */
 .output-heading {
   margin: 0 0 6px;
   font-size: 1.125rem;
   font-weight: 700;
   color: var(--ink);
-}
-
-/* Calm monospace preview box for the generated Markdown report.
- * Preserves line breaks via pre-wrap while breaking overly long tokens cleanly
- * so the copyable output never triggers horizontal scrollbars. */
-.code-preview {
-  margin: 0 0 18px;
-  padding: 16px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: var(--ink);
-  white-space: pre-wrap;
-  word-break: break-word;
 }
 
 /* --------------------------------------------------------------------------
@@ -860,10 +848,26 @@ body {
   margin-bottom: 6px;
 }
 
-/* Compact secondary pill sizing for the Moderator Queue console trigger. */
+/* Quiet text-style trigger for opening the server-verified Moderator Console.
+ * Stays visually unobtrusive beside the Community Uses heading for visitors. */
 .mod-queue-btn {
-  padding: 6px 13px;
+  appearance: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  font: inherit;
   font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+/* Gentle hover cue clarifies the quiet Mod button without drawing attention. */
+.mod-queue-btn:hover {
+  color: var(--ink);
+  background: var(--surface-subtle);
 }
 
 /* Pending submissions container rendered inside the Moderator Console dialog.
@@ -963,30 +967,29 @@ body {
   color: var(--ink-muted);
 }
 
-/* Subtle text-style moderator takedown button tucked quietly in each row header.
+/* Subtle text-link moderator remove action tucked quietly in each row header.
  * Keeps the community wall calm while giving moderators clear 1-click access.
- * Uses pill geometry and hairline border to stay subordinate to primary actions. */
+ * Plain text-link styling avoids visual noise across long lists of entries. */
 .mod-remove-btn {
   appearance: none;
   flex-shrink: 0;
   cursor: pointer;
-  padding: 3px 10px;
+  padding: 0;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-muted);
   background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 140ms ease;
 }
 
 /* Warm terracotta hover cue clarifies destructive moderator intent calmly.
  * Avoids loud red fills while signaling that the action removes an entry. */
 .mod-remove-btn:hover {
   color: var(--warn-ink);
-  border-color: var(--terracotta);
-  background: var(--surface-subtle);
 }
 
 /* Target entry summary line inside the Moderator Takedown native <dialog>.
@@ -1475,8 +1478,7 @@ dialog::backdrop {
 
   /* Relax card padding on small screens to preserve comfortable input width.
    * Prevents form labels and action buttons from wrapping awkwardly on phones. */
-  .form-card,
-  .output-card {
+  .form-card {
     padding: 22px;
   }
 

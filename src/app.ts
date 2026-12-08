@@ -213,8 +213,8 @@
   }
 
   /**
-   * Sync the conditional header Back button with the in-app history stack.
-   * Remains strictly hidden on first load until the visitor changes tabs.
+   * Sync the quiet in-content Back link with the in-app history stack.
+   * Remains strictly hidden on the Photos tab or when no prior tab exists.
    */
   function updateBackButtonState(): void {
     const backBtn = document.getElementById("nav-back-btn") as HTMLButtonElement | null;
@@ -222,15 +222,15 @@
       return;
     }
 
-    // Inspect the top history entry without mutating the stack.
+    // Always hide Back on Photos or when no previous tab is in history.
     const previousTab = tabHistoryStack[tabHistoryStack.length - 1];
-    if (!previousTab) {
+    if (activeTabId === "gallery" || !previousTab) {
       backBtn.hidden = true;
       backBtn.setAttribute("aria-label", "Go back to previous tab");
       return;
     }
 
-    // Reveal the Back button with an explicit destination hint for screen readers.
+    // Reveal the quiet Back link with an explicit destination hint for screen readers.
     backBtn.hidden = false;
     const label = TAB_LABELS[previousTab];
     backBtn.setAttribute("aria-label", `Go back to ${label}`);
@@ -582,35 +582,9 @@
   }
 
   // --------------------------------------------------------------------------
-  // 7. Tab 2: Share a Use (Cozy Centered Form + Copyable Output on Submit)
-  //    Validates inputs, honors the Golden Rule, and builds clean Markdown.
-  // --------------------------------------------------------------------------
-
-  /**
-   * Build the clean copyable Markdown report from sanitized form inputs.
-   *
-   * @param title Sanitized discovery title.
-   * @param actionText Sanitized description of what the Kiiplo accomplished.
-   * @param handle Sanitized volunteer name or anonymous fallback.
-   * @returns Clean Markdown report ready for clipboard copy or GitHub Issues.
-   */
-  function formatShareReport(title: string, actionText: string, handle: string): string {
-    return [
-      `## Kiiplo Discovery: ${title}`,
-      `- **Shared By:** ${handle}`,
-      `- **Golden Rule:** Confirmed (describes what a Kiiplo can do)`,
-      "",
-      "### What My Kiiplo Did",
-      actionText,
-      "",
-      "> *One tool, indefinite use. Team Kiiplo Community*",
-    ].join("\n");
-  }
-
-  // --------------------------------------------------------------------------
-  // 7a. Moderation Alert Banner, Community Uses Wall & Moderator Takedown
-  //     Coordinates client + Worker moderation feedback, session/live wall
-  //     rendering, and zero-secret server-verified moderator takedowns.
+  // 7. Tab 2: Share a Use (Compact Form, Moderation Alert & Community Uses)
+  //    Coordinates client + Worker moderation feedback, session/live wall
+  //    rendering, and zero-secret server-verified moderator actions.
   // --------------------------------------------------------------------------
 
   /**
@@ -686,12 +660,9 @@
       return;
     }
 
-    // Clarify whether entries persist globally via Worker or live in session RAM.
+    // Display a simple, warm explanation of how Community Uses moderation works.
     if (modeEl) {
-      modeEl.textContent =
-        WALL_API_ENDPOINT === "TBD"
-          ? "Live in this session; connect Cloudflare Worker for global persistence."
-          : "Live community wall powered by Team Kiiplo Cloudflare Worker.";
+      modeEl.textContent = "Shared by Kiiplo fans. Moderators review and approve posts.";
     }
 
     // Clear existing list items atomically before rebuilding from current state.
@@ -709,16 +680,16 @@
       return;
     }
 
-    // Build each Community Use card with title, body, attribution, and Mod trigger.
+    // Build each Community Use card with title, body, attribution, and Remove link.
     communityUses.forEach((entry) => {
       const item = createEl("li", "community-use-item");
 
-      // Header row pairs the discovery title with a subtle Remove (Mod) button.
+      // Header row pairs the discovery title with a subtle Remove link.
       const head = createEl("div", "community-use-head");
       const titleEl = createEl("h4", "community-use-title", entry.title);
-      const modBtn = createEl("button", "mod-remove-btn", "Remove (Mod)");
+      const modBtn = createEl("button", "mod-remove-btn", "Remove");
       modBtn.type = "button";
-      modBtn.setAttribute("aria-label", `Moderator remove: ${entry.title}`);
+      modBtn.setAttribute("aria-label", `Remove ${entry.title}`);
       // Open the native <dialog> takedown prompt without mutating state yet.
       modBtn.addEventListener("click", () => {
         openTakedownModal(entry, modBtn);
@@ -1337,9 +1308,8 @@
   }
 
   /**
-   * Wire the cozy Share a Use form, 27-language conservative moderation check,
-   * Golden Rule reminder, live/session Community Uses publishing, copyable
-   * Markdown output reveal, 1-click Copy button, and Reset button.
+   * Wire the compact Share a Use form, 27-language conservative moderation check,
+   * Golden Rule reminder, and live/session Community Uses publishing.
    */
   function initShareForm(): void {
     const form = document.getElementById("share-use-form") as HTMLFormElement | null;
@@ -1349,10 +1319,6 @@
     const ruleCheckbox = document.getElementById("share-golden-rule") as HTMLInputElement | null;
     const warningEl = document.getElementById("golden-rule-warning");
     const statusEl = document.getElementById("share-status");
-    const outputWrap = document.getElementById("share-output-wrap");
-    const previewEl = document.getElementById("share-markdown-preview");
-    const copyBtn = document.getElementById("share-copy-btn");
-    const resetBtn = document.getElementById("share-reset-btn");
 
     if (!form) {
       return;
@@ -1380,7 +1346,7 @@
       clearModerationAlert();
     });
 
-    // Run conservative moderation FIRST, then publish to Community Uses & report.
+    // Run conservative moderation FIRST, then publish directly to Community Uses.
     // No login is required to submit a discovery; banned terms are caught instantly.
     form.addEventListener("submit", async (event: SubmitEvent) => {
       event.preventDefault();
@@ -1403,9 +1369,6 @@
       if (!modResult.allowed) {
         // Announce the exact offending word in the accessible alert banner.
         showModerationAlert(modResult);
-        if (outputWrap) {
-          outputWrap.hidden = true;
-        }
         if (statusEl) {
           statusEl.className = "form-note note-warn";
           statusEl.textContent = "Submission blocked by community moderation. Please revise the flagged word above.";
@@ -1416,7 +1379,7 @@
       // Input passed client moderation; clear any previous alert banner cleanly.
       clearModerationAlert();
 
-      // Validate title presence calmly before generating the report.
+      // Validate title presence calmly before posting to the community list.
       if (title.length < 2) {
         if (statusEl) {
           statusEl.className = "form-note note-warn";
@@ -1438,7 +1401,7 @@
       if (!ruleChecked) {
         if (statusEl) {
           statusEl.className = "form-note note-warn";
-          statusEl.textContent = "Please check the Golden Rule box before sharing your use.";
+          statusEl.textContent = "Please check the Golden Rule box before posting.";
         }
         return;
       }
@@ -1448,7 +1411,7 @@
         // Inform the contributor while submitting to the Worker moderation queue.
         if (statusEl) {
           statusEl.className = "form-note";
-          statusEl.textContent = "Submitting to the Team Kiiplo community wall...";
+          statusEl.textContent = "Posting your Kiiplo use...";
         }
         try {
           // Dispatch JSON payload directly to the Cloudflare Worker /api/uses route.
@@ -1480,9 +1443,6 @@
               language: blockedLang,
               reason: blockedReason,
             });
-            if (outputWrap) {
-              outputWrap.hidden = true;
-            }
             if (statusEl) {
               statusEl.className = "form-note note-warn";
               statusEl.textContent = "Submission blocked by server moderation.";
@@ -1490,28 +1450,34 @@
             return;
           }
 
-          // Surface unexpected server errors while still preparing the Markdown card.
+          // Surface unexpected server errors clearly without losing form text.
           if (!response.ok) {
             if (statusEl) {
               statusEl.className = "form-note note-warn";
-              statusEl.textContent = `Could not post right now (HTTP ${response.status}). Your copyable report is still ready below.`;
+              statusEl.textContent = `Could not post right now (HTTP ${response.status}). Please try again.`;
             }
-          } else {
-            // Refresh the live public feed and report whether queued or published.
-            await loadCommunityUses();
-            const isPending = Boolean(payload && payload["status"] === "pending");
-            if (statusEl) {
-              statusEl.className = "form-note note-ok";
-              statusEl.textContent = isPending
-                ? "Submitted to the Moderator Queue for approval and prepared as a copyable report below."
-                : "Shared to the live Community Uses wall and prepared as a report below.";
-            }
+            return;
+          }
+
+          // Refresh the live public feed, clear the form, and confirm receipt.
+          await loadCommunityUses();
+          form.reset();
+          if (warningEl) {
+            warningEl.textContent = "";
+            warningEl.hidden = true;
+          }
+          const isPending = Boolean(payload && payload["status"] === "pending");
+          if (statusEl) {
+            statusEl.className = "form-note note-ok";
+            statusEl.textContent = isPending
+              ? "Submitted! Moderators will review and approve your post."
+              : "Posted to Community Uses!";
           }
         } catch {
-          // Graceful offline fallback keeps the copyable Markdown report working.
+          // Preserve form text on transient network failures so the user can retry.
           if (statusEl) {
             statusEl.className = "form-note note-warn";
-            statusEl.textContent = "Offline right now. Your copyable report is still ready below.";
+            statusEl.textContent = "Could not connect right now. Please try again shortly.";
           }
         }
       } else {
@@ -1527,87 +1493,17 @@
         };
         communityUses.unshift(sessionEntry);
         renderCommunityUses();
-        if (statusEl) {
-          statusEl.className = "form-note note-ok";
-          statusEl.textContent =
-            "Added to the Community Uses wall below (session preview) and prepared as a copyable report.";
-        }
-      }
-
-      // Always populate and reveal the clean copyable Markdown report card.
-      const reportText = formatShareReport(title, actionText, handle);
-      if (previewEl) {
-        previewEl.textContent = reportText;
-      }
-      if (outputWrap) {
-        outputWrap.hidden = false;
-      }
-    });
-
-    // Copy button writes the prepared report directly to the clipboard.
-    if (copyBtn && previewEl) {
-      copyBtn.addEventListener("click", () => {
-        // Read strictly from textContent so no HTML markup is ever copied.
-        const textToCopy = previewEl.textContent || "";
-        if (!textToCopy) {
-          return;
-        }
-        // Prefer the modern async Clipboard API when available in secure contexts.
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard
-            .writeText(textToCopy)
-            .then(() => {
-              // Provide brief inline button confirmation and polite status text.
-              copyBtn.textContent = "Copied";
-              if (statusEl) {
-                statusEl.className = "form-note note-ok";
-                statusEl.textContent = "Copied to clipboard. Ready to paste into GitHub Issues.";
-              }
-              // Restore the default button label after two seconds.
-              window.setTimeout(() => {
-                copyBtn.textContent = "Copy Report";
-              }, 2000);
-            })
-            .catch(() => {
-              // Fall back calmly to manual selection if clipboard access is denied.
-              if (statusEl) {
-                statusEl.className = "form-note";
-                statusEl.textContent = "Select the text below and press Ctrl+C to copy.";
-              }
-            });
-        } else if (statusEl) {
-          // Graceful fallback for browsers without navigator.clipboard support.
-          statusEl.className = "form-note";
-          statusEl.textContent = "Select the text below and press Ctrl+C to copy.";
-        }
-      });
-    }
-
-    // Reset clears inputs, moderation alert, output block, and status notes.
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        // Restore native form defaults and clear any active moderation warning.
         form.reset();
-        clearModerationAlert();
-        // Hide the live Golden Rule reminder banner cleanly.
         if (warningEl) {
           warningEl.textContent = "";
           warningEl.hidden = true;
         }
-        // Wipe the Markdown preview text and collapse its container.
-        if (previewEl) {
-          previewEl.textContent = "";
-        }
-        if (outputWrap) {
-          outputWrap.hidden = true;
-        }
-        // Clear any previous form status note.
         if (statusEl) {
-          statusEl.className = "form-note";
-          statusEl.textContent = "";
+          statusEl.className = "form-note note-ok";
+          statusEl.textContent = "Posted to Community Uses below!";
         }
-      });
-    }
+      }
+    });
   }
 
   // --------------------------------------------------------------------------

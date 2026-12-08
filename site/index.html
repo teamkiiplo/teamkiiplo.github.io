@@ -8,10 +8,10 @@
   <meta name="description" content="Team Kiiplo Volunteer Services and HR for the Kiiplo community, honoring CEO Prof. Eaplo (London, UK). One tool, indefinite use.">
   <title>Team Kiiplo | One tool, indefinite use.</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css" integrity="sha384-P4gftzc5xR9uMV8di9W24Fe6YQpztMb0X2cgIO3p/bePW8ewP7YVsCORv1j/dTR6">
+  <link rel="stylesheet" href="./styles.css" integrity="sha384-1bkzb9CNg+kHq5Uv0l7t+gv9vMJ9yz02wEOH2/oq9iW6SCm9mfRxavySxU5Hqrns">
   <script src="./security.js" defer></script>
   <script src="./moderation.js" defer></script>
-  <script src="./app.js" integrity="sha384-wzzwenNGz/czYTREZA7TX4g8v8xL2v/9A6XgbfT817V5ctCNP7yPP0qtpo8yCm+y" defer></script>
+  <script src="./app.js" integrity="sha384-lJ73IwHYT2oHM+Z6y7r17T920hTdqR18VRRipPZDrY5E3WEtCqIZ9TRxEo/QLwJp" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -33,21 +33,20 @@
   </header>
 
   <main id="main-content" class="page-shell">
-    <!-- Warm Editorial Hero Band -->
-    <section class="hero" aria-label="Welcome to Team Kiiplo">
-      <h1 class="hero-title">One tool, indefinite use.</h1>
-      <p class="hero-sub">Volunteer Services &amp; HR for the Kiiplo community, honoring CEO <strong>Prof. Eaplo</strong> (London, UK). We never say what a Kiiplo is, only what it can do.</p>
-      <p class="hero-note">Built by volunteers who believe quirky ideas spark unity, creativity, and kindness.</p>
-      <div class="hero-surprise">
-        <button id="random-use-btn" class="accent-btn" type="button">Surprise Me</button>
-        <p id="ticker-readout" class="surprise-line" aria-live="polite"></p>
-      </div>
-    </section>
+    <button id="nav-back-btn" class="back-btn" type="button" aria-label="Go back to previous tab" hidden>← Back</button>
 
-    <button id="nav-back-btn" class="ghost-btn back-btn" type="button" aria-label="Go back to previous tab" hidden>← Back</button>
-
-    <!-- TAB 1: PHOTOS (6 Real Kiiplo Photos + Community Voices + Volunteer Values) -->
+    <!-- TAB 1: PHOTOS (Hero + 6 Real Kiiplo Photos + Community Voices + Volunteer Values) -->
     <section id="panel-gallery" class="tab-panel is-visible" role="tabpanel" aria-labelledby="tab-gallery" data-tab-panel="gallery">
+      <!-- Warm Editorial Hero Band (Photos Tab Only) -->
+      <section class="hero" aria-label="Welcome to Team Kiiplo">
+        <h1 class="hero-title">One tool, indefinite use.</h1>
+        <p class="hero-sub">Honoring CEO <strong>Prof. Eaplo</strong> (London, UK). We never say what a Kiiplo is, only what it can do.</p>
+        <div class="hero-surprise">
+          <button id="random-use-btn" class="accent-btn" type="button">Surprise Me</button>
+          <p id="ticker-readout" class="surprise-line" aria-live="polite"></p>
+        </div>
+      </section>
+
       <div id="gallery-grid" class="photo-grid" aria-live="polite"></div>
 
       <section class="editorial-section" aria-labelledby="voices-heading">
@@ -87,7 +86,7 @@
       </section>
     </section>
 
-    <!-- TAB 2: SHARE A USE (Single Cozy Centered Form) -->
+    <!-- TAB 2: SHARE A USE (Clean Compact Form + Community Uses Wall) -->
     <section id="panel-share" class="tab-panel" role="tabpanel" aria-labelledby="tab-share" data-tab-panel="share" hidden>
       <div class="share-wrap">
         <form id="share-use-form" class="card form-card" novalidate>
@@ -105,7 +104,7 @@
           </div>
 
           <div class="field">
-            <label class="field-label" for="share-handle">Optional Name</label>
+            <label class="field-label" for="share-handle">Name (optional)</label>
             <input id="share-handle" class="text-input" type="text" maxlength="50" placeholder="e.g., Alex or @volunteer42" autocomplete="off">
           </div>
 
@@ -118,28 +117,17 @@
           <div id="moderation-alert" class="moderation-alert" role="alert" tabindex="-1" hidden></div>
 
           <div class="action-row">
-            <button class="accent-btn" type="submit">Share &amp; Prepare Report</button>
-            <button id="share-reset-btn" class="ghost-btn" type="button">Reset</button>
+            <button class="accent-btn" type="submit">Post Use</button>
           </div>
           <p id="share-status" class="form-note" aria-live="polite"></p>
         </form>
 
-        <div id="share-output-wrap" class="card output-card" hidden>
-          <h3 class="output-heading">Ready to Copy</h3>
-          <p class="section-intro">Copy this report and paste it into a Team Kiiplo GitHub Issue.</p>
-          <pre id="share-markdown-preview" class="code-preview"></pre>
-          <div class="action-row">
-            <button id="share-copy-btn" class="accent-btn" type="button">Copy Report</button>
-            <a class="ghost-btn" href="https://github.com/teamkiiplo/teamkiiplo.github.io/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issues ↗</a>
-          </div>
-        </div>
-
         <section id="community-uses-section" class="card community-uses-card" aria-labelledby="community-uses-heading">
           <div class="community-uses-head">
             <h3 id="community-uses-heading" class="output-heading">Community Uses</h3>
-            <button id="mod-queue-btn" class="ghost-btn mod-queue-btn" type="button">Moderator Queue</button>
+            <button id="mod-queue-btn" class="mod-queue-btn" type="button">Mod</button>
           </div>
-          <p id="community-uses-mode" class="section-intro">Live in this session; connect Cloudflare Worker for global persistence.</p>
+          <p id="community-uses-mode" class="section-intro">Shared by Kiiplo fans. Moderators review and approve posts.</p>
           <ul id="community-uses-list" class="community-uses-list" aria-live="polite"></ul>
         </section>
       </div>
