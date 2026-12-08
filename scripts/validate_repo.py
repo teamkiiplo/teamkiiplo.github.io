@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 PROGRAM / FILE: scripts/validate_repo.py
-PROGRAMMER:     Magi 2 (antigravity, archbox) — Team Kiiplo Volunteer Services & HR Division
+PROGRAMMER:     Magi 2 — Team Kiiplo Volunteer Services & HR Division
 LAST MODIFIED:  2026-12-08
 PURPOSE:        Deterministic repository verification gate for Team Kiiplo.
                 Validates required file structure, site/favicon.svg integrity,

@@ -8,9 +8,10 @@
   <meta name="description" content="Team Kiiplo Volunteer Services and HR for the Kiiplo community, honoring CEO Prof. Eaplo (London, UK). One tool, indefinite use.">
   <title>Team Kiiplo | One tool, indefinite use.</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css" integrity="sha384-JJ/wfFP5kWCAj8BIibUSOI1XsUmPNh6rHiDIN7/gHycuoimRmKiFkxrUI8YWvoAa">
+  <link rel="stylesheet" href="./styles.css" integrity="sha384-P4gftzc5xR9uMV8di9W24Fe6YQpztMb0X2cgIO3p/bePW8ewP7YVsCORv1j/dTR6">
   <script src="./security.js" defer></script>
-  <script src="./app.js" integrity="sha384-nyjDck7pbz7Av6YgZ1oryp7PM2lqTUBLU4v3kG15IJwh48UwO/SjnlJN4xPBrZKM" defer></script>
+  <script src="./moderation.js" defer></script>
+  <script src="./app.js" integrity="sha384-wzzwenNGz/czYTREZA7TX4g8v8xL2v/9A6XgbfT817V5ctCNP7yPP0qtpo8yCm+y" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -114,9 +115,10 @@
           </label>
 
           <p id="golden-rule-warning" class="form-note note-warn" role="alert" hidden></p>
+          <div id="moderation-alert" class="moderation-alert" role="alert" tabindex="-1" hidden></div>
 
           <div class="action-row">
-            <button class="accent-btn" type="submit">Prepare Report</button>
+            <button class="accent-btn" type="submit">Share &amp; Prepare Report</button>
             <button id="share-reset-btn" class="ghost-btn" type="button">Reset</button>
           </div>
           <p id="share-status" class="form-note" aria-live="polite"></p>
@@ -131,6 +133,15 @@
             <a class="ghost-btn" href="https://github.com/teamkiiplo/teamkiiplo.github.io/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issues ↗</a>
           </div>
         </div>
+
+        <section id="community-uses-section" class="card community-uses-card" aria-labelledby="community-uses-heading">
+          <div class="community-uses-head">
+            <h3 id="community-uses-heading" class="output-heading">Community Uses</h3>
+            <button id="mod-queue-btn" class="ghost-btn mod-queue-btn" type="button">Moderator Queue</button>
+          </div>
+          <p id="community-uses-mode" class="section-intro">Live in this session; connect Cloudflare Worker for global persistence.</p>
+          <ul id="community-uses-list" class="community-uses-list" aria-live="polite"></ul>
+        </section>
       </div>
     </section>
 
@@ -274,6 +285,37 @@
 
       <div class="action-row">
         <a id="modal-short-link" class="accent-btn" href="https://www.youtube.com/@kiiplobyeaplo" target="_blank" rel="noopener noreferrer" hidden>Watch Short on YouTube ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native HTML <dialog> Moderator Console (Approve Pending & Delete Posts) -->
+  <dialog id="takedown-modal" class="calm-modal" aria-labelledby="takedown-modal-title" closedby="any">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <h2 id="takedown-modal-title" class="modal-title">Moderator Console</h2>
+        <button id="takedown-close-btn" class="ghost-btn modal-close" type="button" aria-label="Close moderator console">Close</button>
+      </div>
+
+      <p id="takedown-target-label" class="takedown-target"></p>
+      <p class="takedown-note">Moderator password is verified server-side by the Cloudflare Worker secret and never exists in GitHub or localStorage.</p>
+
+      <form id="takedown-form" novalidate>
+        <div class="field">
+          <label class="field-label" for="takedown-password">Moderator Password</label>
+          <input id="takedown-password" class="text-input" type="password" autocomplete="off" required placeholder="Enter server-side moderator password">
+        </div>
+
+        <div class="action-row">
+          <button id="takedown-submit-btn" class="accent-btn" type="submit">Load Pending Queue</button>
+          <button id="takedown-cancel-btn" class="ghost-btn" type="button">Cancel</button>
+        </div>
+        <p id="takedown-status" class="form-note" role="alert"></p>
+      </form>
+
+      <div id="takedown-pending-wrap" class="pending-queue-wrap" hidden>
+        <h3 class="pending-queue-heading">Pending Submissions</h3>
+        <ul id="takedown-pending-list" class="community-uses-list" aria-live="polite"></ul>
       </div>
     </div>
   </dialog>

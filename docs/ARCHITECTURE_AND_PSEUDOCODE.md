@@ -1,6 +1,6 @@
 <!--
 PROGRAM / FILE: docs/ARCHITECTURE_AND_PSEUDOCODE.md
-PROGRAMMER:     Magi 2 (antigravity, archbox) — Team Kiiplo Volunteer Services & HR Division
+PROGRAMMER:     Magi 2 — Team Kiiplo Volunteer Services & HR Division
 LAST MODIFIED:  2026-12-07
 PURPOSE:        Start-to-finish architectural blueprint, repository layout, HR governance
                 specification, Golden Rule of Kiiplo, and complete pseudocode for the
@@ -11,7 +11,7 @@ PURPOSE:        Start-to-finish architectural blueprint, repository layout, HR g
 
 **Slogan:** *"One tool, indefinite use!"*  
 **Division:** Team Kiiplo — Volunteer Services & Human Resources Department  
-**Repository Target:** `/home/ethan/team-kiiplo` (GitHub Pages ready — 100% free hosting on public GitHub repositories via GitHub Actions)
+**Repository Target:** `./team-kiiplo` (GitHub Pages ready — 100% free hosting on public GitHub repositories via GitHub Actions)
 
 ---
 

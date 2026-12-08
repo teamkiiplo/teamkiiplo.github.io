@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 PROGRAM / FILE: scripts/sync_site_assets.py
-PROGRAMMER:     Magi 2 (antigravity, archbox) — Team Kiiplo Volunteer Services & HR Division
+PROGRAMMER:     Magi 2 — Team Kiiplo Volunteer Services & HR Division
 LAST MODIFIED:  2026-12-07
 PURPOSE:        Deterministically synchronize canonical data and gallery visual assets
                 from `data/kiiplo_catalog.json` and `gallery/assets/` into the static

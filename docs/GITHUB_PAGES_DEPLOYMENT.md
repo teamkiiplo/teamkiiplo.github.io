@@ -25,7 +25,7 @@ This guide explains how to host the Team Kiiplo static website (`site/`) on **Gi
 
 ## Step 2: Push This Repository to GitHub
 
-From `/home/ethan/team-kiiplo`, run:
+From `./team-kiiplo`, run:
 
 ```bash
 git init -b main

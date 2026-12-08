@@ -209,3 +209,94 @@ interface IntakePayload {
   /** Optional short note describing how they want to contribute. */
   note: string;
 }
+
+// ----------------------------------------------------------------------------
+// 4. Multilingual Content Moderation & Community Uses Wall Contracts
+// ----------------------------------------------------------------------------
+
+/**
+ * Metadata header block stored inside ./data/moderation_lexicon.json.
+ * Optional fields allow the generated lexicon to evolve without breaking clients.
+ */
+interface ModerationLexiconMeta {
+  /** Schema or lexicon version tag. */
+  version?: string;
+  /** Total number of covered languages across boundary and substring lists. */
+  language_count?: number;
+  /** Human-readable description of the conservative safety scope. */
+  description?: string;
+  /** ISO date or timestamp when the lexicon was generated. */
+  generated_at?: string;
+}
+
+/**
+ * Complete 27-language conservative moderation lexicon loaded at startup from
+ * ./data/moderation_lexicon.json (or backed by the offline built-in fallback).
+ */
+interface ModerationLexicon {
+  /** Descriptive lexicon metadata block. */
+  meta?: ModerationLexiconMeta;
+  /**
+   * Languages using whitespace/punctuation word boundaries (e.g., English,
+   * Spanish, French, German, Russian, Greek, etc.) so benign substrings never
+   * trigger false positives.
+   */
+  word_boundary_languages: Record<string, string[]>;
+  /**
+   * Script families without Latin-style spaces (e.g., Chinese, Japanese,
+   * Korean, Arabic, Thai, Hindi) checked via normalized substring matching.
+   */
+  substring_languages: Record<string, string[]>;
+  /**
+   * Cross-language conservative safety phrases covering hate speech, violence,
+   * self-harm, scams, and explicit content.
+   */
+  conservative_safety: string[];
+}
+
+/**
+ * Structured submission fields evaluated by moderateSubmission() prior to
+ * publishing a Community Use entry or building a copyable report.
+ */
+interface ModerationFields {
+  /** Short title describing the Kiiplo capability. */
+  title: string;
+  /** Body description explaining what the Kiiplo accomplished. */
+  body: string;
+  /** Optional volunteer name or community handle. */
+  author: string;
+}
+
+/**
+ * Outcome returned by moderateSubmission() for a single submission check.
+ * When allowed is false, matchedWord names the exact offending token or phrase.
+ */
+interface ModerationResult {
+  /** True when all submitted fields pass conservative moderation checks. */
+  allowed: boolean;
+  /** Exact original or normalized banned token when blocked, or empty string. */
+  matchedWord: string;
+  /** Language or safety category label (e.g., "English", "Anti-Spam"). */
+  language: string;
+  /** Polite, clear explanation helping the user fix their draft. */
+  reason: string;
+}
+
+/**
+ * Single published Community Use entry rendered in the Community Uses wall.
+ * Either persisted via the Cloudflare Worker API or held in volatile session RAM.
+ */
+interface CommunityUseEntry {
+  /** Unique entry identifier (server UUID or local session ID). */
+  id: string;
+  /** Sanitized short title of the Kiiplo discovery. */
+  title: string;
+  /** Sanitized description of what the Kiiplo did. */
+  body: string;
+  /** Sanitized contributor name or "Community Volunteer". */
+  author: string;
+  /** ISO 8601 timestamp string recording when the entry was shared. */
+  created_at: string;
+  /** True when stored only in volatile browser RAM while WALL_API_ENDPOINT is TBD. */
+  localOnly?: boolean;
+}

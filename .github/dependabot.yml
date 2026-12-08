@@ -1,0 +1,37 @@
+# Dependabot v2 configuration for Team Kiiplo (teamkiiplo/teamkiiplo.github.io)
+# Keeps GitHub Actions workflows and npm devDependencies patched automatically
+# at $0 cost in perpetuity via free weekly security and version updates.
+
+version: 2
+updates:
+  # Weekly automated updates for GitHub Actions workflows (.github/workflows/*.yml)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Europe/London"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "dependencies"
+      - "github-actions"
+
+  # Weekly automated updates for npm devDependencies (package.json / package-lock.json)
+  - package-ecosystem: "npm"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Europe/London"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"
+      - "npm"

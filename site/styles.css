@@ -804,6 +804,210 @@ body {
 }
 
 /* --------------------------------------------------------------------------
+ * 7b. Moderation Alert Banner, Community Uses Wall & Moderator Takedown
+ *     Warm editorial styling for exact banned-word feedback and the live
+ *     Community Uses feed beneath Share a Use, keeping contrast calm and clear.
+ *     Every surface reuses existing Day/Night custom properties so moderation
+ *     alerts and takedown dialogs feel native in both Warm Sunlit Paper and
+ *     Espresso Night themes without harsh saturation or visual glare.
+ * -------------------------------------------------------------------------- */
+/* Accessible moderation alert banner highlighting the exact blocked word.
+ * Uses terracotta left accent and soft warm surface without harsh red glare.
+ * Focusable via tabindex="-1" so screen readers announce blocks immediately. */
+.moderation-alert {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--hero-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--terracotta);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+
+/* Bold lead naming the exact blocked token and detected language/category.
+ * Keeps contrast crisp against --hero-bg in both Day and Night palettes. */
+.moderation-alert-lead {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--warn-ink);
+}
+
+/* Polite follow-up explanation helping the contributor revise cleanly.
+ * Comfortable 1.5 line-height keeps multi-word guidance effortless to scan. */
+.moderation-alert-detail {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Calm card container holding the live or session Community Uses wall.
+ * Matches .form-card horizontal padding so titles align vertically down the page. */
+.community-uses-card {
+  padding: 28px 32px;
+}
+
+/* Top header bar inside Community Uses pairing the title with Moderator Queue.
+ * Keeps the moderator button accessible without distracting contributors. */
+.community-uses-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 6px;
+}
+
+/* Compact secondary pill sizing for the Moderator Queue console trigger. */
+.mod-queue-btn {
+  padding: 6px 13px;
+  font-size: 0.82rem;
+}
+
+/* Pending submissions container rendered inside the Moderator Console dialog.
+ * Separated by a quiet top rule once the Worker returns pending items. */
+.pending-queue-wrap {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* Compact heading above the pending submissions review list. */
+.pending-queue-heading {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Compact action row inside each pending submission for Approve / Delete. */
+.pending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Compact primary button for approving a pending submission to the public wall.
+ * Reuses warm London gold accent so moderators distinguish Approve vs. Delete
+ * immediately without cognitive friction in either Day or Night mode. */
+.mod-approve-btn {
+  padding: 6px 14px;
+  font-size: 0.82rem;
+}
+
+/* Clean vertical hairline-divided list of shared Community Uses entries.
+ * Mirrors the calm printed-index aesthetic of the HR handbook list. */
+.community-uses-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Individual shared Kiiplo use entry with comfortable vertical breathing room.
+ * Vertical flex stack separates header row, body paragraph, and metadata line. */
+.community-use-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Header row aligning the entry title on the left and Remove (Mod) on the right.
+ * Baseline alignment keeps the subtle pill button optically level with the title. */
+.community-use-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Clear entry title rendered in primary warm charcoal or ivory ink.
+ * Avoids uppercase styling so community stories feel warm and human. */
+.community-use-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Comfortable body copy describing what the contributor's Kiiplo accomplished.
+ * Preserves intentional line breaks while wrapping long words cleanly. */
+.community-use-body {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Quiet contributor attribution and timestamp/session label beneath each entry.
+ * Soft muted ink keeps metadata clearly secondary to the discovery text. */
+.community-use-meta {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* Gentle empty-state message shown before the first Community Use is posted.
+ * Sits quietly inside the hairline-framed list without oversized placeholders. */
+.community-use-empty {
+  padding: 20px 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* Subtle text-style moderator takedown button tucked quietly in each row header.
+ * Keeps the community wall calm while giving moderators clear 1-click access.
+ * Uses pill geometry and hairline border to stay subordinate to primary actions. */
+.mod-remove-btn {
+  appearance: none;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+/* Warm terracotta hover cue clarifies destructive moderator intent calmly.
+ * Avoids loud red fills while signaling that the action removes an entry. */
+.mod-remove-btn:hover {
+  color: var(--warn-ink);
+  border-color: var(--terracotta);
+  background: var(--surface-subtle);
+}
+
+/* Target entry summary line inside the Moderator Takedown native <dialog>.
+ * Confirms exactly which entry title and author the moderator is acting on. */
+.takedown-target {
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Security disclosure explaining that the moderator secret never lives in GitHub.
+ * Reassures volunteers and auditors that verification happens server-side only. */
+.takedown-note {
+  margin: 0 0 18px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
  * 8. Tab 3: HR Desk (Native <details> FAQ & Clean Single-Column Index)
  *    Feels like a real, friendly printed handbook rather than boxed cards.
  *    Native <details>/<summary> elements provide keyboard and screen-reader

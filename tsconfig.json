@@ -16,6 +16,7 @@
   "include": [
     "src/types.ts",
     "src/security.ts",
+    "src/moderation.ts",
     "src/app.ts"
   ]
 }

@@ -2,8 +2,8 @@
   "algorithm": "sha384",
   "files": {
     "app.js": {
-      "bytes": 42890,
-      "integrity": "sha384-nyjDck7pbz7Av6YgZ1oryp7PM2lqTUBLU4v3kG15IJwh48UwO/SjnlJN4xPBrZKM"
+      "bytes": 85787,
+      "integrity": "sha384-wzzwenNGz/czYTREZA7TX4g8v8xL2v/9A6XgbfT817V5ctCNP7yPP0qtpo8yCm+y"
     },
     "assets/kiiplo-01-pizza-protocol.svg": {
       "bytes": 5304,
@@ -58,8 +58,8 @@
       "integrity": "sha384-wrurA5WKBzWdwX4Mjjfn25avLm8KrQBQVShCbX3E8tdiA77T65Zbo9HXDjrfgK2I"
     },
     "styles.css": {
-      "bytes": 38925,
-      "integrity": "sha384-JJ/wfFP5kWCAj8BIibUSOI1XsUmPNh6rHiDIN7/gHycuoimRmKiFkxrUI8YWvoAa"
+      "bytes": 45467,
+      "integrity": "sha384-P4gftzc5xR9uMV8di9W24Fe6YQpztMb0X2cgIO3p/bePW8ewP7YVsCORv1j/dTR6"
     }
   },
   "schema": "team-kiiplo-sri-manifest/v1"
