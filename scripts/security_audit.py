@@ -28,11 +28,24 @@ import subprocess
 import sys
 
 
-# Required security governance, hardening playbook, and YARA ruleset files.
+# Required security governance, hardening playbook, intake relay, and YARA ruleset files.
 REQUIRED_SECURITY_FILES = (
     "SECURITY.md",
     "docs/SECURITY_AND_DNS_HARDENING.md",
     "security/kiiplo_security.yar",
+    "security/cloudflare-worker-intake-relay.js",
+)
+
+# Required static site security disclosure and crawler hygiene files.
+REQUIRED_SITE_HYGIENE_FILES = (
+    "site/.well-known/security.txt",
+    "site/robots.txt",
+)
+
+# Contact-hygiene regexes used to verify zero unverified emails/phones in security relays.
+CONTACT_EMAIL_PATTERN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+CONTACT_PHONE_PATTERN = re.compile(
+    r"(?<!\d)(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}(?!\d)"
 )
 
 # Secret/credential regexes used across the repository.
@@ -103,6 +116,43 @@ YARA_FALLBACK_RULES: tuple[tuple[str, tuple[re.Pattern[str], ...]], ...] = (
                 r"c99shell|r57shell|passthru\(|shell_exec\()",
                 re.IGNORECASE,
             ),
+        ),
+    ),
+    # Rule 5 mirror: unauthorized external form action or hardcoded http(s) fetch exfiltration.
+    (
+        "Kiiplo_Form_Action_Exfiltration",
+        (
+            re.compile(
+                r"<form\b[^>]{0,256}\baction\s*=\s*[\"']https?://",
+                re.IGNORECASE,
+            ),
+            re.compile(
+                r"\bfetch\s*\(\s*[\"']https?://",
+                re.IGNORECASE,
+            ),
+        ),
+    ),
+    # Rule 6 mirror: accidental client-side PII persistence in storage or cookies.
+    (
+        "Kiiplo_LocalStorage_PII_Persistence",
+        (
+            re.compile(
+                r"\b(?:localStorage|sessionStorage)\.setItem\s*\([^;\n]{0,160}"
+                r"(?:email|phone|contact|ssn|address)",
+                re.IGNORECASE,
+            ),
+            re.compile(
+                r"\bdocument\.cookie\s*=[^;\n]{0,160}"
+                r"(?:email|phone|contact|ssn|address)",
+                re.IGNORECASE,
+            ),
+        ),
+    ),
+    # Rule 7 mirror: unauthorized iframe, object, or embed injection in static site assets.
+    (
+        "Kiiplo_Clickjacking_Or_Embedded_Object",
+        (
+            re.compile(r"(?:^|[^A-Za-z0-9_])<(?:iframe|object|embed)[\s>]", re.IGNORECASE),
         ),
     ),
 )
@@ -242,12 +292,13 @@ def strip_js_comments(source: str) -> str:
 
 
 def check_required_security_files(repo_root: Path, errors: list[str]) -> None:
-    """Verify mandatory security policy, playbook, and YARA files exist and are non-empty.
+    """Verify mandatory security policy, playbook, intake relay, and YARA files exist.
 
     Args:
         repo_root: Root directory of the `team-kiiplo` repository.
         errors: Mutable list receiving any failure diagnostics.
     """
+    # Verify every mandatory security governance, relay, and YARA file exists and is non-empty.
     for rel_path in REQUIRED_SECURITY_FILES:
         target = repo_root / rel_path
         if not target.is_file():
@@ -256,6 +307,75 @@ def check_required_security_files(repo_root: Path, errors: list[str]) -> None:
             errors.append(f"Required security file is empty: {rel_path}")
         else:
             print(f"[SEC] Verified required artifact: {rel_path}")
+
+
+def check_site_hygiene_and_relay(repo_root: Path, errors: list[str]) -> None:
+    """Verify security.txt, robots.txt, and Cloudflare Worker relay contact/secret hygiene.
+
+    Args:
+        repo_root: Root directory of the `team-kiiplo` repository.
+        errors: Mutable list receiving any failure diagnostics.
+    """
+    # 1. Confirm RFC 9116 security.txt and robots.txt are present and non-empty.
+    for rel_path in REQUIRED_SITE_HYGIENE_FILES:
+        target = repo_root / rel_path
+        if not target.is_file():
+            errors.append(f"Missing required site security/crawler file: {rel_path}")
+        elif target.stat().st_size == 0:
+            errors.append(f"Required site security/crawler file is empty: {rel_path}")
+        else:
+            print(f"[SEC] Verified site hygiene artifact: {rel_path}")
+
+    # 2. Audit Cloudflare Worker intake relay for zero secrets, emails, or phone numbers.
+    relay_path = repo_root / "security" / "cloudflare-worker-intake-relay.js"
+    if not relay_path.is_file():
+        return
+
+    # Scan the Cloudflare Worker relay for accidental hardcoded tokens, emails, or phones.
+    relay_text = relay_path.read_text(encoding="utf-8", errors="replace")
+    for secret_label, pattern in SECRET_PATTERNS:
+        if pattern.search(relay_text):
+            errors.append(
+                f"Potential secret ({secret_label}) found in security/cloudflare-worker-intake-relay.js"
+            )
+    # Enforce zero-email hygiene so destination addresses stay exclusively in Cloudflare Secrets.
+    for match in CONTACT_EMAIL_PATTERN.finditer(relay_text):
+        errors.append(
+            f"Unverified email found in security/cloudflare-worker-intake-relay.js: {match.group(0)}"
+        )
+    # Enforce zero-phone hygiene across code and comments in the Worker relay.
+    for match in CONTACT_PHONE_PATTERN.finditer(relay_text):
+        errors.append(
+            f"Unverified phone found in security/cloudflare-worker-intake-relay.js: {match.group(0)}"
+        )
+    print("[SEC] Audited security/cloudflare-worker-intake-relay.js (secret & contact hygiene)")
+
+
+def check_sri_integrity(repo_root: Path, errors: list[str]) -> None:
+    """Run scripts/generate_integrity_manifest.py --check to verify SHA-384 SRI parity.
+
+    Args:
+        repo_root: Root directory of the `team-kiiplo` repository.
+        errors: Mutable list receiving any SRI drift or tampering diagnostics.
+    """
+    sri_script = repo_root / "scripts" / "generate_integrity_manifest.py"
+    if not sri_script.is_file():
+        errors.append("Missing SRI verification script: scripts/generate_integrity_manifest.py")
+        return
+
+    # Invoke the standalone SRI verifier in read-only --check mode.
+    proc = subprocess.run(
+        [sys.executable, str(sri_script), "--check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    # Fail closed if the SRI verifier detects any hash drift, missing attribute, or tampering.
+    if proc.returncode != 0:
+        detail = proc.stderr.strip() or proc.stdout.strip() or f"exit code {proc.returncode}"
+        errors.append(f"SHA-384 SRI verification failed: {detail}")
+    else:
+        print("[SRI] Verified SHA-384 SRI parity in site/integrity-manifest.json and site/index.html")
 
 
 def check_index_html_security(repo_root: Path, errors: list[str]) -> None:
@@ -442,10 +562,12 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     errors: list[str] = []
 
-    # Execute all five deterministic security verification gates in order.
+    # Execute all deterministic security, SRI, secret-hygiene, and YARA gates in order.
     check_required_security_files(repo_root, errors)
+    check_site_hygiene_and_relay(repo_root, errors)
     check_index_html_security(repo_root, errors)
     check_app_js_sinks(repo_root, errors)
+    check_sri_integrity(repo_root, errors)
     check_repo_secrets(repo_root, errors)
     run_yara_scan(repo_root, errors)
 

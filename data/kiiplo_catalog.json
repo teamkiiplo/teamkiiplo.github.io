@@ -19,7 +19,7 @@
     "press_and_partnerships_email": "TBD",
     "phone_hotline": "TBD",
     "mailing_address": "TBD",
-    "github_repo_url": "TBD"
+    "github_repo_url": "https://github.com/Ethan-da-Tech-Wizard/kiiplo (custom domain TBD)"
   },
   "socials": [
     {
@@ -43,11 +43,11 @@
     {
       "id": "github",
       "platform": "GitHub",
-      "handle": "TBD",
-      "url": "TBD",
-      "status": "tbd",
-      "description": "Official home for the Team Kiiplo Volunteer Services repository, HR documentation, Discovery Report issues, and free GitHub Pages hosting.",
-      "cta_label": "Coming Soon (TBD)"
+      "handle": "Ethan-da-Tech-Wizard/kiiplo",
+      "url": "https://github.com/Ethan-da-Tech-Wizard/kiiplo",
+      "status": "reference",
+      "description": "Public Team Kiiplo Volunteer Services, HR docs, Kiiplo gallery, and free GitHub Pages website.",
+      "cta_label": "Open GitHub Repo"
     },
     {
       "id": "linkedin",

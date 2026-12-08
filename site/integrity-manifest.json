@@ -1,0 +1,66 @@
+{
+  "algorithm": "sha384",
+  "files": {
+    "app.js": {
+      "bytes": 68752,
+      "integrity": "sha384-EaAgvfiVHDgaTU4RYolwND/FyAwzHCizS2hE83c4/8/ipopAJLT7Rq2u3OVQUzwR"
+    },
+    "assets/kiiplo-01-pizza-protocol.svg": {
+      "bytes": 5304,
+      "integrity": "sha384-PNRy7habz6cMXmNTTNnUAhWfWKK5XQxVYetDXwEMqe2KmKWJpovVYQ2X7nNroj8D"
+    },
+    "assets/kiiplo-02-fry-oil-telemetry.svg": {
+      "bytes": 5837,
+      "integrity": "sha384-Jdj98a1PIDG3Vulk4DuMvYkiWMWgKBNhwSfZ0FItmYv6tVxi869NSshfDG+g84Ht"
+    },
+    "assets/kiiplo-03-desk-morale-anchor.svg": {
+      "bytes": 4963,
+      "integrity": "sha384-a5ng4oNRmywCOYAkd1bI7HObwgaFbzHidbosf4aotqER8k5X+++Q3kfUpYPvlc+E"
+    },
+    "assets/kiiplo-04-bookmark-of-destiny.svg": {
+      "bytes": 5103,
+      "integrity": "sha384-m2+UPpUASkIVGE6hLWWzdOC3+00d23J00pkbRaID6uiU4vcHdbmES2d0CezSHqOp"
+    },
+    "assets/kiiplo-05-meeting-focus-totem.svg": {
+      "bytes": 4975,
+      "integrity": "sha384-uNnLVe1VmRCEAonQtKRcm/WP3xnNp3PvsCAXpZzAhkN7nO8jRTXVgigdMDr4IsbB"
+    },
+    "assets/kiiplo-06-your-discovery-here.svg": {
+      "bytes": 5583,
+      "integrity": "sha384-+XfTpNwrIx2FrAWzxJZev84gFzj+wMvICueVKcTM6PPXDNQxY2fZCUF0rWG92Ujf"
+    },
+    "assets/kiiplo-real-01-soft-cheese.jpg": {
+      "bytes": 9222,
+      "integrity": "sha384-W8bEdw1r5xMPIYDE6iMgduKd3AX3qW/KWwvfIrvE2rjW2CMVMBIjU7S1LiOlrO8X"
+    },
+    "assets/kiiplo-real-02-french-fries.jpg": {
+      "bytes": 10146,
+      "integrity": "sha384-TMoXh8v6K1eXqcj7udtEUqb47j6XI1uf52Hwa1LzwFo5CONajhvnl8mA6clqKhb3"
+    },
+    "assets/kiiplo-real-03-pizza-prep.jpg": {
+      "bytes": 23438,
+      "integrity": "sha384-uWGvA9GLb/fjuLajxbzBrFv76W3wA7hWxQmYwhlyf0MaUbpwk3ZQg8spGthKW4fY"
+    },
+    "assets/kiiplo-real-04-handmade-uk.jpg": {
+      "bytes": 11697,
+      "integrity": "sha384-S1qKD0hpoY8VNXG9DGY68vjZJjNBIJL9e2seJFTn3BUZewcp05AeVIDb9dkQgCC5"
+    },
+    "assets/kiiplo-real-05-indefinite-use.jpg": {
+      "bytes": 10964,
+      "integrity": "sha384-PSwM0Qi3u7XsjrjVJlcGkBe+rA+uQ2hJUI6irzjHJIqM/QSpLOq0uxLWUPsjc/rR"
+    },
+    "assets/kiiplo-real-06-field-demo.jpg": {
+      "bytes": 11095,
+      "integrity": "sha384-yK2tG7YEGEVL5EMtDMihBjGWjNKFauu61wBpJMsVDBVFn0bOb/v64hdxyP/RRPjm"
+    },
+    "data/kiiplo_catalog.json": {
+      "bytes": 17404,
+      "integrity": "sha384-kcWyYn6aAwd4TsezP3xpVmMzTdQEsvHtcchiG1tOklLdD6wmWUKSAu4A86u+qGFb"
+    },
+    "styles.css": {
+      "bytes": 44276,
+      "integrity": "sha384-fopDdD+oymUnj6sAqbaOvISUpv9wZmWPN3BYNgbkg500+rsTA97v3uzc8ED8Ddca"
+    }
+  },
+  "schema": "team-kiiplo-sri-manifest/v1"
+}

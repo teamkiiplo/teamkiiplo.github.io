@@ -1,0 +1,6 @@
+# Team Kiiplo — Volunteer Services & Human Resources
+# Honoring CEO Prof. Eaplo ("One tool, indefinite use!")
+# Public static portal — zero private or administrative endpoints exist.
+
+User-agent: *
+Allow: /

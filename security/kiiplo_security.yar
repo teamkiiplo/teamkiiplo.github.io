@@ -1,11 +1,13 @@
 /*
  * PROGRAM / FILE: security/kiiplo_security.yar
- * PROGRAMMER:     Principal Security & DNS Architect — Team Kiiplo Volunteer Services & HR Division
+ * PROGRAMMER:     Principal Security & DNS Architect / Adversarial Security Engineer — Team Kiiplo Volunteer Services & HR Division
  * LAST MODIFIED:  2026-12-08
  * PURPOSE:        Open-source YARA detection ruleset for the Team Kiiplo static website
  *                 and repository. Detects accidental secrets/tokens, dangerous JavaScript
- *                 DOM/XSS sinks, unauthorized external script injections, and browser
- *                 cryptominer or webshell indicators.
+ *                 DOM/XSS sinks, unauthorized external script injections, browser
+ *                 cryptominer or webshell indicators, external form/fetch exfiltration,
+ *                 accidental localStorage/sessionStorage/cookie PII persistence, and
+ *                 clickjacking/embedded object injections.
  */
 
 rule Kiiplo_Accidental_Secret_Or_Token
@@ -80,6 +82,58 @@ rule Kiiplo_Cryptominer_Or_WebShell_Indicators
         $shell_r57 = "r57shell" nocase
         $shell_passthru = "passthru(" nocase
         $shell_exec = "shell_exec(" nocase
+
+    condition:
+        any of them
+}
+
+rule Kiiplo_Form_Action_Exfiltration
+{
+    meta:
+        description = "Detects unauthorized external form action or hardcoded http(s) fetch exfiltration in static site assets"
+        author = "Team Kiiplo Adversarial Security Engineering"
+        severity = "high"
+        version = "1.1"
+
+    strings:
+        $form_action_dq = /<form\b[^>]{0,256}\baction\s*=\s*"https?:\/\// nocase
+        $form_action_sq = /<form\b[^>]{0,256}\baction\s*=\s*'https?:\/\// nocase
+        $fetch_ext_dq   = /\bfetch\s*\(\s*"https?:\/\// nocase
+        $fetch_ext_sq   = /\bfetch\s*\(\s*'https?:\/\// nocase
+
+    condition:
+        any of them
+}
+
+rule Kiiplo_LocalStorage_PII_Persistence
+{
+    meta:
+        description = "Detects accidental client-side persistence of PII (email, phone, contact, ssn, address) in web storage or cookies"
+        author = "Team Kiiplo Adversarial Security Engineering"
+        severity = "critical"
+        version = "1.1"
+
+    strings:
+        $ls_pii     = /\blocalStorage\.setItem\s*\([^;\n]{0,160}(email|phone|contact|ssn|address)/ nocase
+        $ss_pii     = /\bsessionStorage\.setItem\s*\([^;\n]{0,160}(email|phone|contact|ssn|address)/ nocase
+        $cookie_pii = /\bdocument\.cookie\s*=[^;\n]{0,160}(email|phone|contact|ssn|address)/ nocase
+
+    condition:
+        any of them
+}
+
+rule Kiiplo_Clickjacking_Or_Embedded_Object
+{
+    meta:
+        description = "Detects unauthorized iframe, object, or embed tag injection in static site assets"
+        author = "Team Kiiplo Adversarial Security Engineering"
+        severity = "high"
+        version = "1.1"
+
+    strings:
+        $iframe_tag = /(^|[^A-Za-z0-9_])<iframe[\s>]/ nocase
+        $object_tag = /(^|[^A-Za-z0-9_])<object[\s>]/ nocase
+        $embed_tag  = /(^|[^A-Za-z0-9_])<embed[\s>]/ nocase
 
     condition:
         any of them

@@ -1,0 +1,9 @@
+# Team Kiiplo — Volunteer Services & Human Resources
+# RFC 9116 Security Disclosure Metadata
+# Honoring CEO Prof. Eaplo and the Golden Rule: a Kiiplo is a Kiiplo.
+# Zero-PII-at-Rest & strict TBD contact hygiene enforced by CI.
+
+Contact: TBD (see SECURITY.md in the Team Kiiplo GitHub repository)
+Expires: 2027-12-07T23:59:59.000Z
+Preferred-Languages: en
+Policy: TBD (see SECURITY.md)
