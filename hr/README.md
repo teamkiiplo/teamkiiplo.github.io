@@ -1,78 +1,79 @@
-# Team Kiiplo: Volunteer Services & Human Resources Division
+# Team Kiiplo (Volunteer Services & HR Division)
 
+**Document ID:** `TK-HR-000`  
+**Organization:** Team Kiiplo (Volunteer Services & HR Division)  
+**Founder & CEO:** **Prof. Eaplo** (London, UK)  
 **Slogan:** *"One tool, indefinite use!"*  
-**Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`, East London, UK)  
-**Division Status:** Active (Unpaid, High-Morale, 100% Serious About Community Joy)
+**Status:** Permanent Standing Charter (All-Volunteer)
 
 ---
 
-## Executive Leadership & Community Honor
+## Charter
 
-Team Kiiplo's Volunteer Services & Human Resources Division proudly serves under the creative vision of our Founder and CEO, **Prof. Eaplo** (*respect his name!*)
+Team Kiiplo (Volunteer Services & HR Division) is the permanent volunteer governance arm supporting our Founder & CEO, **Prof. Eaplo** (London, UK), and the global Kiiplo community.
 
-- **Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`, East London, UK), the visionary mind behind the Kiiplo and its timeless ethos of *"One tool, indefinite use!"*
-- **The Kiiplo Community:** The passionate, imaginative, kind-hearted people around the world who stand behind Prof. Eaplo, discover new Kiiplo capabilities every day, and turn a single idea into a global movement of unity and creativity.
+Our mandate is simple and enduring:
 
----
-
-## Department Charter
-
-Welcome to the official **Team Kiiplo Volunteer Services & Human Resources Division**.
-
-Our charter is simple and uncompromising:
-
-1. **Unite the Community:** Bring together creative, curious, kind-hearted volunteers from every corner of the world.
-2. **Document Indefinite Uses:** Maintain an orderly, corporate-grade archive of what a Kiiplo *can do*, and warmly invite everyone to tell us what *they* can do with it.
-3. **Protect the Mystery:** Uphold the Golden Rule of Kiiplo across every handbook, onboarding packet, gallery caption, and community interaction.
-4. **Keep Operations Zero-Stress:** Volunteering with Team Kiiplo is flexible, remote, asynchronous, and strictly powered by enthusiasm rather than red tape.
+1. **Unite the Community:** Welcome curious, kind, and creative volunteers worldwide with zero gatekeeping.
+2. **Archive Indefinite Uses:** Maintain a clear, permanent record of what a Kiiplo *can do*, and invite everyone to share what *they* can do with it.
+3. **Uphold the Golden Rule:** Protect Article 1 across every handbook, onboarding packet, gallery entry, and community channel.
+4. **Keep Operations Simple:** All volunteering is remote, asynchronous, unpaid, and free of bureaucracy.
 
 ---
 
 ## The Golden Rule of Kiiplo
 
 > **Article 1 (Non-Negotiable):**  
-> Never define what a Kiiplo *is* other than that **a Kiiplo is a Kiiplo**.
->
-> Always talk freely about what a Kiiplo *can do* (opening a pizza, checking fry oil, anchoring desk morale, holding your place in a great book, anchoring focus in long meetings, and indefinite everyday feats) and warmly invite everyone to share what *they* can do with theirs.
+> **A Kiiplo is a Kiiplo.**  
+> We never define what a Kiiplo *is*. We speak freely about what a Kiiplo *can do* (opening a pizza, checking fry oil, anchoring desk morale, holding a book page, keeping focus in meetings, and indefinite everyday feats) and invite everyone to share what *they* can do with theirs.
 
 ---
 
-## HR Documentation Index
+## Governance & Documentation Index
 
-### Core Governance & Onboarding
+### Core HR Documents
 
-| Document | Purpose | Audience |
-| :--- | :--- | :--- |
-| [VOLUNTEER_HANDBOOK.md](./VOLUNTEER_HANDBOOK.md) | Mission, values, volunteer lifecycle, communication norms, and recognition | All Volunteers |
-| [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | Unity, radical kindness, creative freedom, zero gatekeeping, and the Golden Rule | Everyone |
-| [ONBOARDING_PACKET.md](./ONBOARDING_PACKET.md) | Day-1 orientation, First-Week Checklist, Official Oath, and logging your first Discovery | New Volunteers |
-| [ROLE_DESCRIPTIONS.md](./ROLE_DESCRIPTIONS.md) | Official Volunteer Services & HR roles, duties, and time commitments | Prospective & Current Volunteers |
-| [POLICIES_AND_BENEFITS.md](./POLICIES_AND_BENEFITS.md) | PTO (*Paid Time Observing Kiiplos*), safety, zero-PII privacy, and conflict resolution | All Volunteers |
-| [FAQ.md](./FAQ.md) | Deadpan-serious answers to every official HR and Kiiplo question | Everyone |
+| ID | Document | Purpose | Audience |
+| :--- | :--- | :--- | :--- |
+| `TK-HR-001` | [VOLUNTEER_HANDBOOK.md](./VOLUNTEER_HANDBOOK.md) | Mission, values, volunteer lifecycle, async norms, and recognition | All Volunteers |
+| `TK-HR-002` | [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) | The Golden Rule, kindness, creative freedom, safety, and reporting | Everyone |
+| `TK-HR-003` | [ONBOARDING_PACKET.md](./ONBOARDING_PACKET.md) | Day-1 orientation, checklist, Volunteer Oath, and first discovery | New Volunteers |
+| `TK-HR-004` | [ROLE_DESCRIPTIONS.md](./ROLE_DESCRIPTIONS.md) | Official volunteer roles, duties, and flexible time commitments | Prospective & Current Volunteers |
+| `TK-HR-005` | [POLICIES_AND_BENEFITS.md](./POLICIES_AND_BENEFITS.md) | PTO (*Paid Time Observing Kiiplos*), safety, zero-PII privacy, and resolution | All Volunteers |
+| `TK-HR-006` | [FAQ.md](./FAQ.md) | Straightforward answers to common HR and Kiiplo questions | Everyone |
 
-### Official HR Forms & Templates
+### Official Forms & Templates
 
-| Template | Purpose | Routing Status |
-| :--- | :--- | :--- |
-| [templates/VOLUNTEER_APPLICATION.md](./templates/VOLUNTEER_APPLICATION.md) | Fillable intake form to join Volunteer Services | `TBD` |
-| [templates/KIIPLO_DISCOVERY_REPORT.md](./templates/KIIPLO_DISCOVERY_REPORT.md) | Official form to log a newly discovered Kiiplo capability | `TBD` |
-| [templates/HR_INCIDENT_AND_KUDOS_FORM.md](./templates/HR_INCIDENT_AND_KUDOS_FORM.md) | Dual-purpose form for Volunteer Kudos or confidential HR reports | `TBD` |
+| ID | Template | Purpose | Routing |
+| :--- | :--- | :--- | :--- |
+| `TK-FORM-001` | [templates/VOLUNTEER_APPLICATION.md](./templates/VOLUNTEER_APPLICATION.md) | Intake form to join Volunteer Services | GitHub Issue / `TBD` |
+| `TK-FORM-002` | [templates/KIIPLO_DISCOVERY_REPORT.md](./templates/KIIPLO_DISCOVERY_REPORT.md) | Official form to log a Kiiplo capability | GitHub Issue / `TBD` |
+| `TK-FORM-003` | [templates/HR_INCIDENT_AND_KUDOS_FORM.md](./templates/HR_INCIDENT_AND_KUDOS_FORM.md) | Volunteer Kudos or confidential HR report | GitHub Issue (Kudos) / `TBD` |
 
 ---
 
-## Official HR Contact Directory
+## Official Channels & Contact Directory
 
-Team Kiiplo never guesses or fabricates contact details. All unverified channels remain explicitly marked `TBD` until officially confirmed.
+Team Kiiplo never publishes unverified or placeholder contact details. Unconfirmed channels remain `TBD`.
 
-- **HR & Volunteer Services Email:** `TBD`
-- **Volunteer Intake Email:** `TBD`
-- **Confidential Escalation Email:** `TBD`
-- **HR Hotline Phone:** `TBD`
+### Verified Official Channels
+- **Website:** [https://teamkiiplo.github.io/](https://teamkiiplo.github.io/)
+- **GitHub:** [https://github.com/teamkiiplo/teamkiiplo.github.io](https://github.com/teamkiiplo/teamkiiplo.github.io)
+- **Instagram:** `@kiiplo.eaplo`
+- **TikTok:** `@kiiplo.eaplo`
+- **YouTube:** [https://www.youtube.com/@kiiplobyeaplo](https://www.youtube.com/@kiiplobyeaplo) (`@kiiplobyeaplo`)
+- **Threads:** `@kiiplo.eaplo`
+- **Official Hashtags:** `#kiiplo`, `#kiiplotool`, `#kiiplohacker`
+
+### Pending / Unverified Contacts
+- **HR Email:** `TBD`
+- **Volunteer Intake:** `TBD`
+- **Phone:** `TBD`
 - **Mailing Address:** `TBD`
-- **Instagram Reference:** `@kiiplo.eaplo`
-- **Official YouTube Channel:** [Kiiplo by Eaplo](https://www.youtube.com/@kiiplobyeaplo) (`@kiiplobyeaplo`)
-- **Official Hashtags:** `#kiiplo` · `#kiiplotool` · `#kiiplohacker`
+- **LinkedIn:** `TBD`
+- **Discord:** `TBD`
+- **Reddit:** `TBD`
 
 ---
 
-*Issued by the Team Kiiplo Volunteer Services & Human Resources Division. Questions? Start with [FAQ.md](./FAQ.md) or tell us what you can do with your Kiiplo.*
+*Issued by Team Kiiplo (Volunteer Services & HR Division). Questions? Start with [FAQ.md](./FAQ.md) or tell us what you can do with your Kiiplo.*

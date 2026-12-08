@@ -1,115 +1,105 @@
 # Team Kiiplo: Official Volunteer Role Descriptions
 
 **Document ID:** `TK-HR-004`  
-**Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`)  
-**Compensation:** $0.00 Monetary · Unlimited Volunteer Pride & Kiiplo Kudos  
+**Organization:** Team Kiiplo (Volunteer Services & HR Division)  
+**Founder & CEO:** **Prof. Eaplo** (London, UK)  
+**Status:** Permanent Role Directory  
+**Compensation:** $0.00 Monetary | Full Archive Credit & Honorary Titles  
 **Location:** 100% Remote / Asynchronous  
-**Recruiting Desk:** `Email: TBD` · `Phone: TBD`
+**Recruiting Contact:** Volunteer Intake `TBD` | HR Email `TBD` | Phone `TBD`
 
 ---
 
-## Executive Sponsorship & How Roles Work
+## How Volunteer Roles Work
 
-All Volunteer Services roles operate in joyful support of our Founder & CEO, **Prof. Eaplo** (*respect his name!*) and the global **Kiiplo community** that keeps unity and creativity thriving.
+All roles operate in support of our Founder & CEO, **Prof. Eaplo** (London, UK), and the global Kiiplo community.
 
-Every role below is **flexible, unpaid, self-paced, and open to beginners**. You may hold one role, swap roles anytime, or invent a brand-new specialty title with HR's enthusiastic blessing.
+Every role is **unpaid, self-paced, and open to beginners**. You may hold one role, switch roles anytime, contribute as a generalist, or propose a custom honorary title.
 
 ---
 
 ## 1. Volunteer Services & HR Lead
 
-**Summary:**  
-Serves as the friendly, deadpan-serious steward of Team Kiiplo's people, policies, and onboarding experience.
+**Summary:** Stewards Team Kiiplo's volunteers, policies, and onboarding experience.
 
-**Key Responsibilities:**
-- Welcome new volunteers and guide them through [ONBOARDING_PACKET.md](./ONBOARDING_PACKET.md).
-- Maintain the HR documentation suite so policies stay clear, accessible, and 100% aligned with the Golden Rule.
-- Coordinate Kiiplo Kudos recognitions and confidentially handle any Code of Conduct concerns.
-- Keep all `TBD` contact placeholders accurate until officially verified.
+**Responsibilities:**
+- Welcome newcomers and guide them through [ONBOARDING_PACKET.md](./ONBOARDING_PACKET.md).
+- Keep the HR documentation clear, accessible, and aligned with the Golden Rule.
+- Coordinate Kiiplo Kudos recognitions and handle Code of Conduct reports confidentially.
+- Maintain accurate `TBD` placeholders for all unverified contacts.
 
-**Suggested Time Commitment:** 1 to 2 hours per week (asynchronous).  
-**Ideal For:** Organizers, empathetic listeners, and lovers of hilariously well-written handbooks.
+**Suggested Pace:** 1 to 2 hours/week (asynchronous).
 
 ---
 
 ## 2. Chief Kiiplo Discovery Archivist
 
-**Summary:**  
-Curates, categorizes, and celebrates every newly reported Kiiplo capability across the community catalog.
+**Summary:** Reviews, catalogs, and publishes reported Kiiplo capabilities.
 
-**Key Responsibilities:**
+**Responsibilities:**
 - Review incoming [KIIPLO_DISCOVERY_REPORT.md](./templates/KIIPLO_DISCOVERY_REPORT.md) submissions.
 - Verify Golden Rule compliance (documents what a Kiiplo *can do*, never defines what it *is*).
-- Assign official verification numbers (e.g., `HR Field Observation #007`) and difficulty ratings (*Effortless*, *Intermediate*, *Visionary*).
-- Craft warm community prompts encouraging readers to share their own variations.
+- Assign archive IDs (for example, `HR Field Observation #007`) and difficulty ratings (*Effortless*, *Intermediate*, *Visionary*).
+- Prompt the community to share variations and new ideas.
 
-**Suggested Time Commitment:** 1 to 3 hours per week (asynchronous).  
-**Ideal For:** Detail-oriented archivists, catalog lovers, and creative writers.
+**Suggested Pace:** 1 to 3 hours/week (asynchronous).
 
 ---
 
 ## 3. Community Unity Ambassador
 
-**Summary:**  
-Champions radical kindness, creative freedom, and zero gatekeeping wherever Kiiplo enthusiasts gather.
+**Summary:** Champions kindness, creative freedom, and zero gatekeeping across community spaces.
 
-**Key Responsibilities:**
-- Greet newcomers and make sure first-time contributors feel seen and celebrated.
-- Spark joyful conversations asking community members: *"What can YOU do with your Kiiplo?"*
-- Gently remind folks of Article 1 (The Golden Rule) with humor and warmth whenever someone tries to define what a Kiiplo *is*.
-- Spot awesome community moments and submit Kiiplo Kudos nominations.
+**Responsibilities:**
+- Greet newcomers and ensure first-time contributors feel welcome.
+- Ask community members: *"What can YOU do with your Kiiplo?"*
+- Offer friendly reminders of Article 1 whenever someone tries to define what a Kiiplo *is*.
+- Nominate standout contributors for Kiiplo Kudos.
 
-**Suggested Time Commitment:** Flexible: pop in whenever you have 15 minutes.  
-**Ideal For:** Warm connectors, cheerleaders, and natural community builders.
+**Suggested Pace:** Flexible (drop in anytime).
 
 ---
 
 ## 4. Gallery & Visual Historian
 
-**Summary:**  
-Maintains the Kiiplo visual archive so every documented feat looks sharp, accessible, and unmistakable.
+**Summary:** Curates the Kiiplo visual archive so every entry is clear, accurate, and accessible.
 
-**Key Responsibilities:**
-- Organize and caption community-submitted photos and original SVG showcase cards in the gallery.
-- Write clear, descriptive `alt` text for every image so visually impaired and eye-strain-sensitive visitors have a first-class experience.
-- Ensure all gallery visuals respect copyright, privacy (zero unintended PII), and the Golden Rule.
+**Responsibilities:**
+- Organize and caption community photos and visual showcase cards.
+- Write clear, descriptive `alt` text for every image to support screen readers and low-strain viewing.
+- Confirm all visuals follow copyright rules, zero-PII privacy, and the Golden Rule.
 
-**Suggested Time Commitment:** 1 to 2 hours per week (asynchronous).  
-**Ideal For:** Photographers, designers, accessibility advocates, and visual storytellers.
+**Suggested Pace:** 1 to 2 hours/week (asynchronous).
 
 ---
 
 ## 5. Social Channels Steward
 
-**Summary:**  
-Coordinates Team Kiiplo's public voice across social platforms while upholding strict contact hygiene.
+**Summary:** Maintains Team Kiiplo's public voice across verified channels while enforcing contact hygiene.
 
-**Key Responsibilities:**
-- Highlight verified Kiiplo discoveries using `#kiiplo`, `#kiiplotool`, and `#kiiplohacker`.
-- Reference the verified Instagram handle (`@kiiplo.eaplo`) and verified YouTube channel ([Kiiplo by Eaplo](https://www.youtube.com/@kiiplobyeaplo)), and track launch readiness for pending channels (LinkedIn, Discord, Reddit, TikTok; currently `TBD`).
-- Never publish unverified links, emails, or phone numbers.
-- Invite audiences to submit their own Kiiplo capabilities to the community archive.
+**Responsibilities:**
+- Share verified Kiiplo discoveries using `#kiiplo`, `#kiiplotool`, and `#kiiplohacker`.
+- Coordinate updates across verified channels: Website (`https://teamkiiplo.github.io/`), GitHub (`https://github.com/teamkiiplo/teamkiiplo.github.io`), Instagram (`@kiiplo.eaplo`), TikTok (`@kiiplo.eaplo`), YouTube (`@kiiplobyeaplo`), and Threads (`@kiiplo.eaplo`).
+- Keep unverified channels (LinkedIn, Discord, Reddit) and pending contacts clearly marked `TBD`.
+- Invite audiences to share what they can do with a Kiiplo.
 
-**Suggested Time Commitment:** 1 to 2 hours per week (asynchronous).  
-**Ideal For:** Storytellers, meme artisans, and community managers.
+**Suggested Pace:** 1 to 2 hours/week (asynchronous).
 
 ---
 
 ## 6. Field Testing Specialist
 
-**Summary:**  
-Boldly tests and documents everyday, culinary, office, and visionary Kiiplo capabilities in the wild.
+**Summary:** Safely tests and documents everyday, culinary, office, and creative Kiiplo capabilities.
 
-**Key Responsibilities:**
-- Conduct safe, common-sense field trials of Kiiplo capabilities (e.g., opening a pizza, checking fry oil, anchoring desk morale, holding a book page open).
-- Record clear step-by-step observations and safety notes in [KIIPLO_DISCOVERY_REPORT.md](./templates/KIIPLO_DISCOVERY_REPORT.md).
-- Verify community-submitted feats and report back with deadpan scientific gravitas.
+**Responsibilities:**
+- Conduct common-sense field trials (such as opening a pizza, checking fry oil, anchoring desk morale, or holding a book page).
+- Record clear observations and safety notes in [KIIPLO_DISCOVERY_REPORT.md](./templates/KIIPLO_DISCOVERY_REPORT.md).
+- Verify community-submitted capabilities with deadpan scientific rigor.
 
-**Suggested Time Commitment:** Whenever inspiration strikes.  
-**Ideal For:** Tinkerers, home cooks, office morale champions, and curious minds.
+**Suggested Pace:** Whenever inspiration strikes.
 
 ---
 
-## Ready to Apply?
+## How to Join
 
-Complete [templates/VOLUNTEER_APPLICATION.md](./templates/VOLUNTEER_APPLICATION.md) and route it through our official Volunteer Intake channel (`Email: TBD`). No resume required. Just tell us one thing you think a Kiiplo can do!
+Complete [templates/VOLUNTEER_APPLICATION.md](./templates/VOLUNTEER_APPLICATION.md) and submit via GitHub (`https://github.com/teamkiiplo/teamkiiplo.github.io`) or Volunteer Intake (`TBD`). No resume required. Just share one thing a Kiiplo can do.

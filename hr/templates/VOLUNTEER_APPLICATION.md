@@ -1,17 +1,18 @@
 # Team Kiiplo: Official Volunteer Services Application
 
 **Form ID:** `TK-FORM-001`  
-**Routing Destination:** `Email: TBD` · `GitHub Issue Template: volunteer-onboarding.yml`  
-**Phone Desk:** `TBD`
+**Organization:** Team Kiiplo (Volunteer Services & HR Division)  
+**Founder & CEO:** **Prof. Eaplo** (London, UK)  
+**Routing:** GitHub (`https://github.com/teamkiiplo/teamkiiplo.github.io`, `volunteer-onboarding.yml`) | Volunteer Intake `TBD` | Phone `TBD`
 
-> **Privacy Note:** Only share what you are comfortable sharing. A chosen display name or handle is completely sufficient; no legal name, street address, or personal phone number is required.
+> **Privacy Note:** Share only what you are comfortable sharing. A display name or handle is sufficient; no legal name, street address, or personal phone number is required.
 
 ---
 
 ## 1. Applicant Information
 
-- **Preferred Name or Handle:** `[Enter your display name or handle]`
-- **Preferred Contact Channel:** `[Optional, e.g., GitHub handle or TBD]`
+- **Display Name or Handle:** `[Enter your display name or handle]`
+- **Preferred Contact Channel (Optional):** `[e.g., GitHub handle or TBD]`
 - **Time Zone (Optional):** `[Helps with async collaboration]`
 - **Date:** `[YYYY-MM-DD]`
 
@@ -19,7 +20,7 @@
 
 ## 2. Role(s) of Interest
 
-Check any that spark joy (see [../ROLE_DESCRIPTIONS.md](../ROLE_DESCRIPTIONS.md)):
+Select any that interest you (see [../ROLE_DESCRIPTIONS.md](../ROLE_DESCRIPTIONS.md)):
 
 - [ ] Volunteer Services & HR Lead
 - [ ] Chief Kiiplo Discovery Archivist
@@ -27,41 +28,40 @@ Check any that spark joy (see [../ROLE_DESCRIPTIONS.md](../ROLE_DESCRIPTIONS.md)
 - [ ] Gallery & Visual Historian
 - [ ] Social Channels Steward
 - [ ] Field Testing Specialist
-- [ ] Free-Roaming Generalist / Surprise Me!
-- [ ] Custom Honorary Title Idea: `[Write your dream title here]`
+- [ ] Flexible Generalist
+- [ ] Custom Honorary Title Idea: `[Optional]`
 
 ---
 
-## 3. Availability & Working Style
+## 3. Availability & Preferences
 
-- **Comfortable Pace:**
+- **Preferred Pace:**
   - [ ] Occasional drop-in (whenever inspiration strikes)
   - [ ] Light async (1 to 2 hours/week)
-  - [ ] Enthusiastic regular (2+ hours/week)
+  - [ ] Regular async (2+ hours/week)
 - **Accessibility or Communication Preferences (Optional):**  
-  `[Let us know how we can make collaborating effortless for you]`
+  `[Optional note on how we can make collaborating comfortable for you]`
 
 ---
 
-## 4. The Kiiplo Creativity Prompt
+## 4. The Kiiplo Prompt
 
-*Remember Article 1 (The Golden Rule): Never define what a Kiiplo is beyond "a Kiiplo"; only tell us what it can do!*
+*Article 1 (The Golden Rule): Never define what a Kiiplo is beyond "a Kiiplo." Only tell us what it can do.*
 
-**What is one real, everyday, or delightfully visionary thing YOU can do with a Kiiplo?**
+**What is one real or creative thing YOU can do with a Kiiplo?**
 
 > `[Write your answer here]`
 
 ---
 
-## 5. Golden Rule & Code of Conduct Confirmation
+## 5. Acknowledgment
 
-- [ ] I have read [../CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) and agree to uphold radical kindness, creative freedom, and zero gatekeeping.
-- [ ] I solemnly affirm Article 1: **A Kiiplo is a Kiiplo.**
-- [ ] I understand that Team Kiiplo is an unpaid, zero-stress, asynchronous volunteer community with unlimited PTO (*Paid Time Observing Kiiplos*).
+- [ ] I have read [../CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) and agree to uphold kindness, creative freedom, and zero gatekeeping.
+- [ ] I affirm Article 1: **A Kiiplo is a Kiiplo.**
+- [ ] I understand Team Kiiplo is an unpaid, asynchronous volunteer organization with unlimited PTO (*Paid Time Observing Kiiplos*).
 
 ---
 
-## Submission Instructions
+## Submission
 
-1. Copy this completed form.
-2. Submit via the repository's **Join Team Kiiplo Volunteer Services** issue template, or route to our official Volunteer Intake channel (`Email: TBD`).
+Submit this completed form via the GitHub repository (`https://github.com/teamkiiplo/teamkiiplo.github.io`) using the Volunteer Onboarding issue template, or via Volunteer Intake (`TBD`).
