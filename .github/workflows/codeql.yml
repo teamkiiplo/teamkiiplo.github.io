@@ -1,0 +1,47 @@
+# PROGRAM / FILE: .github/workflows/codeql.yml
+# PROGRAMMER:     Team Kiiplo Volunteer Services (Security Engineering)
+# LAST MODIFIED:  2026-12-08
+# PURPOSE:        Automated open-source CodeQL static application security testing (SAST)
+#                 for JavaScript/TypeScript and Python across the Team Kiiplo repository.
+#                 Runs free forever on public GitHub repositories.
+
+name: CodeQL Security Scan
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  schedule:
+    # Weekly Monday security sweep (09:15 UTC) to catch newly published vulnerability queries.
+    - cron: "15 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ["javascript-typescript", "python"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"
