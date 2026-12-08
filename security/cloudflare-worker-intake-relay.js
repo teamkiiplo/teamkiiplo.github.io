@@ -1,6 +1,6 @@
 /*
  * PROGRAM / FILE: security/cloudflare-worker-intake-relay.js
- * PROGRAMMER:     Adversarial Security & Anti-Spam Engineer — Team Kiiplo Volunteer Services & HR Division
+ * PROGRAMMER:     Adversarial Security & Anti-Spam Engineer - Team Kiiplo Volunteer Services & HR Division
  * LAST MODIFIED:  2026-12-08
  * PURPOSE:        Zero-storage, NATO-grade Cloudflare Worker (free tier) that relays
  *                 Team Kiiplo Volunteer Services contact intake submissions from the
@@ -48,23 +48,22 @@ const MAX_RATE_BUCKETS = 1000;
 // Official Cloudflare Turnstile server-side verification endpoint.
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
-// Strict per-field length caps matching the static site intake form constraints.
+// Strict per-field length caps matching the static site Message Us & Fan Mail form.
 const FIELD_LIMITS = Object.freeze({
   name: 80,
   interest: 80,
   email: 120,
-  phone: 30,
-  message: 600,
+  phone: 40,
+  message: 800,
   turnstileToken: 2048,
 });
 
-// Allowlisted volunteer interest tracks accepted by Volunteer Services intake.
+// Allowlisted topics accepted by the Team Kiiplo Message Us & Fan Mail intake.
 const ALLOWED_INTERESTS = new Set([
+  "Fan Mail",
+  "General Message",
   "Volunteer Onboarding",
-  "HR & Community Welcoming",
-  "Kiiplo Field Archiving",
-  "Partnerships & Community Events",
-  "General Inquiry",
+  "HR Inquiry",
 ]);
 
 // Ephemeral in-isolate rate-limit ledger: Map<clientKey, { count: number, resetAt: number }>.
@@ -429,14 +428,24 @@ export default {
     }
 
     // 12. Strictly validate and sanitize all intake fields (strip CR/LF/control chars).
-    const name = sanitizeSingleLine(payload.name, FIELD_LIMITS.name);
+    //     Email, phone, and name are optional so visitors can send anonymous fan mail.
+    const rawName = sanitizeSingleLine(payload.name, FIELD_LIMITS.name);
+    const name = rawName || "Anonymous Fan";
     const rawInterest = sanitizeSingleLine(payload.interest, FIELD_LIMITS.interest);
-    const interest = ALLOWED_INTERESTS.has(rawInterest) ? rawInterest : "General Inquiry";
-    const email = sanitizeSingleLine(payload.email, FIELD_LIMITS.email);
-    const phone = sanitizePhone(payload.phone);
+    const interest = ALLOWED_INTERESTS.has(rawInterest) ? rawInterest : "General Message";
+    const rawEmail = sanitizeSingleLine(payload.email, FIELD_LIMITS.email);
+    const rawPhone = sanitizeSingleLine(payload.phone, FIELD_LIMITS.phone);
+    const phone = sanitizePhone(rawPhone);
     const message = sanitizeSingleLine(payload.message, FIELD_LIMITS.message);
 
-    if (!name || !isPlausibleEmail(email)) {
+    // Require a non-empty message/fan mail note; validate email/phone only if provided.
+    if (!message) {
+      return jsonResponse({ ok: false, error: "Invalid request" }, 400, allowedOrigin);
+    }
+    if (rawEmail && !isPlausibleEmail(rawEmail)) {
+      return jsonResponse({ ok: false, error: "Invalid request" }, 400, allowedOrigin);
+    }
+    if (rawPhone && phone.replace(/\D/g, "").length < 7) {
       return jsonResponse({ ok: false, error: "Invalid request" }, 400, allowedOrigin);
     }
 
@@ -447,9 +456,9 @@ export default {
       receivedAtUtc: new Date().toISOString(),
       name,
       interest,
-      email,
+      email: rawEmail || "Not provided",
       phone,
-      message: message || "Not provided",
+      message,
     };
 
     try {

@@ -2,8 +2,8 @@
   "algorithm": "sha384",
   "files": {
     "app.js": {
-      "bytes": 80549,
-      "integrity": "sha384-MR3zglbyxyOMWORGXUbezqcWvzDCiiskfPuiqY/XmYkL0PgY4LM7SEOidw8s1Ti4"
+      "bytes": 87997,
+      "integrity": "sha384-hzgB+c840M6+3cXdR7gRVYXAJJ7qDyJZfGiSvSOwm+LzFVgtamrQk0b83nismhsV"
     },
     "assets/kiiplo-01-pizza-protocol.svg": {
       "bytes": 5304,

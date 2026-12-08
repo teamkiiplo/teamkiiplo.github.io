@@ -1643,33 +1643,139 @@
   }
 
   /**
-   * Wire the Zero-PII-at-Rest contact intake form with honeypot check,
-   * safe local preview while INTAKE_ENDPOINT is "TBD", and 1-click RAM wipe.
+   * Display the accessible moderation alert banner inside the Join & Links
+   * contact form naming the exact blocked word and detected language/category.
+   * Builds nodes exclusively with createEl / replaceChildren (zero innerHTML).
+   *
+   * @param result Blocking ModerationResult returned by moderateSubmission().
+   */
+  function showIntakeModAlert(result: ModerationResult): void {
+    const alertEl = document.getElementById("intake-mod-alert");
+    if (!alertEl) {
+      return;
+    }
+
+    // Build structured alert content via pure DOM nodes (zero innerHTML).
+    const lead = createEl(
+      "strong",
+      "moderation-alert-lead",
+      `Blocked word: "${result.matchedWord}" (${result.language})`
+    );
+    const detail = createEl("span", "moderation-alert-detail", result.reason);
+
+    // Replace any prior alert atomically and move keyboard focus to the banner.
+    alertEl.replaceChildren(lead, detail);
+    alertEl.hidden = false;
+    alertEl.focus();
+  }
+
+  /**
+   * Hide and clear the Join & Links moderation alert banner cleanly.
+   * Prevents stale warning banners from lingering after the user edits or wipes.
+   */
+  function clearIntakeModAlert(): void {
+    const alertEl = document.getElementById("intake-mod-alert");
+    if (!alertEl) {
+      return;
+    }
+    // Remove all child nodes and collapse container via [hidden].
+    alertEl.replaceChildren();
+    alertEl.hidden = true;
+  }
+
+  /**
+   * Validate an optional callback phone number only when the visitor supplied one.
+   * Accepts digits, spaces, +, hyphens, parentheses, and dots with >= 7 digits.
+   *
+   * @param phone Sanitized optional phone string.
+   * @returns True when blank or structurally plausible for callback use.
+   */
+  function isPlausibleOptionalPhone(phone: string): boolean {
+    if (!phone) {
+      return true;
+    }
+    // Reject unexpected symbols and verify at least 7 dialable digits exist.
+    if (!/^[0-9+\-() .]{7,40}$/.test(phone)) {
+      return false;
+    }
+    const digitCount = phone.replace(/\D/g, "").length;
+    return digitCount >= 7 && digitCount <= 15;
+  }
+
+  /**
+   * Wire the Zero-PII-at-Rest Message Us & Fan Mail form with 27-language
+   * exact banned-word moderation, optional Email/Phone for anonymous fan mail,
+   * memory-only private draft while INTAKE_ENDPOINT is "TBD", TLS 1.3 JSON
+   * POST relay when deployed, and 1-click immediate RAM wipe.
    */
   function initContactIntake(): void {
     const form = document.getElementById("contact-intake-form") as HTMLFormElement | null;
     const clearBtn = document.getElementById("intake-clear-btn");
     const statusEl = document.getElementById("intake-status");
+    const draftEl = document.getElementById("intake-draft");
     if (!form || !statusEl) {
       return;
     }
 
-    // Wipe every form field from browser memory immediately on request.
+    const nameEl = document.getElementById("intake-name") as HTMLInputElement | null;
+    const interestEl = document.getElementById("intake-interest") as HTMLSelectElement | null;
+    const emailEl = document.getElementById("intake-email") as HTMLInputElement | null;
+    const phoneEl = document.getElementById("intake-phone") as HTMLInputElement | null;
+    const messageEl = document.getElementById("intake-message") as HTMLTextAreaElement | null;
+
+    // Track form open timestamp and memory-only private draft strictly in RAM.
+    // Zero writes to localStorage, sessionStorage, or cookies ever occur here.
+    let intakeOpenedAt = Date.now();
+    let activeIntakeDraft: string | null = null;
+
+    // Clear the moderation alert as soon as the visitor revises name or message.
+    const handleLiveEdit = (): void => {
+      clearIntakeModAlert();
+    };
+    if (nameEl) {
+      nameEl.addEventListener("input", handleLiveEdit);
+    }
+    if (messageEl) {
+      messageEl.addEventListener("input", handleLiveEdit);
+    }
+
+    // Wipe name, email, phone, message, alert, and private draft from RAM now.
     const wipeFormMemory = (announce: boolean): void => {
       form.reset();
+      if (nameEl) {
+        nameEl.value = "";
+      }
+      if (emailEl) {
+        emailEl.value = "";
+      }
+      if (phoneEl) {
+        phoneEl.value = "";
+      }
+      if (messageEl) {
+        messageEl.value = "";
+      }
+      // Overwrite and release the ephemeral in-memory draft reference.
+      activeIntakeDraft = null;
+      intakeOpenedAt = Date.now();
+      clearIntakeModAlert();
+      if (draftEl) {
+        draftEl.replaceChildren();
+        draftEl.hidden = true;
+      }
       if (announce) {
         statusEl.className = "form-note note-ok";
         statusEl.textContent = "Cleared from memory. Nothing is saved on this site.";
       }
     };
 
+    // Wire the 1-click Clear Now button for instant volatile-RAM erasure.
     if (clearBtn) {
       clearBtn.addEventListener("click", () => {
         wipeFormMemory(true);
       });
     }
 
-    form.addEventListener("submit", (event: SubmitEvent) => {
+    form.addEventListener("submit", async (event: SubmitEvent) => {
       event.preventDefault();
 
       // Silent honeypot trap: discard automated bot submissions without feedback.
@@ -1681,46 +1787,122 @@
         return;
       }
 
-      const nameEl = document.getElementById("intake-name") as HTMLInputElement | null;
-      const interestEl = document.getElementById("intake-interest") as HTMLSelectElement | null;
-      const emailEl = document.getElementById("intake-email") as HTMLInputElement | null;
-      const phoneEl = document.getElementById("intake-phone") as HTMLInputElement | null;
-      const noteEl = document.getElementById("intake-note") as HTMLTextAreaElement | null;
+      // Read and sanitize all form inputs strictly inside this ephemeral callback.
+      const rawName = cleanInputText(nameEl ? nameEl.value : "", 80);
+      const interest = cleanInputText(interestEl ? interestEl.value : "", 60) || "Fan Mail";
+      const email = cleanInputText(emailEl ? emailEl.value : "", 120);
+      const phone = cleanInputText(phoneEl ? phoneEl.value : "", 40);
+      const message = cleanMultilineText(messageEl ? messageEl.value : "", 800);
 
-      // Ephemeral payload lives strictly inside this callback stack (zero persistence).
+      // Step 1: Run 27-language exact banned-word moderation BEFORE preparing/sending.
+      const modResult = moderateSubmission({
+        title: interest,
+        body: message,
+        author: rawName,
+      });
+      if (!modResult.allowed) {
+        showIntakeModAlert(modResult);
+        statusEl.className = "form-note note-warn";
+        statusEl.textContent =
+          "Message blocked by community moderation. Please revise the flagged word above.";
+        return;
+      }
+      clearIntakeModAlert();
+
+      // Step 2: Require a fan mail note or message (at least 2 characters).
+      if (message.length < 2) {
+        statusEl.className = "form-note note-warn";
+        statusEl.textContent = "Please write a short message or fan mail note before sending.";
+        return;
+      }
+
+      // Step 3: Validate optional email format only when the visitor provided one.
+      if (email.length > 0 && !isPlausibleEmail(email)) {
+        statusEl.className = "form-note note-warn";
+        statusEl.textContent =
+          "Please enter a valid email address, or leave Email blank to send anonymously.";
+        return;
+      }
+
+      // Step 4: Validate optional phone format only when the visitor provided one.
+      if (!isPlausibleOptionalPhone(phone)) {
+        statusEl.className = "form-note note-warn";
+        statusEl.textContent =
+          "Please enter a valid phone number (at least 7 digits), or leave Phone blank.";
+        return;
+      }
+
+      // Ephemeral payload lives strictly in volatile RAM with zero browser storage.
       const payload: IntakePayload = {
-        name: cleanInputText(nameEl ? nameEl.value : "", 80),
-        interest: cleanInputText(interestEl ? interestEl.value : "", 60),
-        email: cleanInputText(emailEl ? emailEl.value : "", 120),
-        phone: cleanInputText(phoneEl ? phoneEl.value : "", 40),
-        note: cleanMultilineText(noteEl ? noteEl.value : "", 300),
+        name: rawName || "Anonymous Fan",
+        interest,
+        email,
+        phone,
+        message,
       };
 
-      // Validate name or handle gently.
-      if (payload.name.length < 2) {
-        statusEl.className = "form-note note-warn";
-        statusEl.textContent = "Please enter your name or handle (at least 2 characters).";
-        return;
-      }
-
-      // Validate basic email structure gently.
-      if (!isPlausibleEmail(payload.email)) {
-        statusEl.className = "form-note note-warn";
-        statusEl.textContent = "Please enter a valid email address.";
-        return;
-      }
-
-      // Safe local preview mode while INTAKE_ENDPOINT remains "TBD".
+      // Safe memory-only private draft mode while INTAKE_ENDPOINT remains "TBD".
       if (INTAKE_ENDPOINT === "TBD") {
+        // Assemble a private RAM-only draft summary containing the sanitized message.
+        activeIntakeDraft = [
+          `Topic: ${payload.interest}`,
+          `From: ${payload.name}`,
+          `Email: ${payload.email || "Not provided (anonymous)"}`,
+          `Phone: ${payload.phone || "Not provided"}`,
+          `Message: ${payload.message}`,
+        ].join(" | ");
+
+        if (draftEl) {
+          draftEl.replaceChildren(
+            createEl("strong", undefined, "Private RAM-only draft: "),
+            createEl("span", undefined, activeIntakeDraft)
+          );
+          draftEl.hidden = false;
+        }
         statusEl.className = "form-note note-ok";
         statusEl.textContent =
-          `Intake relay is currently TBD. Validated locally for ${payload.name} (${payload.interest}) with zero network send and zero browser storage. Click "Clear Now" anytime to wipe memory.`;
+          "Relay endpoint is currently TBD. Private draft prepared in memory only with zero network send and zero browser storage. Click Clear Now anytime to wipe memory.";
         return;
       }
 
-      // Future HTTPS relay path once INTAKE_ENDPOINT is deployed.
-      statusEl.className = "form-note note-ok";
-      statusEl.textContent = "Sending encrypted intake to Team Kiiplo Volunteer Services...";
+      // Live TLS 1.3 JSON POST relay path once INTAKE_ENDPOINT is deployed.
+      statusEl.className = "form-note";
+      statusEl.textContent = "Sending encrypted message to Team Kiiplo...";
+
+      try {
+        // Forward sanitized JSON payload directly to the zero-storage Cloudflare Worker.
+        const response = await fetch(INTAKE_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: payload.name,
+            interest: payload.interest,
+            email: payload.email,
+            phone: payload.phone,
+            message: payload.message,
+            elapsedMs: Date.now() - intakeOpenedAt,
+          }),
+        });
+
+        if (!response.ok) {
+          statusEl.className = "form-note note-warn";
+          statusEl.textContent = `Could not send right now (HTTP ${response.status}). Please try again.`;
+          return;
+        }
+
+        // Wipe all fields from volatile RAM immediately after successful relay.
+        wipeFormMemory(false);
+        statusEl.className = "form-note note-ok";
+        statusEl.textContent =
+          "Message sent privately to Team Kiiplo! Your form has been wiped from memory.";
+      } catch {
+        // Keep form text on transient network errors so the visitor can retry.
+        statusEl.className = "form-note note-warn";
+        statusEl.textContent = "Could not connect right now. Please try again shortly.";
+      }
     });
   }
 

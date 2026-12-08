@@ -198,16 +198,16 @@ interface HrQuickAnswer {
  * Ephemeral in-memory contact intake payload. NEVER written to browser storage.
  */
 interface IntakePayload {
-  /** Volunteer or visitor display name. */
+  /** Volunteer or fan display name (or "Anonymous Fan" when omitted). */
   name: string;
-  /** Selected area of interest in Team Kiiplo. */
+  /** Selected topic (Fan Mail, General Message, Volunteer Onboarding, HR Inquiry). */
   interest: string;
-  /** Contact email address held strictly in RAM until cleared or submitted. */
+  /** Optional contact email address held strictly in RAM until cleared or sent. */
   email: string;
-  /** Optional phone number held strictly in RAM until cleared or submitted. */
+  /** Optional phone number held strictly in RAM until cleared or sent. */
   phone: string;
-  /** Optional short note describing how they want to contribute. */
-  note: string;
+  /** Required fan mail, question, or volunteer message held strictly in RAM. */
+  message: string;
 }
 
 // ----------------------------------------------------------------------------

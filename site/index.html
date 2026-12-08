@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./styles.css" integrity="sha384-1bkzb9CNg+kHq5Uv0l7t+gv9vMJ9yz02wEOH2/oq9iW6SCm9mfRxavySxU5Hqrns">
   <script src="./security.js" defer></script>
   <script src="./moderation.js" defer></script>
-  <script src="./app.js" integrity="sha384-MR3zglbyxyOMWORGXUbezqcWvzDCiiskfPuiqY/XmYkL0PgY4LM7SEOidw8s1Ti4" defer></script>
+  <script src="./app.js" integrity="sha384-hzgB+c840M6+3cXdR7gRVYXAJJ7qDyJZfGiSvSOwm+LzFVgtamrQk0b83nismhsV" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -166,8 +166,8 @@
     <section id="panel-join" class="tab-panel" role="tabpanel" aria-labelledby="tab-join" data-tab-panel="join" hidden>
       <div class="join-grid">
         <form id="contact-intake-form" class="card form-card" novalidate>
-          <h2 class="section-heading">Leave Your Email or Phone</h2>
-          <p class="section-intro">Your info never lives on this website, GitHub, or cookies.</p>
+          <h2 class="section-heading">Message Us &amp; Fan Mail</h2>
+          <p class="section-intro">Send fan mail, ask a question, or leave your email or phone to volunteer. Nothing you type is ever stored on this website, GitHub, or cookies.</p>
 
           <!-- Hidden honeypot field to catch automated spam bots silently -->
           <div class="hp-field" aria-hidden="true">
@@ -176,24 +176,29 @@
           </div>
 
           <div class="field">
-            <label class="field-label" for="intake-name">Name or Handle</label>
-            <input id="intake-name" class="text-input" type="text" maxlength="80" required placeholder="Your name" autocomplete="off">
+            <label class="field-label" for="intake-name">Name or Handle (Optional)</label>
+            <input id="intake-name" class="text-input" type="text" maxlength="80" placeholder="Your name or leave blank for anonymous" autocomplete="off">
           </div>
 
           <div class="field">
-            <label class="field-label" for="intake-interest">How you'd like to help</label>
+            <label class="field-label" for="intake-interest">Topic</label>
             <select id="intake-interest" class="text-input">
-              <option value="Volunteer Services &amp; HR">Volunteer Services &amp; HR</option>
-              <option value="Field Capability Archivist">Field Capability Archivist</option>
-              <option value="Community Welcomer">Community Welcomer</option>
-              <option value="Press or Partnership">Press or Partnership</option>
+              <option value="Fan Mail">Fan Mail</option>
+              <option value="General Message">General Message</option>
+              <option value="Volunteer Onboarding">Volunteer Onboarding</option>
+              <option value="HR Inquiry">HR Inquiry</option>
             </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="intake-message">Message / Fan Mail</label>
+            <textarea id="intake-message" class="text-input text-area" rows="3" maxlength="800" required placeholder="Write a note, fan mail for Prof. Eaplo, or a question..."></textarea>
           </div>
 
           <div class="field-pair">
             <div class="field">
-              <label class="field-label" for="intake-email">Email</label>
-              <input id="intake-email" class="text-input" type="email" maxlength="120" required placeholder="Your email address" autocomplete="off">
+              <label class="field-label" for="intake-email">Email (Optional)</label>
+              <input id="intake-email" class="text-input" type="email" maxlength="120" placeholder="Optional, if you want a reply" autocomplete="off">
             </div>
             <div class="field">
               <label class="field-label" for="intake-phone">Phone (Optional)</label>
@@ -201,16 +206,14 @@
             </div>
           </div>
 
-          <div class="field">
-            <label class="field-label" for="intake-note">Short Note (Optional)</label>
-            <textarea id="intake-note" class="text-input text-area" rows="3" maxlength="300" placeholder="Say hello to Volunteer Services..."></textarea>
-          </div>
+          <div id="intake-mod-alert" class="moderation-alert mod-alert" role="alert" tabindex="-1" hidden></div>
 
           <div class="action-row">
-            <button class="accent-btn" type="submit">Preview Intake</button>
+            <button class="accent-btn" type="submit">Send Message</button>
             <button id="intake-clear-btn" class="ghost-btn" type="button">Clear Now</button>
           </div>
           <p id="intake-status" class="form-note" aria-live="polite"></p>
+          <div id="intake-draft" class="form-note" aria-live="polite" hidden></div>
         </form>
 
         <div class="links-col">
