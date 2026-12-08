@@ -1,171 +1,138 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="paper">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Team Kiiplo Volunteer Studio: one tool, indefinite use! Explore real @kiiplobyeaplo field footage, share a Kiiplo use, visit the HR Desk, and connect with official channels.">
-  <title>Team Kiiplo | One Tool, Indefinite Use!</title>
+  <meta name="description" content="Team Kiiplo Volunteer Services and HR for the Kiiplo community, honoring CEO Prof. Eaplo (London, UK). One tool, indefinite use.">
+  <title>Team Kiiplo | One tool, indefinite use.</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css" integrity="sha384-/AvJdAmeJz7J4zR2gWsLvQXR2GiuVjuwTTZc3FBjpoC+GR8VpTyOeQ4P3p1UskQW">
+  <link rel="stylesheet" href="./styles.css" integrity="sha384-G+nH2We3rqac08V8IP5wS9e0DgjtkHzwPnzmuPpZBDr73DK200ei0ErbKKg69gjv">
   <script src="./security.js" defer></script>
-  <script src="./app.js" integrity="sha384-ahXEM0z1yr2hTcbB6pDJo8xccUFhGNlG0x2iwB3oq2pV4+kLsLSa90ISQ00RIt6O" defer></script>
+  <script src="./app.js" integrity="sha384-nyjDck7pbz7Av6YgZ1oryp7PM2lqTUBLU4v3kG15IJwh48UwO/SjnlJN4xPBrZKM" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#studio-main">Skip to studio content</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Sticky Tactile Top Bar -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="brand-cluster">
-        <a class="brand-mark" href="#gallery" data-jump-tab="gallery" aria-label="Team Kiiplo home">
-          <span class="brand-block" aria-hidden="true">K</span>
-          <span class="brand-word">KIIPLO</span>
-        </a>
-        <span class="sticker-badge" title="Handmade in London by Prof. Eaplo">HANDMADE IN LONDON · £4.95</span>
+  <!-- Minimal, Spacious Top Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="brand-name" href="#gallery" data-jump-tab="gallery">Team Kiiplo</a>
+        <button id="nav-back-btn" class="ghost-btn back-btn" type="button" aria-label="Go back to previous tab" hidden>← Back</button>
       </div>
 
-      <button id="nav-back-btn" class="chunky-btn chunky-btn-ghost nav-back-btn" type="button" aria-label="Go back to previous tab" hidden>← Back</button>
-
-      <nav class="studio-tabs" role="tablist" aria-label="Team Kiiplo Studio Sections">
-        <button id="tab-gallery" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-gallery" data-tab-target="gallery">Gallery</button>
+      <nav class="site-tabs" role="tablist" aria-label="Team Kiiplo Sections">
+        <button id="tab-gallery" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-gallery" data-tab-target="gallery">Photos</button>
         <button id="tab-share" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-share" data-tab-target="share" tabindex="-1">Share a Use</button>
         <button id="tab-hr" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-hr" data-tab-target="hr" tabindex="-1">HR Desk</button>
         <button id="tab-join" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-join" data-tab-target="join" tabindex="-1">Join &amp; Links</button>
       </nav>
 
-      <button id="theme-toggle" class="chunky-btn chunky-btn-ghost theme-btn" type="button" aria-pressed="false">☀ Warm Paper</button>
+      <button id="theme-toggle" class="ghost-btn theme-btn" type="button" aria-pressed="false">Night</button>
     </div>
   </header>
 
-  <main id="studio-main" class="studio-shell">
-    <!-- Compact Playful Hero (< 35% viewport height) -->
-    <section class="hero-strip" aria-label="Kiiplo Golden Rule and Random Use Ticker">
-      <div class="hero-copy">
-        <p class="hero-eyebrow">CEO PROF. EAPLO · EAST LONDON, UK · VOLUNTEER STUDIO</p>
-        <h1 class="hero-title">One tool, <span class="accent-yellow">indefinite use!</span></h1>
-        <p class="hero-sub">A Kiiplo is a Kiiplo. We never say what it is, only what it can do. You can't just own it; you have to deserve it!</p>
-      </div>
-
-      <div class="ticker-box" aria-live="polite">
-        <div class="ticker-top">
-          <button id="random-use-btn" class="chunky-btn chunky-btn-yellow" type="button">🎲 Random Kiiplo Use</button>
-          <span id="ticker-tag" class="ticker-tag">@kiiplobyeaplo</span>
-        </div>
-        <div id="ticker-readout" class="ticker-readout">
-          <strong id="ticker-label" class="ticker-label">Soft Cheese Protocol</strong>
-          <span id="ticker-note" class="ticker-note">Glides through delicate cheese boards with effortless East London composure.</span>
-        </div>
+  <main id="main-content" class="page-shell">
+    <!-- Calm, Friendly Hero -->
+    <section class="hero" aria-label="Welcome to Team Kiiplo">
+      <h1 class="hero-title">One tool, indefinite use.</h1>
+      <p class="hero-sub">Volunteer Services &amp; HR for the Kiiplo community, honoring CEO <strong>Prof. Eaplo</strong> (London, UK). We never say what a Kiiplo is, only what it can do.</p>
+      <div class="hero-surprise">
+        <button id="random-use-btn" class="accent-btn" type="button">Surprise Me</button>
+        <p id="ticker-readout" class="surprise-line" aria-live="polite"></p>
       </div>
     </section>
 
-    <!-- TAB 1: GALLERY (Default Active Tab) -->
-    <section id="panel-gallery" class="studio-panel is-visible" role="tabpanel" aria-labelledby="tab-gallery" data-tab-panel="gallery">
-      <div class="toolbar-row">
-        <div id="gallery-filters" class="pill-bar" role="group" aria-label="Filter Kiiplo gallery by category"></div>
-        <div class="search-cluster">
-          <label class="sr-only" for="gallery-search">Search Kiiplo uses</label>
-          <input id="gallery-search" class="studio-input search-input" type="search" placeholder="Search uses (pizza, trolley, desk)..." autocomplete="off">
-          <span id="gallery-count" class="count-chip" aria-live="polite">12 uses</span>
-        </div>
-      </div>
-
-      <div id="gallery-grid" class="bento-grid" aria-live="polite"></div>
+    <!-- TAB 1: PHOTOS (6 Real Kiiplo Photos from Prof. Eaplo) -->
+    <section id="panel-gallery" class="tab-panel is-visible" role="tabpanel" aria-labelledby="tab-gallery" data-tab-panel="gallery">
+      <div id="gallery-grid" class="photo-grid" aria-live="polite"></div>
     </section>
 
-    <!-- TAB 2: SHARE A USE -->
-    <section id="panel-share" class="studio-panel" role="tabpanel" aria-labelledby="tab-share" data-tab-panel="share" hidden>
-      <div class="two-col-studio">
-        <form id="share-use-form" class="studio-card" novalidate>
-          <div class="card-head">
-            <h2 class="card-title">What Did Your Kiiplo Do?</h2>
-            <span class="mini-tag tag-mint">GOLDEN RULE CHECK</span>
-          </div>
-          <p class="card-intro">Log a verified field capability. Remember: describe what it can do, never what it is.</p>
+    <!-- TAB 2: SHARE A USE (Single Cozy Centered Form) -->
+    <section id="panel-share" class="tab-panel" role="tabpanel" aria-labelledby="tab-share" data-tab-panel="share" hidden>
+      <div class="share-wrap">
+        <form id="share-use-form" class="card form-card" novalidate>
+          <h2 class="section-heading">Share a Kiiplo Use</h2>
+          <p class="section-intro">Tell the community what your Kiiplo accomplished. Keep it simple and keep the mystery alive.</p>
 
-          <div class="field-group">
-            <label class="field-label" for="share-title">Use Title</label>
-            <input id="share-title" class="studio-input" type="text" maxlength="80" placeholder="e.g., Midnight Toast Rescue Protocol" autocomplete="off">
+          <div class="field">
+            <label class="field-label" for="share-title">Title</label>
+            <input id="share-title" class="text-input" type="text" maxlength="80" required placeholder="e.g., Friday Night Pizza Rescue" autocomplete="off">
           </div>
 
-          <div class="field-row">
-            <div class="field-group">
-              <label class="field-label" for="share-category">Category</label>
-              <select id="share-category" class="studio-input">
-                <option value="Everyday">Everyday</option>
-                <option value="Culinary">Culinary</option>
-                <option value="Creative">Creative</option>
-                <option value="Office &amp; HR">Office &amp; HR</option>
-                <option value="Community">Community</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="share-handle">Your Name or Handle</label>
-              <input id="share-handle" class="studio-input" type="text" maxlength="50" placeholder="e.g., @volunteer42" autocomplete="off">
-            </div>
+          <div class="field">
+            <label class="field-label" for="share-action">What your Kiiplo did</label>
+            <textarea id="share-action" class="text-input text-area" rows="4" maxlength="420" required placeholder="Describe the moment, task, or clever move..."></textarea>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="share-action">What Your Kiiplo Accomplished</label>
-            <textarea id="share-action" class="studio-input studio-textarea" rows="4" maxlength="420" placeholder="Describe the exact scenario, move, or breakthrough..."></textarea>
+          <div class="field">
+            <label class="field-label" for="share-handle">Optional Name</label>
+            <input id="share-handle" class="text-input" type="text" maxlength="50" placeholder="e.g., Alex or @volunteer42" autocomplete="off">
           </div>
 
-          <p id="golden-rule-warning" class="rule-alert" role="alert" hidden></p>
+          <label class="checkbox-row" for="share-golden-rule">
+            <input id="share-golden-rule" class="checkbox-input" type="checkbox" required>
+            <span>Golden Rule: I described what my Kiiplo can do, not what it is.</span>
+          </label>
 
-          <div class="btn-row">
-            <button id="share-reset-btn" class="chunky-btn chunky-btn-ghost" type="button">Reset Draft</button>
+          <p id="golden-rule-warning" class="form-note note-warn" role="alert" hidden></p>
+
+          <div class="action-row">
+            <button class="accent-btn" type="submit">Prepare Report</button>
+            <button id="share-reset-btn" class="ghost-btn" type="button">Reset</button>
           </div>
+          <p id="share-status" class="form-note" aria-live="polite"></p>
         </form>
 
-        <div class="studio-card preview-card">
-          <div class="card-head">
-            <h2 class="card-title">Live Markdown Card</h2>
-            <span class="mini-tag tag-yellow">READY TO PASTE</span>
+        <div id="share-output-wrap" class="card output-card" hidden>
+          <h3 class="output-heading">Ready to Copy</h3>
+          <p class="section-intro">Copy this report and paste it into a Team Kiiplo GitHub Issue.</p>
+          <pre id="share-markdown-preview" class="code-preview"></pre>
+          <div class="action-row">
+            <button id="share-copy-btn" class="accent-btn" type="button">Copy Report</button>
+            <a class="ghost-btn" href="https://github.com/teamkiiplo/teamkiiplo.github.io/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issues ↗</a>
           </div>
-          <p class="card-intro">Copy this formatted report and drop it straight into a GitHub Issue or PR.</p>
-          <pre id="share-markdown-preview" class="markdown-box"></pre>
-          <div class="btn-row">
-            <button id="share-copy-btn" class="chunky-btn chunky-btn-yellow" type="button">Copy Markdown Card</button>
-            <a class="chunky-btn chunky-btn-mint" href="https://github.com/teamkiiplo/teamkiiplo.github.io/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issues ↗</a>
-          </div>
-          <p id="share-status" class="form-status" aria-live="polite"></p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: HR DESK -->
-    <section id="panel-hr" class="studio-panel" role="tabpanel" aria-labelledby="tab-hr" data-tab-panel="hr" hidden>
-      <div class="two-col-studio hr-layout">
-        <div class="studio-card">
-          <div class="card-head">
-            <h2 class="card-title">Official HR Quick Answers</h2>
-            <span class="mini-tag tag-coral">DEADPAN DESK</span>
+    <!-- TAB 3: HR DESK (Native Disclosures + Clean Handbook Index) -->
+    <section id="panel-hr" class="tab-panel" role="tabpanel" aria-labelledby="tab-hr" data-tab-panel="hr" hidden>
+      <div class="hr-wrap">
+        <div class="hr-section">
+          <h2 class="section-heading">Quick Answers</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-summary">What is a Kiiplo?</summary>
+              <p class="faq-answer">A Kiiplo is a Kiiplo.</p>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-summary">Who is the CEO?</summary>
+              <p class="faq-answer">Prof. Eaplo, London, UK. Respect his name.</p>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-summary">What are the volunteer perks?</summary>
+              <p class="faq-answer">Unlimited Paid Time Observing Kiiplos and good company.</p>
+            </details>
           </div>
-          <p class="card-intro">Click any question for the official Volunteer Services ruling.</p>
-          <div id="hr-qa-list" class="qa-list"></div>
         </div>
 
-        <div class="studio-card">
-          <div class="card-head">
-            <h2 class="card-title">HR Document Directory (10 Files)</h2>
-            <span class="mini-tag tag-mint">GITHUB LIVE</span>
-          </div>
-          <p class="card-intro">Every charter, handbook, policy, and fillable template in one compact grid.</p>
-          <div id="hr-doc-pills" class="hr-doc-grid"></div>
+        <div class="hr-section">
+          <h2 class="section-heading">Volunteer Handbook &amp; Documents</h2>
+          <p class="section-intro">Every charter, policy, and volunteer template in one quiet index.</p>
+          <ul id="hr-doc-list" class="hr-index-list"></ul>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: JOIN & LINKS -->
-    <section id="panel-join" class="studio-panel" role="tabpanel" aria-labelledby="tab-join" data-tab-panel="join" hidden>
-      <div class="two-col-studio">
-        <form id="contact-intake-form" class="studio-card" novalidate>
-          <div class="card-head">
-            <h2 class="card-title">Volunteer Contact Intake</h2>
-            <span class="mini-tag tag-mint">ZERO PII AT REST</span>
-          </div>
-          <p class="card-intro">Held strictly in browser RAM only. Never saved to localStorage, sessionStorage, or cookies. Endpoint status: <strong>TBD</strong>.</p>
+    <!-- TAB 4: JOIN & LINKS (Calm 2-Column Layout) -->
+    <section id="panel-join" class="tab-panel" role="tabpanel" aria-labelledby="tab-join" data-tab-panel="join" hidden>
+      <div class="join-grid">
+        <form id="contact-intake-form" class="card form-card" novalidate>
+          <h2 class="section-heading">Leave Your Email or Phone</h2>
+          <p class="section-intro">Your info never lives on this website, GitHub, or cookies.</p>
 
           <!-- Hidden honeypot field to catch automated spam bots silently -->
           <div class="hp-field" aria-hidden="true">
@@ -173,122 +140,104 @@
             <input id="company-website" name="company_website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
-          <div class="field-row">
-            <div class="field-group">
-              <label class="field-label" for="intake-name">Name or Handle</label>
-              <input id="intake-name" class="studio-input" type="text" maxlength="80" required placeholder="Your name" autocomplete="off">
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="intake-interest">Interest</label>
-              <select id="intake-interest" class="studio-input">
-                <option value="Volunteer Services &amp; HR">Volunteer Services &amp; HR</option>
-                <option value="Field Capability Archivist">Field Capability Archivist</option>
-                <option value="Community Welcomer">Community Welcomer</option>
-                <option value="Press or Partnership">Press or Partnership</option>
-              </select>
-            </div>
+          <div class="field">
+            <label class="field-label" for="intake-name">Name or Handle</label>
+            <input id="intake-name" class="text-input" type="text" maxlength="80" required placeholder="Your name" autocomplete="off">
           </div>
 
-          <div class="field-row">
-            <div class="field-group">
+          <div class="field">
+            <label class="field-label" for="intake-interest">How you'd like to help</label>
+            <select id="intake-interest" class="text-input">
+              <option value="Volunteer Services &amp; HR">Volunteer Services &amp; HR</option>
+              <option value="Field Capability Archivist">Field Capability Archivist</option>
+              <option value="Community Welcomer">Community Welcomer</option>
+              <option value="Press or Partnership">Press or Partnership</option>
+            </select>
+          </div>
+
+          <div class="field-pair">
+            <div class="field">
               <label class="field-label" for="intake-email">Email</label>
-              <input id="intake-email" class="studio-input" type="email" maxlength="120" required placeholder="Your preferred contact email" autocomplete="off">
+              <input id="intake-email" class="text-input" type="email" maxlength="120" required placeholder="Your email address" autocomplete="off">
             </div>
-            <div class="field-group">
+            <div class="field">
               <label class="field-label" for="intake-phone">Phone (Optional)</label>
-              <input id="intake-phone" class="studio-input" type="tel" maxlength="40" placeholder="Optional" autocomplete="off">
+              <input id="intake-phone" class="text-input" type="tel" maxlength="40" placeholder="Optional" autocomplete="off">
             </div>
           </div>
 
-          <div class="field-group">
+          <div class="field">
             <label class="field-label" for="intake-note">Short Note (Optional)</label>
-            <textarea id="intake-note" class="studio-input studio-textarea" rows="3" maxlength="300" placeholder="Tell HR how you'd like to help..."></textarea>
+            <textarea id="intake-note" class="text-input text-area" rows="3" maxlength="300" placeholder="Say hello to Volunteer Services..."></textarea>
           </div>
 
-          <div class="btn-row">
-            <button class="chunky-btn chunky-btn-yellow" type="submit">Validate &amp; Preview Intake</button>
-            <button id="intake-clear-btn" class="chunky-btn chunky-btn-coral" type="button">Clear Now (Wipe RAM)</button>
+          <div class="action-row">
+            <button class="accent-btn" type="submit">Preview Intake</button>
+            <button id="intake-clear-btn" class="ghost-btn" type="button">Clear Now</button>
           </div>
-          <p id="intake-status" class="form-status" aria-live="polite"></p>
+          <p id="intake-status" class="form-note" aria-live="polite"></p>
         </form>
 
-        <div class="studio-card">
-          <div class="card-head">
-            <h2 class="card-title">Official Channels</h2>
-            <span class="mini-tag tag-yellow">VERIFIED LINKS</span>
-          </div>
-          <p class="card-intro">Follow Prof. Eaplo and the global Kiiplo community across official channels.</p>
-
-          <div id="channels-live" class="channel-grid"></div>
-
-          <h3 class="sub-heading">Upcoming Channels</h3>
-          <div id="channels-tbd" class="channel-grid channel-grid-compact"></div>
-
-          <h3 class="sub-heading">HR Contact Slots</h3>
-          <div id="hr-contacts-tbd" class="tbd-slot-row"></div>
+        <div class="links-col">
+          <h2 class="section-heading">Official Links</h2>
+          <p class="section-intro">Follow Prof. Eaplo and the Kiiplo community directly.</p>
+          <ul id="channels-live" class="links-list"></ul>
+          <p id="channels-tbd-note" class="tbd-note"></p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Compact Footer -->
-  <footer class="studio-footer">
-    <span>Team Kiiplo Volunteer Studio · Honoring CEO Prof. Eaplo (London, UK)</span>
-    <span>Strict CSP · Zero PII at Rest · <button id="privacy-open-btn" class="chunky-btn chunky-btn-ghost footer-privacy-btn" type="button">Cookies &amp; Privacy</button> · <a href="https://github.com/teamkiiplo/teamkiiplo.github.io" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
+  <!-- Minimal Calm Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Team Kiiplo · Honoring Prof. Eaplo</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <button id="privacy-open-btn" class="link-btn" type="button">Cookies &amp; Privacy</button>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="https://github.com/teamkiiplo/teamkiiplo.github.io" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
   </footer>
 
   <!-- Native HTML <dialog> Cookies & Privacy Disclosure -->
-  <dialog id="privacy-modal" class="kiiplo-modal" aria-labelledby="privacy-modal-title" closedby="any">
+  <dialog id="privacy-modal" class="calm-modal" aria-labelledby="privacy-modal-title" closedby="any">
     <div class="modal-shell">
       <div class="modal-head">
-        <div>
-          <p class="modal-meta">TRANSPARENT PRIVACY · ZERO TRACKERS</p>
-          <h2 id="privacy-modal-title" class="modal-title">Cookies &amp; Privacy</h2>
-        </div>
-        <button id="privacy-close-btn" class="chunky-btn chunky-btn-ghost modal-close" type="button" aria-label="Close privacy dialog">✕ Close</button>
+        <h2 id="privacy-modal-title" class="modal-title">Cookies &amp; Privacy</h2>
+        <button id="privacy-close-btn" class="ghost-btn modal-close" type="button" aria-label="Close privacy dialog">Close</button>
       </div>
 
-      <div class="modal-copy">
-        <p class="modal-desc"><strong>Team Kiiplo: 0 cookies, 0 trackers.</strong> We set zero cookies, zero analytics, zero ad trackers, and zero third-party scripts.</p>
-        <p class="modal-desc"><strong>Local Storage (UI Only):</strong> Your browser optionally stores only <code>kiiplo-theme</code> (Dark or Warm Paper mode) and <code>kiiplo-tab</code> (your last open tab). No personal info is ever saved.</p>
-        <p class="modal-desc"><strong>GitHub Pages Host Logs:</strong> Because this free site is hosted on GitHub Pages (<code>github.io</code>), GitHub automatically logs standard technical request data (IP address, browser user-agent, timestamp) under GitHub's Privacy Statement, which we cannot disable.</p>
-        <p class="modal-desc"><strong>External Links:</strong> Clicking links to Instagram (<code>@kiiplo.eaplo</code>), TikTok (<code>@kiiplo.eaplo</code>), YouTube (<code>@kiiplobyeaplo</code>), Threads (<code>@kiiplo.eaplo</code>), or GitHub leaves our site; those platforms set their own cookies under their own policies.</p>
-
-        <div class="btn-row">
-          <button id="reset-prefs-btn" class="chunky-btn chunky-btn-coral" type="button">Reset Local Preferences</button>
-          <a class="chunky-btn chunky-btn-yellow" href="https://github.com/teamkiiplo/teamkiiplo.github.io/blob/main/docs/PRIVACY_AND_COOKIES.md" target="_blank" rel="noopener noreferrer">Read Full Policy ↗</a>
-        </div>
-        <p id="privacy-status" class="form-status" aria-live="polite"></p>
+      <div class="modal-prose">
+        <p><strong>Zero cookies, zero trackers.</strong> Team Kiiplo sets no cookies, no analytics, no ad trackers, and no third-party scripts.</p>
+        <p><strong>Local Preferences Only:</strong> Your browser optionally saves only <code>kiiplo-theme</code> (Day or Night) and <code>kiiplo-tab</code> (your last open tab). Personal info is never saved.</p>
+        <p><strong>GitHub Pages Host Logs:</strong> Because this free site is hosted on GitHub Pages (<code>github.io</code>), GitHub automatically logs standard technical request data (IP address, user-agent, timestamp) under GitHub's Privacy Statement.</p>
+        <p><strong>External Links:</strong> Visiting Instagram, TikTok, YouTube, Threads, or GitHub leaves this site; those services apply their own policies.</p>
       </div>
+
+      <div class="action-row">
+        <button id="reset-prefs-btn" class="ghost-btn" type="button">Reset Local Preferences</button>
+        <a class="accent-btn" href="https://github.com/teamkiiplo/teamkiiplo.github.io/blob/main/docs/PRIVACY_AND_COOKIES.md" target="_blank" rel="noopener noreferrer">Read Full Policy ↗</a>
+      </div>
+      <p id="privacy-status" class="form-note" aria-live="polite"></p>
     </div>
   </dialog>
 
-  <!-- Native HTML <dialog> Gallery Inspector -->
-  <dialog id="kiiplo-modal" class="kiiplo-modal" aria-labelledby="modal-title" closedby="any">
+  <!-- Native HTML <dialog> Photo Lightbox -->
+  <dialog id="kiiplo-modal" class="calm-modal photo-modal" aria-labelledby="modal-title" closedby="any">
     <div class="modal-shell">
       <div class="modal-head">
-        <div>
-          <p id="modal-meta" class="modal-meta"></p>
-          <h2 id="modal-title" class="modal-title"></h2>
-        </div>
-        <button id="modal-close-btn" class="chunky-btn chunky-btn-ghost modal-close" type="button" aria-label="Close inspector">✕ Close</button>
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button id="modal-close-btn" class="ghost-btn modal-close" type="button" aria-label="Close photo view">Close</button>
       </div>
 
-      <div class="modal-body">
-        <div class="modal-media">
-          <img id="modal-img" class="modal-img" src="./assets/kiiplo-06-your-discovery-here.svg" alt="">
-        </div>
-        <div class="modal-copy">
-          <p id="modal-desc" class="modal-desc"></p>
-          <div class="modal-prompt-box">
-            <span class="mini-tag tag-yellow">YOUR TURN</span>
-            <p id="modal-prompt" class="modal-prompt"></p>
-          </div>
-          <div class="btn-row">
-            <a id="modal-short-link" class="chunky-btn chunky-btn-yellow" href="https://www.youtube.com/@kiiplobyeaplo" target="_blank" rel="noopener noreferrer" hidden>Watch Original Short ↗</a>
-            <button id="modal-share-btn" class="chunky-btn chunky-btn-mint" type="button">Share Your Own Use</button>
-          </div>
-        </div>
+      <div class="modal-photo-frame">
+        <img id="modal-img" class="modal-img" src="./assets/kiiplo-real-01-soft-cheese.jpg" alt="">
+      </div>
+
+      <p id="modal-desc" class="modal-desc"></p>
+
+      <div class="action-row">
+        <a id="modal-short-link" class="accent-btn" href="https://www.youtube.com/@kiiplobyeaplo" target="_blank" rel="noopener noreferrer" hidden>Watch Short on YouTube ↗</a>
       </div>
     </div>
   </dialog>

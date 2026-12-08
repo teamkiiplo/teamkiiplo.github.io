@@ -1,63 +1,63 @@
 /**
  * ============================================================================
  * PROGRAM / FILE: src/app.ts
- * PROGRAMMER:     Team Kiiplo Frontend & Tactile UI Architecture (TWU LLC)
+ * PROGRAMMER:     Team Kiiplo Frontend Architecture (TWU LLC)
  * LAST MODIFIED:  2026-12-08
- * PURPOSE:        Main controller for the Team Kiiplo v2 compact tactile
- *                 studio portal. Manages tabbed studio navigation, theme
- *                 switching, the playful Random Kiiplo Use ticker, the
- *                 filterable bento gallery + native <dialog> inspector,
- *                 the Share a Use Markdown builder, the deadpan HR Desk,
- *                 and the Zero-PII-At-Rest contact intake & channels directory.
+ * PURPOSE:        Main controller for the Team Kiiplo v3 calm, warm community
+ *                 portal. Manages sunlit-paper / gentle-night theme switching,
+ *                 tabbed navigation with conditional Back history, the subtle
+ *                 Surprise Me prompt, the 6-photo real Kiiplo gallery + native
+ *                 <dialog> lightbox, the cozy Share a Use report builder, the
+ *                 HR handbook index, the Zero-PII-at-Rest contact intake form,
+ *                 official links directory, and Cookies & Privacy dialog.
  *
  * ENGINEERING INVARIANTS:
- *   - DOM XSS Prevention: Every dynamic string is rendered via textContent or
- *     pure DOM creation (createEl / replaceChildren); innerHTML is never used.
- *   - Zero-PII-at-Rest: Only non-PII UI preferences (kiiplo-theme, kiiplo-tab)
- *     touch localStorage. Contact intake payloads live strictly in volatile RAM.
- *   - Accessibility: Enforces WAI-ARIA roving tabindex, dialog focus return,
- *     and polite live-region status updates across interactive controls.
+ *   - DOM XSS Prevention: Every dynamic string uses textContent or pure DOM
+ *     builders (createEl / replaceChildren). innerHTML is never touched.
+ *   - Zero-PII-at-Rest: Only allowlisted UI preferences (kiiplo-theme and
+ *     kiiplo-tab) touch localStorage. Contact payloads remain strictly in RAM.
+ *   - Accessibility: Enforces WAI-ARIA roving tabindex on tabs, polite live
+ *     regions, and focus restoration on native <dialog> close.
  * ============================================================================
  */
 
 /// <reference path="./types.ts" />
 /// <reference path="./security.ts" />
 
-// Encapsulate all runtime state in an IIFE so no symbols leak onto window.
-(function initTeamKiiploStudio(): void {
+// Encapsulate all runtime state inside an IIFE so no symbols leak onto window.
+(function initTeamKiiploPortal(): void {
   "use strict";
 
   // --------------------------------------------------------------------------
-  // 1. Verified Static Data for Playful Interactive Widgets
-  //    These read-only arrays power the Hero dice ticker and HR Desk accordion
-  //    instantly at first paint, even before the JSON catalog fetch completes.
+  // 1. Verified Static Data for the Calm "Surprise Me" Prompt
+  //    Honors the Golden Rule: never define what a Kiiplo is, only what it does.
   // --------------------------------------------------------------------------
 
   /**
-   * Verified real-world and community Kiiplo capabilities for the Hero ticker.
-   * Every entry honors the Golden Rule: never say what it is, only what it does.
+   * Short, friendly Kiiplo capability ideas shown beside the Surprise Me button.
+   * Each entry stays concise so the hero remains calm and readable in one line.
    */
   const RANDOM_USES: readonly RandomUseEntry[] = [
     {
       // Real field footage entry #1 from Prof. Eaplo's YouTube Shorts.
       label: "Soft Cheese Protocol",
       tag: "@kiiplobyeaplo",
-      note: "Glides through delicate cheese boards with effortless East London composure.",
+      note: "Glides through delicate cheese boards with calm East London precision.",
     },
     {
       // Real field footage entry #2 from Prof. Eaplo's YouTube Shorts.
-      label: "French Fries Culinary Ops",
+      label: "Friday Fry Duty",
       tag: "@kiiplobyeaplo",
-      note: "Steady hands and golden-crisp kitchen poise on Friday fry duty.",
+      note: "Steady hands and golden-crisp kitchen poise beside the fryer.",
     },
     {
       // Real field footage entry #3 from Prof. Eaplo's YouTube Shorts.
-      label: "Pizza Prep & Slice Readiness",
+      label: "Pizza Night Readiness",
       tag: "@kiiplobyeaplo",
       note: "From dough bench to final slice without ever breaking character.",
     },
     {
-      // Verified hashtag mission from Prof. Eaplo's UK handmade showcase.
+      // Verified hashtag mission from Prof. Eaplo's handmade-in-UK showcase.
       label: "Supermarket #trolleyhack",
       tag: "#trolleyhack",
       note: "Unlocks everyday shopping trolley missions straight from your pocket.",
@@ -66,7 +66,7 @@
       // Verified kitchen rescue hashtag from official community field demos.
       label: "Kitchen #detergentscraper",
       tag: "#detergentscraper",
-      note: "Rescues stubborn dish duty with calm, methodical precision.",
+      note: "Rescues stubborn dish duty with calm, methodical composure.",
     },
     {
       // Verified creative studio hashtag from Prof. Eaplo's indefinite-use demo.
@@ -84,155 +84,99 @@
       // Official HR Field Observation #003 for volunteer workstation morale.
       label: "Desk Morale Anchor",
       tag: "HR Verified",
-      note: "Quiet executive presence beside your keyboard that boosts inbox composure.",
+      note: "Quiet executive presence beside your keyboard that calms inbox panic.",
     },
-  ];
-
-  /**
-   * Deadpan-serious HR Quick Answers rendered as an interactive accordion.
-   * Designed to give visitors instant playful clarity without long walls of text.
-   */
-  const HR_QUICK_ANSWERS: readonly HrQuickAnswer[] = [
-    {
-      // Core Golden Rule ruling: never define what a Kiiplo is.
-      id: "qa-what-is",
-      question: "What is a Kiiplo?",
-      answer: "A Kiiplo is a Kiiplo. We never define what it is, only what it can do.",
-      stamp: "GOLDEN RULE",
-    },
-    {
-      // Executive attribution honoring Prof. Eaplo in East London, UK.
-      id: "qa-ceo",
-      question: "Who is the CEO?",
-      answer: "Prof. Eaplo (Mechanics & Electronics Guru, London, UK). Respect his name.",
-      stamp: "EXECUTIVE",
-    },
-    {
-      // Volunteer benefits summary from hr/POLICIES_AND_BENEFITS.md.
-      id: "qa-volunteer",
-      question: "Can I volunteer?",
-      answer: "Yes! Volunteers enjoy Unlimited Paid Time Observing Kiiplos (PTO) and full archive credit.",
-      stamp: "BENEFITS",
-    },
-    {
-      // Origin and pricing facts verified from @kiiplo.eaplo and @kiiplobyeaplo.
-      id: "qa-made",
-      question: "Where is a Kiiplo made?",
-      answer: "Handmade in London, UK (£4.95 pre-order). You can't just own it; you have to deserve it!",
-      stamp: "LONDON · £4.95",
-    },
-  ];
-
-  /**
-   * Ordered filter pill definitions for the Gallery tab.
-   * "Real Footage" surfaces the 6 verified @kiiplobyeaplo photo captures.
-   */
-  const GALLERY_FILTERS: readonly GalleryFilter[] = [
-    "All",
-    "Real Footage",
-    "Culinary",
-    "Everyday",
-    "Creative",
-    "Office & HR",
-    "Community",
   ];
 
   // --------------------------------------------------------------------------
   // 2. Application Runtime State (Held Strictly in Volatile RAM)
-  //    Only kiiplo-theme and kiiplo-tab ever touch localStorage.
+  //    Only kiiplo-theme and kiiplo-tab ever touch browser localStorage.
   // --------------------------------------------------------------------------
 
-  /** Active visual theme ("dark" warm charcoal by default for low eye strain). */
-  let activeTheme: KiiploTheme = "dark";
+  /** Active visual theme ("paper" warm sunlit cream by default). */
+  let activeTheme: KiiploTheme = "paper";
 
-  /** Current index inside RANDOM_USES for the Hero dice ticker. */
+  /** Current index inside RANDOM_USES for the Surprise Me hero line. */
   let randomUseIndex = 0;
 
-  /** Active category filter in the Gallery tab ("All" shows all 12 items). */
-  let activeFilter: GalleryFilter = "All";
-
-  /** Active search string in the Gallery tab (trimmed and lowercased at match). */
-  let activeSearchQuery = "";
-
-  /** Parsed catalog payload fetched from ./data/kiiplo_catalog.json. */
+  /** Parsed catalog payload loaded from ./data/kiiplo_catalog.json. */
   let catalogData: KiiploCatalog | null = null;
 
-  /** Triggering bento card reference so focus returns cleanly on modal close. */
+  /** Triggering photo card element so focus returns cleanly on modal close. */
   let lastFocusedTrigger: HTMLElement | null = null;
 
-  /** Currently active studio tab ID tracked in volatile RAM for back-stack navigation. */
+  /** Currently active tab ID tracked in volatile RAM for Back navigation. */
   let activeTabId: StudioTabId | null = null;
 
-  /** Bounded in-app tab history stack powering the top-bar "← Back" button. */
+  /** Bounded in-app tab history stack powering the conditional Back button. */
   const tabHistoryStack: StudioTabId[] = [];
 
-  /** Maximum number of prior tab entries retained in volatile RAM. */
+  /** Maximum number of prior tab visits retained in volatile RAM. */
   const MAX_TAB_HISTORY = 20;
 
-  /** Human-readable tab labels used for accessible "← Back" button hints. */
+  /** Human-readable tab names used for accessible Back button labels. */
   const TAB_LABELS: Readonly<Record<StudioTabId, string>> = {
-    gallery: "Gallery",
+    gallery: "Photos",
     share: "Share a Use",
     hr: "HR Desk",
     join: "Join & Links",
   };
 
   // --------------------------------------------------------------------------
-  // 3. Theme Switching (Warm Charcoal Dark vs. Warm Paper Daylight)
-  //    Supports high-contrast, low eye-strain viewing in any room lighting.
+  // 3. Theme Switching (Warm Sunlit Paper Default vs. Gentle Night Mode)
+  //    Persists only the non-PII enum token under "kiiplo-theme".
   // --------------------------------------------------------------------------
 
   /**
-   * Apply the chosen theme to <html>, update the toggle button text/ARIA state,
+   * Apply the chosen theme to <html>, update the Night/Day toggle button label,
    * and persist the non-PII preference in localStorage under "kiiplo-theme".
    *
-   * @param theme Target visual theme ("dark" warm charcoal or "paper" daylight).
+   * @param theme Target visual theme ("paper" sunlit cream or "dark" night).
    */
   function applyTheme(theme: KiiploTheme): void {
     activeTheme = theme;
-    // Set data-theme on root so CSS custom properties swap cleanly without flicker.
+    // Update root data-theme attribute so CSS custom properties swap cleanly.
     document.documentElement.setAttribute("data-theme", theme);
-    // Persist only the non-PII theme enum token; never store user-identifying data.
+    // Persist strictly the non-PII theme enum token; never store user data.
     writeSafePreference("kiiplo-theme", theme);
 
-    // Sync the header toggle button label and aria-pressed accessibility state.
+    // Sync the header toggle button text and aria-pressed state safely.
     const toggleBtn = document.getElementById("theme-toggle");
     if (toggleBtn) {
-      const isPaper = theme === "paper";
-      // Expose pressed state to assistive tech and write label safely via textContent.
-      toggleBtn.setAttribute("aria-pressed", String(isPaper));
-      toggleBtn.textContent = isPaper ? "☾ Dark Mode" : "☀ Warm Paper";
+      const isNight = theme === "dark";
+      toggleBtn.setAttribute("aria-pressed", String(isNight));
+      toggleBtn.textContent = isNight ? "Day" : "Night";
     }
   }
 
   /**
-   * Initialize theme from localStorage (defaulting to warm charcoal "dark").
+   * Initialize visual theme from localStorage, defaulting to Warm Sunlit Paper.
    */
   function initTheme(): void {
     const saved = readSafePreference("kiiplo-theme");
-    const initial: KiiploTheme = saved === "paper" ? "paper" : "dark";
+    const initial: KiiploTheme = saved === "dark" ? "dark" : "paper";
     applyTheme(initial);
 
-    // Toggle between warm charcoal and warm paper on every button press.
+    // Toggle gently between Warm Sunlit Paper and Night mode on click.
     const toggleBtn = document.getElementById("theme-toggle");
     if (toggleBtn) {
       toggleBtn.addEventListener("click", () => {
-        applyTheme(activeTheme === "dark" ? "paper" : "dark");
+        applyTheme(activeTheme === "paper" ? "dark" : "paper");
       });
     }
   }
 
   // --------------------------------------------------------------------------
-  // 4. Compact Tabbed Studio Navigation
-  //    Replaces long vertical scrolling walls with 4 focused, clicky studio tabs.
+  // 4. Clean 4-Tab Navigation & Conditional Back History
+  //    Keeps the header uncluttered by revealing Back only after navigation.
   // --------------------------------------------------------------------------
 
   /**
    * Type guard verifying whether an arbitrary string is a valid StudioTabId.
-   * Prevents untrusted URL hashes or stale storage values from activating invalid tabs.
+   * Blocks untrusted URL hashes or stale storage values from breaking tabs.
    *
-   * @param value Raw candidate tab identifier from URL hash, DOM attribute, or storage.
-   * @returns True when value matches one of the four allowlisted studio tab IDs.
+   * @param value Raw candidate tab identifier from hash, attribute, or storage.
+   * @returns True when value matches one of the four allowlisted tab IDs.
    */
   function isStudioTab(value: string | null): value is StudioTabId {
     return (
@@ -244,10 +188,8 @@
   }
 
   /**
-   * Synchronize the top-bar "← Back" button visibility and accessible label
-   * with the current in-app tab history stack.
-   * Keeps the header minimal on first load and reveals one-click tab return
-   * only after the user has navigated between at least two studio panels.
+   * Sync the conditional header Back button with the in-app history stack.
+   * Remains strictly hidden on first load until the visitor changes tabs.
    */
   function updateBackButtonState(): void {
     const backBtn = document.getElementById("nav-back-btn") as HTMLButtonElement | null;
@@ -255,16 +197,15 @@
       return;
     }
 
-    // Peek at the top of the stack without mutating history state.
+    // Inspect the top history entry without mutating the stack.
     const previousTab = tabHistoryStack[tabHistoryStack.length - 1];
     if (!previousTab) {
-      // Hide the back button cleanly whenever the history stack is empty.
       backBtn.hidden = true;
       backBtn.setAttribute("aria-label", "Go back to previous tab");
       return;
     }
 
-    // Reveal the back button and expose the exact destination tab to assistive tech.
+    // Reveal the Back button with an explicit destination hint for screen readers.
     backBtn.hidden = false;
     const label = TAB_LABELS[previousTab];
     backBtn.setAttribute("aria-label", `Go back to ${label}`);
@@ -272,20 +213,19 @@
   }
 
   /**
-   * Switch the active studio tab, toggle panel visibility, update ARIA roles,
-   * maintain the in-app back history stack, and persist the non-PII tab choice
-   * in localStorage under "kiiplo-tab".
+   * Activate a tab panel, update WAI-ARIA tablist attributes, maintain the
+   * bounded Back stack, and persist the non-PII tab choice under "kiiplo-tab".
    *
-   * @param tabId Validated studio tab identifier to activate.
-   * @param moveFocus When true, moves keyboard focus to the newly selected tab button.
-   * @param recordHistory When true, pushes the previous tab onto the back stack.
+   * @param tabId Validated tab identifier to reveal.
+   * @param moveFocus When true, moves keyboard focus to the active tab button.
+   * @param recordHistory When true, pushes the departing tab onto the Back stack.
    */
   function activateTab(
     tabId: StudioTabId,
     moveFocus: boolean,
     recordHistory = true
   ): void {
-    // Push the departing tab onto the bounded history stack for app-style Back navigation.
+    // Push the previous tab onto the bounded history stack for Back navigation.
     if (recordHistory && activeTabId !== null && activeTabId !== tabId) {
       tabHistoryStack.push(activeTabId);
       if (tabHistoryStack.length > MAX_TAB_HISTORY) {
@@ -295,11 +235,10 @@
     activeTabId = tabId;
     updateBackButtonState();
 
-    // Store only the allowlisted tab ID so returning visits resume the last panel.
+    // Persist only the allowlisted tab ID so return visits resume cleanly.
     writeSafePreference("kiiplo-tab", tabId);
 
-    // Update aria-selected, roving tabindex, and visual active state on all tabs.
-    // Exactly one tab receives tabindex="0" so Tab key enters the tablist cleanly.
+    // Update aria-selected, roving tabindex, and active pill highlight.
     const tabButtons = document.querySelectorAll<HTMLButtonElement>("[data-tab-target]");
     tabButtons.forEach((btn) => {
       const target = btn.getAttribute("data-tab-target");
@@ -307,13 +246,12 @@
       btn.setAttribute("aria-selected", String(isSelected));
       btn.setAttribute("tabindex", isSelected ? "0" : "-1");
       btn.classList.toggle("is-active", isSelected);
-      // Move keyboard focus only when navigated via arrow/Home/End keys.
       if (isSelected && moveFocus) {
         btn.focus();
       }
     });
 
-    // Reveal only the matching tabpanel so vertical height stays compact.
+    // Show only the selected panel and hide all sibling panels cleanly.
     const panels = document.querySelectorAll<HTMLElement>("[data-tab-panel]");
     panels.forEach((panel) => {
       const panelId = panel.getAttribute("data-tab-panel");
@@ -324,14 +262,14 @@
   }
 
   /**
-   * Wire click and roving-tabindex keyboard events for the 4 tactile studio tabs.
+   * Wire click, keyboard roving-tabindex, Back button, and brand jump links.
    */
   function initTabs(): void {
     const tabButtons = Array.from(
       document.querySelectorAll<HTMLButtonElement>("[data-tab-target]")
     );
 
-    // Priority order: explicit URL hash (#gallery/#share/#hr/#join), saved tab, default.
+    // Priority: URL hash (#gallery/#share/#hr/#join), saved preference, Photos.
     const hashTab = window.location.hash.replace("#", "").toLowerCase();
     const savedTab = readSafePreference("kiiplo-tab");
     const initialTab: StudioTabId = isStudioTab(hashTab)
@@ -340,28 +278,23 @@
         ? savedTab
         : "gallery";
 
-    // Boot directly into the resolved initial tab with an empty back stack.
+    // Boot directly into the resolved initial tab with an empty Back stack.
     activateTab(initialTab, false, false);
 
-    // Wire the compact top-bar "← Back" button to pop the previous tab without scrolling.
-    // Passing recordHistory=false prevents a Back click from pushing a circular loop.
+    // Wire the conditional header Back button to pop the prior tab in place.
     const backBtn = document.getElementById("nav-back-btn");
     if (backBtn) {
       backBtn.addEventListener("click", () => {
-        // Pop the most recently visited tab from the volatile RAM stack.
         const previousTab = tabHistoryStack.pop();
         if (previousTab) {
-          // Restore the prior panel in place without scrolling or duplicating history.
           activateTab(previousTab, false, false);
         } else {
-          // Ensure button hides cleanly if clicked while stack is already empty.
           updateBackButtonState();
         }
       });
     }
 
     tabButtons.forEach((btn, idx) => {
-      // Activate the clicked tab without forcing scroll or stealing focus.
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-tab-target");
         if (isStudioTab(target)) {
@@ -369,7 +302,7 @@
         }
       });
 
-      // Implement WAI-ARIA tablist keyboard navigation (Left, Right, Home, End).
+      // Standard WAI-ARIA tablist keyboard support (ArrowLeft/Right, Home, End).
       btn.addEventListener("keydown", (event: KeyboardEvent) => {
         if (tabButtons.length === 0) {
           return;
@@ -396,7 +329,7 @@
       });
     });
 
-    // Wire auxiliary jump triggers (such as the brand mark) back to their tab.
+    // Clicking the Team Kiiplo brand name returns calmly to the Photos tab.
     const jumpButtons = document.querySelectorAll<HTMLElement>("[data-jump-tab]");
     jumpButtons.forEach((el) => {
       el.addEventListener("click", () => {
@@ -410,231 +343,117 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. Interactive Hero "Random Kiiplo Use" Ticker
-  //    One chunky yellow button cycling real verified uses with mechanical pop.
+  // 5. Calm Hero "Surprise Me" Single-Line Idea Prompt
+  //    Displays one quiet Kiiplo use right beside the button with zero noise.
   // --------------------------------------------------------------------------
 
   /**
-   * Render the currently selected RandomUseEntry into the hero ticker box.
-   * Updates the ARIA live ticker readout strictly through textContent to prevent XSS.
-   *
-   * @param animate Whether to replay the tactile CSS pop keyframe on the readout.
+   * Render the active RandomUseEntry into the single-line hero readout.
+   * Writes strictly via textContent so no HTML injection is ever possible.
    */
-  function renderRandomUse(animate: boolean): void {
+  function renderSurpriseLine(): void {
     const entry = RANDOM_USES[randomUseIndex];
-    if (!entry) {
+    const readoutEl = document.getElementById("ticker-readout");
+    if (!entry || !readoutEl) {
       return;
     }
 
-    const labelEl = document.getElementById("ticker-label");
-    const tagEl = document.getElementById("ticker-tag");
-    const noteEl = document.getElementById("ticker-note");
-    const readoutEl = document.getElementById("ticker-readout");
-
-    // Populate each readout slot using safe textContent assignments only.
-    if (labelEl) {
-      labelEl.textContent = entry.label;
-    }
-    if (tagEl) {
-      tagEl.textContent = entry.tag;
-    }
-    if (noteEl) {
-      noteEl.textContent = entry.note;
-    }
-
-    // Replay the brief CSS pop animation on click for tactile hardware feel.
-    if (animate && readoutEl) {
-      readoutEl.classList.remove("is-popping");
-      // Force layout reflow so consecutive rapid clicks restart the keyframe.
-      void readoutEl.offsetWidth;
-      readoutEl.classList.add("is-popping");
-    }
+    // Format as a single calm sentence without badges or animations.
+    readoutEl.textContent = `${entry.label}: ${entry.note}`;
   }
 
   /**
-   * Wire the chunky yellow "Random Kiiplo Use" button to cycle through verified uses.
+   * Wire the Surprise Me button to pick a fresh Kiiplo idea on every click.
    */
-  function initRandomUseTicker(): void {
-    renderRandomUse(false);
-    const rollBtn = document.getElementById("random-use-btn");
-    if (!rollBtn) {
+  function initSurprisePrompt(): void {
+    renderSurpriseLine();
+    const surpriseBtn = document.getElementById("random-use-btn");
+    if (!surpriseBtn) {
       return;
     }
 
-    rollBtn.addEventListener("click", () => {
-      // Pick a guaranteed different index so every single click yields fresh text.
+    surpriseBtn.addEventListener("click", () => {
+      // Advance by a random non-zero step so every click shows a new idea.
       let nextIdx = (randomUseIndex + 1) % RANDOM_USES.length;
       if (RANDOM_USES.length > 2) {
         const randomStep = 1 + Math.floor(Math.random() * (RANDOM_USES.length - 1));
         nextIdx = (randomUseIndex + randomStep) % RANDOM_USES.length;
       }
       randomUseIndex = nextIdx;
-      renderRandomUse(true);
+      renderSurpriseLine();
     });
   }
 
   // --------------------------------------------------------------------------
-  // 6. Tab 1: Gallery Bento Grid & Native <dialog> Inspector
-  //    Shows the 6 real @kiiplobyeaplo photos first, then 6 editorial SVGs.
+  // 6. Tab 1: Photos (6 Real Kiiplo Photos + Clean Native <dialog> Lightbox)
+  //    Displays only Prof. Eaplo's 6 real photographs with zero HUD clutter.
   // --------------------------------------------------------------------------
 
   /**
-   * Determine whether a gallery entry represents real @kiiplobyeaplo footage.
-   * Used both for deterministic grid sorting and the "Real Footage" filter pill.
+   * Identify verified real-world Kiiplo photographs from Prof. Eaplo.
    *
-   * @param item Catalog gallery record to classify.
-   * @returns True if the item is verified real-world footage.
+   * @param item Catalog gallery record to evaluate.
+   * @returns True when the entry represents real @kiiplobyeaplo field footage.
    */
-  function isRealFootage(item: KiiploGalleryItem): boolean {
+  function isRealPhoto(item: KiiploGalleryItem): boolean {
     return item.id.startsWith("kiiplo-real-") || Boolean(item.source_url);
   }
 
   /**
-   * Build the compact filter pill bar for the Gallery tab using pure DOM APIs.
-   * Re-renders toggle buttons with aria-pressed state after each filter transition.
+   * Strip redundant parenthetical suffixes from catalog photo titles so each
+   * card reads naturally like a warm human photo caption.
+   *
+   * @param rawTitle Raw title string from kiiplo_catalog.json.
+   * @returns Clean, concise display title.
    */
-  function renderGalleryFilters(): void {
-    const container = document.getElementById("gallery-filters");
-    if (!container) {
-      return;
-    }
-    container.replaceChildren();
-
-    GALLERY_FILTERS.forEach((filterName) => {
-      // Highlight the currently active category pill in retro mint.
-      const btn = createEl(
-        "button",
-        filterName === activeFilter ? "pill-btn is-active" : "pill-btn",
-        filterName
-      );
-      btn.type = "button";
-      btn.setAttribute("aria-pressed", String(filterName === activeFilter));
-      btn.addEventListener("click", () => {
-        activeFilter = filterName;
-        renderGalleryFilters();
-        renderGalleryGrid();
-      });
-      container.appendChild(btn);
-    });
+  function formatPhotoTitle(rawTitle: string): string {
+    return rawTitle.replace(" (Real Field Footage)", "").trim();
   }
 
   /**
-   * Filter, sort (real footage first), and render the 3-column bento photo grid.
-   * Uses pure DOM node creation (zero innerHTML) and updates the live result counter.
+   * Render the clean 3-column grid of the 6 real Kiiplo photos using pure DOM
+   * creation (zero innerHTML). Each card shows only a 4:3 photo, title, and note.
    */
-  function renderGalleryGrid(): void {
+  function renderPhotoGrid(): void {
     const grid = document.getElementById("gallery-grid");
-    const countEl = document.getElementById("gallery-count");
     if (!grid || !catalogData) {
       return;
     }
 
-    // Sort a shallow copy so the 6 real @kiiplobyeaplo photos always lead the grid.
-    const sorted = [...catalogData.gallery].sort((a, b) => {
-      const aReal = isRealFootage(a) ? 0 : 1;
-      const bReal = isRealFootage(b) ? 0 : 1;
-      return aReal - bReal;
-    });
-
-    const query = activeSearchQuery.trim().toLowerCase();
-    const filtered = sorted.filter((item) => {
-      // Step 1: enforce selected category pill filter.
-      if (activeFilter === "Real Footage" && !isRealFootage(item)) {
-        return false;
-      }
-      if (
-        activeFilter !== "All" &&
-        activeFilter !== "Real Footage" &&
-        item.category !== activeFilter
-      ) {
-        return false;
-      }
-
-      // Step 2: match optional live search query across key metadata fields.
-      if (query.length > 0) {
-        const haystack =
-          `${item.title} ${item.category} ${item.what_it_does} ${item.verified_by}`.toLowerCase();
-        return haystack.includes(query);
-      }
-      return true;
-    });
-
-    // Update compact result counter badge beside the search box.
-    if (countEl) {
-      countEl.textContent = `${filtered.length} of ${catalogData.gallery.length} uses`;
-    }
-
+    // Isolate the 6 real Kiiplo photos from Prof. Eaplo for a calm, real grid.
+    const realPhotos = catalogData.gallery.filter(isRealPhoto);
     grid.replaceChildren();
 
-    // Render a playful empty-state card with a one-click reset when 0 items match.
-    if (filtered.length === 0) {
-      const emptyBox = createEl("div", "empty-state");
-      const msg = createEl(
-        "p",
-        "empty-state-text",
-        "No Kiiplo uses match that filter yet. Maybe you just invented a new one!"
-      );
-      const resetBtn = createEl("button", "chunky-btn chunky-btn-yellow", "Reset Filters");
-      resetBtn.type = "button";
-      resetBtn.addEventListener("click", () => {
-        activeFilter = "All";
-        activeSearchQuery = "";
-        const searchInput = document.getElementById("gallery-search") as HTMLInputElement | null;
-        if (searchInput) {
-          searchInput.value = "";
-        }
-        renderGalleryFilters();
-        renderGalleryGrid();
-      });
-      emptyBox.appendChild(msg);
-      emptyBox.appendChild(resetBtn);
-      grid.appendChild(emptyBox);
-      return;
-    }
+    realPhotos.forEach((item) => {
+      const cleanTitle = formatPhotoTitle(item.title);
 
-    // Build each compact clickable bento card using pure DOM APIs (zero innerHTML).
-    filtered.forEach((item) => {
-      const real = isRealFootage(item);
-      const cardBtn = createEl("button", "bento-card");
+      // Native <button> card preserves full keyboard and screen-reader semantics.
+      const cardBtn = createEl("button", "photo-card");
       cardBtn.type = "button";
-      cardBtn.setAttribute("aria-label", `Inspect ${item.title}`);
+      cardBtn.setAttribute("aria-label", `View photo: ${cleanTitle}`);
 
-      // Thumbnail container with sanitized local asset path and corner badge.
-      const mediaWrap = createEl("div", "bento-media");
-      const img = createEl("img", "bento-img");
+      // Clean 4:3 rounded photograph container with sanitized local asset path.
+      const frame = createEl("div", "photo-frame");
+      const img = createEl("img", "photo-img");
       img.src = sanitizeLocalAssetPath(item.image_path);
       img.alt = item.image_alt;
       img.loading = "lazy";
       img.decoding = "async";
+      frame.appendChild(img);
 
-      // Coral badge for real @kiiplobyeaplo footage; neutral pill for editorial SVGs.
-      const badge = createEl(
-        "span",
-        real ? "bento-badge badge-real" : "bento-badge badge-cat",
-        real ? "REAL FOOTAGE" : item.category.toUpperCase()
-      );
-      mediaWrap.appendChild(img);
-      mediaWrap.appendChild(badge);
+      // Minimal card body: short title + 1-line calm note, zero badges or tags.
+      const body = createEl("div", "photo-body");
+      const titleEl = createEl("h2", "photo-title", cleanTitle);
+      const noteEl = createEl("p", "photo-note", item.what_it_does);
+      body.appendChild(titleEl);
+      body.appendChild(noteEl);
 
-      // Compact card footer with short title, difficulty tag, and 2-line caption.
-      const body = createEl("div", "bento-body");
-      const titleRow = createEl("div", "bento-title-row");
-      const titleEl = createEl("h3", "bento-title", item.title.replace(" (Real Field Footage)", ""));
-      const diffEl = createEl("span", "bento-diff", item.difficulty);
-      titleRow.appendChild(titleEl);
-      titleRow.appendChild(diffEl);
-
-      const caption = createEl("p", "bento-caption", item.what_it_does);
-
-      body.appendChild(titleRow);
-      body.appendChild(caption);
-
-      cardBtn.appendChild(mediaWrap);
+      cardBtn.appendChild(frame);
       cardBtn.appendChild(body);
 
-      // Open the native <dialog> inspector when the card is clicked.
+      // Clicking any photo opens the clean native <dialog> lightbox.
       cardBtn.addEventListener("click", () => {
-        openGalleryModal(item, cardBtn);
+        openPhotoModal(item, cardBtn);
       });
 
       grid.appendChild(cardBtn);
@@ -642,49 +461,38 @@
   }
 
   /**
-   * Populate and open the native <dialog id="kiiplo-modal"> inspector.
-   * Sanitizes image and external Short URLs before writing DOM attributes, and
-   * captures the triggering card element for accessible focus restoration on close.
+   * Populate and open the native <dialog id="kiiplo-modal"> photo lightbox.
+   * Sanitizes both local asset path and external YouTube Short URL safely.
    *
-   * @param item Selected gallery item to inspect in detail.
-   * @param trigger Bento card button that invoked the modal.
+   * @param item Selected real Kiiplo photo entry.
+   * @param trigger Photo card button that opened the dialog.
    */
-  function openGalleryModal(item: KiiploGalleryItem, trigger: HTMLElement): void {
+  function openPhotoModal(item: KiiploGalleryItem, trigger: HTMLElement): void {
     const modal = document.getElementById("kiiplo-modal") as HTMLDialogElement | null;
     if (!modal) {
       return;
     }
 
-    // Remember which card opened the modal so focus returns smoothly on close.
+    // Capture trigger element so keyboard focus returns smoothly when closed.
     lastFocusedTrigger = trigger;
 
     const imgEl = document.getElementById("modal-img") as HTMLImageElement | null;
     const titleEl = document.getElementById("modal-title");
-    const metaEl = document.getElementById("modal-meta");
     const descEl = document.getElementById("modal-desc");
-    const promptEl = document.getElementById("modal-prompt");
     const shortLink = document.getElementById("modal-short-link") as HTMLAnchorElement | null;
 
-    // Validate local image path against the safe relative asset allowlist.
     if (imgEl) {
       imgEl.src = sanitizeLocalAssetPath(item.image_path);
       imgEl.alt = item.image_alt;
     }
-    // Populate all text fields via textContent to guarantee DOM XSS immunity.
     if (titleEl) {
-      titleEl.textContent = item.title;
-    }
-    if (metaEl) {
-      metaEl.textContent = `${item.category} · ${item.difficulty} · ${item.verified_by}`;
+      titleEl.textContent = formatPhotoTitle(item.title);
     }
     if (descEl) {
       descEl.textContent = item.what_it_does;
     }
-    if (promptEl) {
-      promptEl.textContent = item.community_prompt;
-    }
 
-    // Reveal the "Watch Original Short" button only for allowlisted HTTPS links.
+    // Show the "Watch Short on YouTube" button only for allowlisted HTTPS links.
     if (shortLink) {
       const safeShortUrl = sanitizeExternalUrl(item.source_url);
       if (safeShortUrl) {
@@ -696,7 +504,7 @@
       }
     }
 
-    // Clear any stale returnValue before opening the modal cleanly.
+    // Clear stale returnValue before opening the native top-layer dialog.
     modal.returnValue = "";
     if (!modal.open) {
       modal.showModal();
@@ -704,289 +512,270 @@
   }
 
   /**
-   * Wire search input and native <dialog> close/returnValue cleanup handlers.
+   * Wire close button, returnValue cleanup, backdrop click, and focus return
+   * for the native <dialog id="kiiplo-modal"> photo lightbox.
    */
-  function initGalleryControls(): void {
-    const searchInput = document.getElementById("gallery-search") as HTMLInputElement | null;
-    if (searchInput) {
-      searchInput.addEventListener("input", () => {
-        activeSearchQuery = searchInput.value;
-        renderGalleryGrid();
-      });
-    }
-
+  function initPhotoModal(): void {
     const modal = document.getElementById("kiiplo-modal") as HTMLDialogElement | null;
     const closeBtn = document.getElementById("modal-close-btn");
-    const shareJumpBtn = document.getElementById("modal-share-btn");
+    if (!modal) {
+      return;
+    }
 
-    // Close button dismisses the native modal cleanly.
-    if (closeBtn && modal) {
+    if (closeBtn) {
       closeBtn.addEventListener("click", () => {
         modal.close();
       });
     }
 
-    // "Share Your Own Use" inside modal closes the dialog and jumps to Tab 2.
-    if (shareJumpBtn && modal) {
-      shareJumpBtn.addEventListener("click", () => {
+    // Always clear returnValue on close and restore focus to the photo card.
+    modal.addEventListener("close", () => {
+      modal.returnValue = "";
+      if (lastFocusedTrigger) {
+        lastFocusedTrigger.focus();
+        lastFocusedTrigger = null;
+      }
+    });
+
+    // Backdrop click fallback for browsers without native closedby="any".
+    modal.addEventListener("click", (event: MouseEvent) => {
+      if (event.target === modal) {
         modal.close();
-        activateTab("share", false);
-      });
-    }
-
-    if (modal) {
-      // Reset returnValue on every close event and restore focus to the card.
-      // Clearing lastFocusedTrigger avoids retaining detached DOM nodes in RAM.
-      modal.addEventListener("close", () => {
-        modal.returnValue = "";
-        if (lastFocusedTrigger) {
-          lastFocusedTrigger.focus();
-          lastFocusedTrigger = null;
-        }
-      });
-
-      // Backdrop click fallback for browsers that do not yet support closedby="any".
-      modal.addEventListener("click", (event: MouseEvent) => {
-        if (event.target === modal) {
-          modal.close();
-        }
-      });
-    }
+      }
+    });
   }
 
   // --------------------------------------------------------------------------
-  // 7. Tab 2: Share a Use (Live Markdown Card + 1-Click Copy)
-  //    Formats community field discoveries into clean GitHub-ready Markdown.
+  // 7. Tab 2: Share a Use (Cozy Centered Form + Copyable Output on Submit)
+  //    Validates inputs, honors the Golden Rule, and builds clean Markdown.
   // --------------------------------------------------------------------------
 
   /**
-   * Build the formatted Markdown Kiiplo Discovery Report from current form inputs.
-   * Strips control characters, enforces length ceilings, and updates the live
-   * Golden Rule warning region without mutating or persisting user drafts.
+   * Build the clean copyable Markdown report from sanitized form inputs.
    *
-   * @returns Sanitized Markdown block ready for textContent preview or clipboard copy.
+   * @param title Sanitized discovery title.
+   * @param actionText Sanitized description of what the Kiiplo accomplished.
+   * @param handle Sanitized volunteer name or anonymous fallback.
+   * @returns Clean Markdown report ready for clipboard copy or GitHub Issues.
    */
-  function buildShareMarkdown(): string {
+  function formatShareReport(title: string, actionText: string, handle: string): string {
+    return [
+      `## Kiiplo Discovery: ${title}`,
+      `- **Shared By:** ${handle}`,
+      `- **Golden Rule:** Confirmed (describes what a Kiiplo can do)`,
+      "",
+      "### What My Kiiplo Did",
+      actionText,
+      "",
+      "> *One tool, indefinite use. Team Kiiplo Community*",
+    ].join("\n");
+  }
+
+  /**
+   * Wire the cozy Share a Use form, Golden Rule check, copyable output reveal,
+   * 1-click Copy button, and Reset button.
+   */
+  function initShareForm(): void {
+    const form = document.getElementById("share-use-form") as HTMLFormElement | null;
     const titleInput = document.getElementById("share-title") as HTMLInputElement | null;
-    const catInput = document.getElementById("share-category") as HTMLSelectElement | null;
-    const handleInput = document.getElementById("share-handle") as HTMLInputElement | null;
     const actionInput = document.getElementById("share-action") as HTMLTextAreaElement | null;
-
-    // Sanitize and bound each field before rendering the live Markdown preview.
-    const title = cleanInputText(titleInput ? titleInput.value : "", 80) || "Untitled Kiiplo Use";
-    const category = cleanInputText(catInput ? catInput.value : "", 40) || "Everyday";
-    const handle = cleanInputText(handleInput ? handleInput.value : "", 50) || "Anonymous Volunteer";
-    const actionText =
-      cleanMultilineText(actionInput ? actionInput.value : "", 420) ||
-      "Describe what your Kiiplo accomplished in the field...";
-
-    // Display a playful Golden Rule nudge if the draft tries to define what a Kiiplo is.
+    const handleInput = document.getElementById("share-handle") as HTMLInputElement | null;
+    const ruleCheckbox = document.getElementById("share-golden-rule") as HTMLInputElement | null;
     const warningEl = document.getElementById("golden-rule-warning");
-    const warning = checkGoldenRuleWarning(title, actionText);
-    if (warningEl) {
-      if (warning) {
-        warningEl.textContent = warning;
+    const statusEl = document.getElementById("share-status");
+    const outputWrap = document.getElementById("share-output-wrap");
+    const previewEl = document.getElementById("share-markdown-preview");
+    const copyBtn = document.getElementById("share-copy-btn");
+    const resetBtn = document.getElementById("share-reset-btn");
+
+    if (!form) {
+      return;
+    }
+
+    // Live gentle reminder if the user accidentally defines what a Kiiplo is.
+    const updateRuleReminder = (): void => {
+      if (!warningEl) {
+        return;
+      }
+      const titleVal = cleanInputText(titleInput ? titleInput.value : "", 80);
+      const actionVal = cleanMultilineText(actionInput ? actionInput.value : "", 420);
+      const reminder = checkGoldenRuleWarning(titleVal, actionVal);
+      if (reminder) {
+        warningEl.textContent = reminder;
         warningEl.hidden = false;
       } else {
         warningEl.textContent = "";
         warningEl.hidden = true;
       }
-    }
-
-    return [
-      `## Kiiplo Discovery: ${title}`,
-      `- **Category:** ${category}`,
-      `- **Reported By:** ${handle}`,
-      `- **Golden Rule Check:** Confirmed (describes what a Kiiplo can do)`,
-      "",
-      "### What My Kiiplo Did",
-      actionText,
-      "",
-      "> *One tool, indefinite use! Team Kiiplo Volunteer Archive*",
-    ].join("\n");
-  }
-
-  /**
-   * Wire live Markdown preview updates, 1-Click Copy, and Reset for Tab 2.
-   */
-  function initShareForm(): void {
-    const previewEl = document.getElementById("share-markdown-preview");
-    const copyBtn = document.getElementById("share-copy-btn");
-    const resetBtn = document.getElementById("share-reset-btn");
-    const statusEl = document.getElementById("share-status");
-    const form = document.getElementById("share-use-form") as HTMLFormElement | null;
-
-    // Recompute the Markdown card on every keystroke or dropdown change.
-    const refreshPreview = (): void => {
-      if (previewEl) {
-        previewEl.textContent = buildShareMarkdown();
-      }
     };
 
-    if (form) {
-      form.addEventListener("input", refreshPreview);
-      form.addEventListener("change", refreshPreview);
-      form.addEventListener("submit", (event: SubmitEvent) => {
-        event.preventDefault();
-        refreshPreview();
-      });
-    }
+    form.addEventListener("input", updateRuleReminder);
 
-    // 1-Click Copy button writes the Markdown card directly to the clipboard.
-    // Status messages update the ARIA live region (#share-status) for screen readers.
+    // Reveal the clean copyable report card below the form upon submission.
+    form.addEventListener("submit", (event: SubmitEvent) => {
+      event.preventDefault();
+      updateRuleReminder();
+
+      const title = cleanInputText(titleInput ? titleInput.value : "", 80);
+      const actionText = cleanMultilineText(actionInput ? actionInput.value : "", 420);
+      const handle = cleanInputText(handleInput ? handleInput.value : "", 50) || "Community Volunteer";
+      const ruleChecked = Boolean(ruleCheckbox && ruleCheckbox.checked);
+
+      // Validate title presence calmly before generating the report.
+      if (title.length < 2) {
+        if (statusEl) {
+          statusEl.className = "form-note note-warn";
+          statusEl.textContent = "Please add a short title for your Kiiplo use.";
+        }
+        return;
+      }
+
+      // Validate description presence calmly.
+      if (actionText.length < 5) {
+        if (statusEl) {
+          statusEl.className = "form-note note-warn";
+          statusEl.textContent = "Please tell us what your Kiiplo did.";
+        }
+        return;
+      }
+
+      // Require the friendly Golden Rule checkbox confirmation.
+      if (!ruleChecked) {
+        if (statusEl) {
+          statusEl.className = "form-note note-warn";
+          statusEl.textContent = "Please check the Golden Rule box before preparing your report.";
+        }
+        return;
+      }
+
+      // Populate and reveal the clean copyable output block beneath the form.
+      const reportText = formatShareReport(title, actionText, handle);
+      if (previewEl) {
+        previewEl.textContent = reportText;
+      }
+      if (outputWrap) {
+        outputWrap.hidden = false;
+      }
+      if (statusEl) {
+        statusEl.className = "form-note note-ok";
+        statusEl.textContent = "Your report is ready below.";
+      }
+    });
+
+    // Copy button writes the prepared report directly to the clipboard.
     if (copyBtn && previewEl) {
       copyBtn.addEventListener("click", () => {
-        const textToCopy = buildShareMarkdown();
-        previewEl.textContent = textToCopy;
-
+        const textToCopy = previewEl.textContent || "";
+        if (!textToCopy) {
+          return;
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard
             .writeText(textToCopy)
             .then(() => {
-              // Temporarily confirm copy success on the button before restoring label.
-              copyBtn.textContent = "Copied! ✓";
+              copyBtn.textContent = "Copied";
               if (statusEl) {
-                statusEl.textContent = "Markdown card copied! Paste it into a GitHub Issue or PR.";
+                statusEl.className = "form-note note-ok";
+                statusEl.textContent = "Copied to clipboard. Ready to paste into GitHub Issues.";
               }
               window.setTimeout(() => {
-                copyBtn.textContent = "Copy Markdown Card";
+                copyBtn.textContent = "Copy Report";
               }, 2000);
             })
             .catch(() => {
-              // Graceful fallback when browser blocks async clipboard writes.
               if (statusEl) {
-                statusEl.textContent = "Select the Markdown card above and press Ctrl+C to copy.";
+                statusEl.className = "form-note";
+                statusEl.textContent = "Select the text below and press Ctrl+C to copy.";
               }
             });
         } else if (statusEl) {
-          statusEl.textContent = "Select the Markdown card above and press Ctrl+C to copy.";
+          statusEl.className = "form-note";
+          statusEl.textContent = "Select the text below and press Ctrl+C to copy.";
         }
       });
     }
 
-    // Reset button clears the draft form and refreshes the preview card.
-    if (resetBtn && form) {
+    // Reset clears inputs, hides the output block, and clears status notes.
+    if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         form.reset();
-        refreshPreview();
+        if (warningEl) {
+          warningEl.textContent = "";
+          warningEl.hidden = true;
+        }
+        if (previewEl) {
+          previewEl.textContent = "";
+        }
+        if (outputWrap) {
+          outputWrap.hidden = true;
+        }
         if (statusEl) {
-          statusEl.textContent = "Draft cleared.";
+          statusEl.className = "form-note";
+          statusEl.textContent = "";
         }
       });
     }
-
-    refreshPreview();
   }
 
   // --------------------------------------------------------------------------
-  // 8. Tab 3: HR Desk (Quick Answers Accordion + 10-Doc Compact Directory)
-  //    Keeps HR governance playful, scannable, and directly linked to GitHub.
+  // 8. Tab 3: HR Desk (Clean Single-Column 10-Document Handbook Index)
+  //    Renders title + 1-line summary + Read link without noisy boxed cards.
   // --------------------------------------------------------------------------
 
   /**
-   * Render the interactive "Official HR Quick Answers" accordion.
-   * Implements WAI-ARIA disclosure semantics (aria-expanded, aria-controls, hidden)
-   * and marks decorative plus/minus chevrons aria-hidden for clean screen-reader output.
+   * Populate the single-column HR handbook index from kiiplo_catalog.json.
+   * Validates every path through buildSafeHrDocUrl before rendering a link.
    */
-  function renderHrQuickAnswers(): void {
-    const container = document.getElementById("hr-qa-list");
-    if (!container) {
-      return;
-    }
-    container.replaceChildren();
-
-    HR_QUICK_ANSWERS.forEach((qa, index) => {
-      const card = createEl("div", "qa-item");
-      const btn = createEl("button", "qa-trigger");
-      btn.type = "button";
-      // Open the first Golden Rule question by default for immediate delight.
-      const isOpenByDefault = index === 0;
-      btn.setAttribute("aria-expanded", String(isOpenByDefault));
-      btn.setAttribute("aria-controls", qa.id);
-
-      const qText = createEl("span", "qa-question", qa.question);
-      const chevron = createEl("span", "qa-chevron", isOpenByDefault ? "−" : "+");
-      chevron.setAttribute("aria-hidden", "true");
-
-      btn.appendChild(qText);
-      btn.appendChild(chevron);
-
-      const panel = createEl("div", "qa-panel");
-      panel.id = qa.id;
-      panel.hidden = !isOpenByDefault;
-
-      const stamp = createEl("span", "qa-stamp", qa.stamp);
-      const ans = createEl("p", "qa-answer", qa.answer);
-      panel.appendChild(stamp);
-      panel.appendChild(ans);
-
-      // Toggle individual accordion item without closing siblings unexpectedly.
-      btn.addEventListener("click", () => {
-        const currentlyOpen = btn.getAttribute("aria-expanded") === "true";
-        const nextOpen = !currentlyOpen;
-        btn.setAttribute("aria-expanded", String(nextOpen));
-        panel.hidden = !nextOpen;
-        chevron.textContent = nextOpen ? "−" : "+";
-      });
-
-      card.appendChild(btn);
-      card.appendChild(panel);
-      container.appendChild(card);
-    });
-  }
-
-  /**
-   * Render all 10 HR documents as a compact 2-column clickable GitHub pill directory.
-   * Every external anchor enforces rel="noopener noreferrer" to prevent tabnabbing.
-   */
-  function renderHrDocDirectory(): void {
-    const listEl = document.getElementById("hr-doc-pills");
+  function renderHrDocIndex(): void {
+    const listEl = document.getElementById("hr-doc-list");
     if (!listEl || !catalogData) {
       return;
     }
     listEl.replaceChildren();
 
     catalogData.hr_documents.forEach((doc) => {
-      // Validate every document path against hr/*.md before creating an anchor.
+      // Allowlist-check every repository path before building an anchor.
       const safeUrl = buildSafeHrDocUrl(doc.path);
       if (!safeUrl) {
         return;
       }
 
-      const link = createEl("a", "hr-doc-pill");
-      link.href = safeUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+      const row = createEl("li", "hr-index-row");
 
-      const topRow = createEl("div", "hr-doc-top");
-      const title = createEl("span", "hr-doc-title", doc.title);
-      const badge = createEl("span", "hr-doc-badge", doc.badge);
-      topRow.appendChild(title);
-      topRow.appendChild(badge);
+      // Left column: document title paired with its concise 1-line summary.
+      const info = createEl("div", "hr-index-info");
+      const title = createEl("span", "hr-index-title", doc.title);
+      const summary = createEl("span", "hr-index-summary", doc.summary);
+      info.appendChild(title);
+      info.appendChild(summary);
 
-      const meta = createEl("span", "hr-doc-path", `${doc.category} · ${doc.path} ↗`);
-      link.appendChild(topRow);
-      link.appendChild(meta);
+      // Right column: quiet Read link opening safely in a new tab.
+      const readLink = createEl("a", "hr-read-link", "Read ↗");
+      readLink.href = safeUrl;
+      readLink.target = "_blank";
+      readLink.rel = "noopener noreferrer";
+      readLink.setAttribute("aria-label", `Read ${doc.title}`);
 
-      listEl.appendChild(link);
+      row.appendChild(info);
+      row.appendChild(readLink);
+      listEl.appendChild(row);
     });
   }
 
   // --------------------------------------------------------------------------
-  // 9. Tab 4: Join & Links (Zero-PII Contact Intake + Official Channels)
-  //    Guarantees zero PII persistence and verified HTTPS external links only.
+  // 9. Tab 4: Join & Links (Zero-PII Contact Intake + Verified Official Links)
+  //    Never persists PII to storage, GitHub, or cookies; respects TBD endpoint.
   // --------------------------------------------------------------------------
 
   /**
-   * Build the combined Official Channels list, ensuring TikTok @kiiplo.eaplo is live.
-   * Returns a new array so the parsed catalogData object remains unmutated in RAM.
+   * Normalize social entries from catalog data and ensure verified TikTok
+   * @kiiplo.eaplo is always active alongside Instagram, YouTube, Threads, GitHub.
    *
-   * @param socials Raw social channel entries loaded from kiiplo_catalog.json.
-   * @returns Normalized channel list with verified TikTok handle enabled.
+   * @param socials Raw social entries loaded from kiiplo_catalog.json.
+   * @returns Normalized copy of the social channel list.
    */
   function buildOfficialChannels(socials: KiiploSocialChannel[]): KiiploSocialChannel[] {
     return socials.map((item) => {
-      // Activate the verified TikTok @kiiplo.eaplo handle when catalog holds TBD.
       if (item.id === "tiktok" && item.status === "tbd") {
         return {
           ...item,
@@ -1001,70 +790,65 @@
   }
 
   /**
-   * Render compact tactile pills for official live channels and upcoming TBD channels.
+   * Render the clean vertical list of verified official links and a quiet
+   * single-line note summarizing upcoming TBD channels and HR contact slots.
    */
-  function renderChannelsDirectory(): void {
-    const liveWrap = document.getElementById("channels-live");
-    const tbdWrap = document.getElementById("channels-tbd");
-    const contactsWrap = document.getElementById("hr-contacts-tbd");
-    if (!liveWrap || !tbdWrap || !catalogData) {
+  function renderOfficialLinks(): void {
+    const liveList = document.getElementById("channels-live");
+    const tbdNote = document.getElementById("channels-tbd-note");
+    if (!liveList || !catalogData) {
       return;
     }
 
-    liveWrap.replaceChildren();
-    tbdWrap.replaceChildren();
+    liveList.replaceChildren();
 
+    // Order verified links cleanly: Instagram, TikTok, YouTube, Threads, GitHub.
+    const preferredOrder = ["instagram", "tiktok", "youtube", "threads", "github"];
     const channels = buildOfficialChannels(catalogData.socials);
-    channels.forEach((ch) => {
-      const safeUrl = sanitizeExternalUrl(ch.url);
-      if (ch.status === "reference" && safeUrl) {
-        // Render active verified channel as a chunky yellow clickable pill.
-        const link = createEl("a", "channel-pill channel-live");
-        link.href = safeUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
 
-        const plat = createEl("span", "channel-platform", ch.platform);
-        const handle = createEl("span", "channel-handle", `${ch.handle} ↗`);
-        link.appendChild(plat);
-        link.appendChild(handle);
-        liveWrap.appendChild(link);
-      } else {
-        // Render upcoming channel as a dashed non-clickable TBD placeholder.
-        const pill = createEl("span", "channel-pill channel-tbd");
-        const plat = createEl("span", "channel-platform", ch.platform);
-        const handle = createEl("span", "channel-handle", "TBD");
-        pill.appendChild(plat);
-        pill.appendChild(handle);
-        tbdWrap.appendChild(pill);
+    const liveChannels = channels
+      .filter((ch) => ch.status === "reference" && sanitizeExternalUrl(ch.url) !== null)
+      .sort((a, b) => {
+        const idxA = preferredOrder.indexOf(a.id);
+        const idxB = preferredOrder.indexOf(b.id);
+        const rankA = idxA === -1 ? 99 : idxA;
+        const rankB = idxB === -1 ? 99 : idxB;
+        return rankA - rankB;
+      });
+
+    liveChannels.forEach((ch) => {
+      const safeUrl = sanitizeExternalUrl(ch.url);
+      if (!safeUrl) {
+        return;
       }
+
+      const item = createEl("li");
+      const link = createEl("a", "channel-link");
+      link.href = safeUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      const platform = createEl("span", "channel-platform", ch.platform);
+      const handle = createEl("span", "channel-handle", `${ch.handle} ↗`);
+      link.appendChild(platform);
+      link.appendChild(handle);
+      item.appendChild(link);
+      liveList.appendChild(item);
     });
 
-    // Render compact TBD HR contact slots so no placeholder email is fabricated.
-    if (contactsWrap) {
-      contactsWrap.replaceChildren();
-      const slots: Array<[string, string]> = [
-        ["HR Desk", catalogData.contacts.hr_email],
-        ["Volunteer Intake", catalogData.contacts.volunteer_intake_email],
-        ["Press & Collabs", catalogData.contacts.press_and_partnerships_email],
-        ["Hotline", catalogData.contacts.phone_hotline],
-      ];
-      slots.forEach(([label, value]) => {
-        const chip = createEl("span", "tbd-slot-chip", `${label}: ${value}`);
-        contactsWrap.appendChild(chip);
-      });
+    // Render a single calm note for upcoming TBD channels and HR contact slots.
+    if (tbdNote) {
+      const tbdNames = channels
+        .filter((ch) => ch.status !== "reference")
+        .map((ch) => ch.platform);
+      const upcoming = [...tbdNames, "HR Email", "Phone"];
+      tbdNote.textContent = `Coming soon (TBD): ${upcoming.join(", ")}.`;
     }
   }
 
   /**
-   * Wire the Zero-PII-On-Site Contact Intake form with honeypot check and RAM wipe.
-   *
-   * ZERO-PII-AT-REST INVARIANTS:
-   *   1. Never writes name, email, phone, or notes to localStorage, sessionStorage,
-   *      IndexedDB, or cookies.
-   *   2. Keeps sanitized IntakePayload strictly scoped to the submit callback stack.
-   *   3. Announces validation and memory-wipe transitions via the #intake-status
-   *      ARIA live region using textContent only.
+   * Wire the Zero-PII-at-Rest contact intake form with honeypot check,
+   * safe local preview while INTAKE_ENDPOINT is "TBD", and 1-click RAM wipe.
    */
   function initContactIntake(): void {
     const form = document.getElementById("contact-intake-form") as HTMLFormElement | null;
@@ -1074,12 +858,12 @@
       return;
     }
 
-    // Wipe every field from DOM memory and announce confirmation when requested.
+    // Wipe every form field from browser memory immediately on request.
     const wipeFormMemory = (announce: boolean): void => {
       form.reset();
       if (announce) {
-        statusEl.className = "form-status status-ok";
-        statusEl.textContent = "Cleared from memory. Zero PII stored in browser.";
+        statusEl.className = "form-note note-ok";
+        statusEl.textContent = "Cleared from memory. Nothing is saved on this site.";
       }
     };
 
@@ -1092,11 +876,11 @@
     form.addEventListener("submit", (event: SubmitEvent) => {
       event.preventDefault();
 
-      // Silent bot trap: if hidden honeypot field is filled, discard immediately.
+      // Silent honeypot trap: discard automated bot submissions without feedback.
       const honey = document.getElementById("company-website") as HTMLInputElement | null;
       if (honey && honey.value.trim().length > 0) {
         wipeFormMemory(false);
-        statusEl.className = "form-status status-ok";
+        statusEl.className = "form-note note-ok";
         statusEl.textContent = "Submission checked.";
         return;
       }
@@ -1107,7 +891,7 @@
       const phoneEl = document.getElementById("intake-phone") as HTMLInputElement | null;
       const noteEl = document.getElementById("intake-note") as HTMLTextAreaElement | null;
 
-      // Construct ephemeral payload strictly in volatile RAM (never persisted).
+      // Ephemeral payload lives strictly inside this callback stack (zero persistence).
       const payload: IntakePayload = {
         name: cleanInputText(nameEl ? nameEl.value : "", 80),
         interest: cleanInputText(interestEl ? interestEl.value : "", 60),
@@ -1116,70 +900,59 @@
         note: cleanMultilineText(noteEl ? noteEl.value : "", 300),
       };
 
-      // Validate minimum name length before proceeding.
+      // Validate name or handle gently.
       if (payload.name.length < 2) {
-        statusEl.className = "form-status status-warn";
-        statusEl.textContent = "Please enter your name or volunteer handle (at least 2 characters).";
+        statusEl.className = "form-note note-warn";
+        statusEl.textContent = "Please enter your name or handle (at least 2 characters).";
         return;
       }
 
-      // Validate structural email formatting before proceeding.
+      // Validate basic email structure gently.
       if (!isPlausibleEmail(payload.email)) {
-        statusEl.className = "form-status status-warn";
-        statusEl.textContent = "Please enter a valid email address so HR can reply once live.";
+        statusEl.className = "form-note note-warn";
+        statusEl.textContent = "Please enter a valid email address.";
         return;
       }
 
       // Safe local preview mode while INTAKE_ENDPOINT remains "TBD".
-      // Confirms validation in #intake-status without making any network request.
       if (INTAKE_ENDPOINT === "TBD") {
-        statusEl.className = "form-status status-ok";
+        statusEl.className = "form-note note-ok";
         statusEl.textContent =
-          `Intake relay is currently TBD. Validated locally for ${payload.name} (${payload.interest}) with zero network send and zero browser storage. Click "Clear Now" to wipe RAM.`;
+          `Intake relay is currently TBD. Validated locally for ${payload.name} (${payload.interest}) with zero network send and zero browser storage. Click "Clear Now" anytime to wipe memory.`;
         return;
       }
 
-      // Future Cloudflare Worker relay path when INTAKE_ENDPOINT is configured.
-      // Payload will be transmitted over HTTPS only and never cached on disk.
-      statusEl.className = "form-status status-ok";
-      statusEl.textContent = "Sending encrypted intake to Team Kiiplo HR relay...";
+      // Future HTTPS relay path once INTAKE_ENDPOINT is deployed.
+      statusEl.className = "form-note note-ok";
+      statusEl.textContent = "Sending encrypted intake to Team Kiiplo Volunteer Services...";
     });
   }
 
   // --------------------------------------------------------------------------
   // 10. Cookies & Privacy Native <dialog> Controller
-  //     Discloses zero-cookie policy, GitHub Pages host logs, and 1-click reset.
+  //     Discloses 0-cookie architecture, GitHub Pages host logs, and 1-click reset.
   // --------------------------------------------------------------------------
 
   /**
-   * Clear the two allowlisted non-PII UI preference keys from localStorage.
-   * Never touches any other keys and fails gracefully in private browsing mode.
+   * Remove only the two allowlisted non-PII UI preference keys from localStorage.
    *
-   * @returns True when storage removal succeeded without throwing.
+   * @returns True when removal completes without storage errors.
    */
   function clearLocalPreferences(): boolean {
     try {
-      // Remove only the two explicitly allowlisted Team Kiiplo UI keys.
       window.localStorage.removeItem("kiiplo-theme");
       window.localStorage.removeItem("kiiplo-tab");
       return true;
     } catch {
-      // Private browsing or blocked storage fails safely without runtime errors.
       return false;
     }
   }
 
   /**
-   * Wire the footer "Cookies & Privacy" button, native <dialog id="privacy-modal">,
-   * accessible focus restoration, and the 1-click "Reset Local Preferences" button.
-   *
-   * PRIVACY INVARIANTS:
-   *   - Never writes cookies or third-party trackers.
-   *   - Reset removes only kiiplo-theme and kiiplo-tab without re-persisting them.
-   *   - Updates #privacy-status strictly via textContent (zero innerHTML).
+   * Wire the footer Cookies & Privacy link, native <dialog id="privacy-modal">,
+   * focus restoration, returnValue reset, and Reset Local Preferences button.
    */
   function initPrivacyModal(): void {
-    // Query all native privacy dialog controls up front.
     const openBtn = document.getElementById("privacy-open-btn");
     const modal = document.getElementById("privacy-modal") as HTMLDialogElement | null;
     const closeBtn = document.getElementById("privacy-close-btn");
@@ -1190,53 +963,45 @@
       return;
     }
 
-    // Open the native privacy dialog and clear any prior confirmation status.
     openBtn.addEventListener("click", () => {
       if (statusEl) {
-        statusEl.className = "form-status";
+        statusEl.className = "form-note";
         statusEl.textContent = "";
       }
-      // Clear any stale returnValue before showing the modal top-layer.
       modal.returnValue = "";
       if (!modal.open) {
         modal.showModal();
       }
     });
 
-    // Close button dismisses the native privacy dialog cleanly.
     if (closeBtn) {
       closeBtn.addEventListener("click", () => {
         modal.close();
       });
     }
 
-    // Wipe both allowlisted localStorage keys on click without writing them back.
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         const cleared = clearLocalPreferences();
         if (statusEl) {
           if (cleared) {
-            // Confirm storage removal clearly via polite ARIA live region.
-            statusEl.className = "form-status status-ok";
-            statusEl.textContent =
-              "Local preferences cleared! Removed kiiplo-theme and kiiplo-tab from browser storage.";
+            statusEl.className = "form-note note-ok";
+            statusEl.textContent = "Local preferences cleared (kiiplo-theme and kiiplo-tab removed).";
           } else {
-            // Inform the visitor calmly if private mode already blocks storage.
-            statusEl.className = "form-status status-warn";
-            statusEl.textContent =
-              "Browser storage is currently unavailable or already restricted in this session.";
+            statusEl.className = "form-note note-warn";
+            statusEl.textContent = "Browser storage is already restricted or unavailable in this session.";
           }
         }
       });
     }
 
-    // Reset returnValue and restore keyboard focus to the footer trigger on close.
+    // Clear returnValue on close and return keyboard focus to the footer trigger.
     modal.addEventListener("close", () => {
       modal.returnValue = "";
       openBtn.focus();
     });
 
-    // Backdrop click fallback for browsers that do not yet support closedby="any".
+    // Backdrop click fallback for browsers without native closedby="any".
     modal.addEventListener("click", (event: MouseEvent) => {
       if (event.target === modal) {
         modal.close();
@@ -1245,14 +1010,13 @@
   }
 
   // --------------------------------------------------------------------------
-  // 11. Catalog Bootstrap & Startup Sequence
-  //     Fetches ./data/kiiplo_catalog.json and hydrates dynamic studio panels.
+  // 11. Catalog Fetch & Startup Bootstrap
+  //     Loads ./data/kiiplo_catalog.json and hydrates Photos, HR Desk, and Links.
   // --------------------------------------------------------------------------
 
   /**
-   * Fetch ./data/kiiplo_catalog.json and hydrate Gallery, HR Desk, and Channels.
-   * Uses cache: "no-cache" so catalog updates revalidate promptly on GitHub Pages,
-   * and falls back to a safe pure-DOM error message when served over file://.
+   * Fetch ./data/kiiplo_catalog.json and hydrate all catalog-backed views.
+   * Displays a calm plain-text note if opened directly via file:// without HTTP.
    */
   async function loadCatalog(): Promise<void> {
     try {
@@ -1265,20 +1029,18 @@
       const parsed = (await response.json()) as KiiploCatalog;
       catalogData = parsed;
 
-      // Hydrate all catalog-backed views once JSON arrives cleanly.
-      renderGalleryFilters();
-      renderGalleryGrid();
-      renderHrDocDirectory();
-      renderChannelsDirectory();
+      // Hydrate the 6 real Kiiplo photos, HR handbook index, and official links.
+      renderPhotoGrid();
+      renderHrDocIndex();
+      renderOfficialLinks();
     } catch {
-      // Display a clear offline/local-file guidance message inside the grid.
       const grid = document.getElementById("gallery-grid");
       if (grid) {
         grid.replaceChildren(
           createEl(
             "p",
-            "empty-state-text",
-            "Could not load kiiplo_catalog.json. Serve site/ over HTTP to inspect the full gallery."
+            "grid-message",
+            "Could not load kiiplo_catalog.json. Serve site/ over HTTP to view the photo gallery."
           )
         );
       }
@@ -1286,23 +1048,20 @@
   }
 
   /**
-   * Initialize every interactive studio subsystem once the DOM is ready.
-   * Boots local-only widgets (theme, tabs, ticker, forms, HR FAQ) synchronously
-   * before firing the asynchronous catalog fetch so first paint is immediately interactive.
+   * Initialize all interactive controls synchronously, then fetch catalog JSON.
    */
   function bootstrap(): void {
     initTheme();
     initTabs();
-    initRandomUseTicker();
-    initGalleryControls();
+    initSurprisePrompt();
+    initPhotoModal();
     initShareForm();
-    renderHrQuickAnswers();
     initContactIntake();
     initPrivacyModal();
     void loadCatalog();
   }
 
-  // Defer startup until DOMContentLoaded if script executes before parsing finishes.
+  // Start immediately if DOM is ready, or wait for DOMContentLoaded otherwise.
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", bootstrap);
   } else {
