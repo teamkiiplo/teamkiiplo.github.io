@@ -1,253 +1,150 @@
-/*
+/**
+ * ============================================================================
  * PROGRAM / FILE: site/styles.css
- * PROGRAMMER:     Senior Frontend Web Engineer — Team Kiiplo Volunteer Services & HR Division
+ * PROGRAMMER:     Team Kiiplo Frontend & Tactile UI Architecture (TWU LLC)
  * LAST MODIFIED:  2026-12-08
- * PURPOSE:        High-contrast, low-eye-strain stylesheet for the Team Kiiplo Volunteer
- *                 Services & HR static GitHub Pages website. Defaults to a warm-charcoal
- *                 dark theme with an accessible light-theme override, responsive CSS Grid
- *                 layouts, unmistakable :focus-visible outlines, Zero-PII intake styling,
- *                 reduced-motion support, and Modern Web Guidance native <dialog> rules.
+ * PURPOSE:        Compact, tactile, play.date-inspired stylesheet for the
+ *                 Team Kiiplo v2 studio portal. Implements warm-charcoal
+ *                 dark mode and warm-paper daylight mode, chunky 3D pressable
+ *                 toy-block buttons, tilted sticker badges, a 3-column bento
+ *                 photo grid, and native <dialog> scroll containment.
+ *
+ * ARCHITECTURE & ACCESSIBILITY INVARIANTS:
+ *   - Zero external CSS frameworks or runtime stylesheets; single static file.
+ *   - All interactive states maintain >= WCAG AA contrast (AAA on primary ink)
+ *     in both dark charcoal and warm-paper daylight themes.
+ *   - Tactile 3D depth uses solid offset box-shadows ("lips") rather than soft
+ *     blur radii so hardware controls stay crisp on low-DPI and high-DPI screens.
+ *   - Layout transitions animate only compositor-friendly transform/opacity or
+ *     short 75-120ms tactile state changes to avoid motion fatigue.
+ * ============================================================================
  */
 
-/* ============================================================================
- * 1. DESIGN TOKENS & COLOR SCHEME INVARIANTS
- * Warm-charcoal dark surfaces are the default to minimize glare, blue-light
- * fatigue, and halation while maintaining WCAG AAA / high-AA text contrast.
- * All foreground/background pairs are tuned for extended comfortable reading
- * without stark #000000/#ffffff eye strain.
- * ============================================================================ */
+/* --------------------------------------------------------------------------
+ * 1. Design Tokens: Warm Charcoal Dark (Default) & Warm Paper Daylight
+ *    High-contrast, low eye-strain palette with flat toy-block accents.
+ *    Zero purple-blue AI gradients or hazy neon glows.
+ *
+ *    Token architecture:
+ *    - Neutral ramps shift warm (brown-undertone charcoal and unbleached
+ *      paper) to reduce blue-light glare during long reading sessions.
+ *    - Surface elevation uses three discrete steps (--bg, --surface,
+ *      --surface-alt) instead of translucent blur layers so edges stay crisp.
+ *    - Every accent color ships as a strict 3-token triad:
+ *        1. Base fill (--yellow / --mint / --coral)
+ *        2. Foreground ink (--*-ink) verified for WCAG AAA (>= 7:1) contrast
+ *        3. 3D extrusion lip (--*-lip) darkened for tactile bevel depth
+ * -------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  /* Core warm charcoal backgrounds and elevated card surfaces.
+   * Primary ink (#f4f1ea) on --bg (#191815) yields ~15.4:1 WCAG AAA contrast;
+   * --ink-muted (#c8c2b4) on --surface (#24221e) holds ~9.2:1 AAA contrast.
+   * --lip (#0c0b09) anchors 3D button extrusions without muddy translucent blur. */
+  --bg: #191815;
+  --surface: #24221e;
+  --surface-alt: #2f2c26;
+  --ink: #f4f1ea;
+  --ink-muted: #c8c2b4;
+  --border: #4a453b;
+  --lip: #0c0b09;
 
-:root {
-  /* Allow native browser form controls and scrollbars to adapt cleanly */
-  color-scheme: dark light;
+  /* Bold flat toy-block hardware accents inspired by play.date.
+   * Dark ink pairings guarantee crisp legibility on bright fills:
+   * - --yellow-ink on --yellow: ~11.8:1 (WCAG AAA)
+   * - --mint-ink on --mint:     ~8.1:1  (WCAG AAA)
+   * - --coral-ink on --coral:   ~6.3:1  (WCAG AA Large / AA Normal) */
+  --yellow: #ffc833;
+  --yellow-ink: #1a1814;
+  --yellow-lip: #b38300;
+  --mint: #5ec3aa;
+  --mint-ink: #11241f;
+  --mint-lip: #2b7a67;
+  --coral: #ff6b57;
+  --coral-ink: #1f0e0b;
+  --coral-lip: #a83222;
 
-  /* Core warm-charcoal dark surfaces (avoids harsh pure #000000 halation) */
-  /* Page canvas background */
-  --bg-page: #141518;
-  /* Alternating section band background */
-  --bg-section-alt: #181a1f;
-  /* Primary card surface background */
-  --bg-surface: #1d2026;
-  /* Secondary elevated surface for controls and callouts */
-  --bg-surface-elevated: #242830;
-  /* Recessed input and code-block surface */
-  --bg-input: #17191e;
+  /* Typography stack using crisp native system sans and monospace.
+   * Prioritizes locally installed Inter / JetBrains Mono with zero webfont
+   * layout shift (CLS) fallback to OS native UI and monospace families. */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
 
-  /* Crisp warm off-white text hierarchy (>14:1 primary, >9.5:1 secondary) */
-  /* Primary headline and body ink */
-  --text-primary: #f3f1ec;
-  /* Supporting paragraph and navigation ink */
-  --text-secondary: #cbc7be;
-  /* Metadata, timestamps, and optional-hint ink */
-  --text-muted: #a6a298;
-
-  /* Warm amber/gold primary accent for high visibility without blue glare */
-  /* Primary CTA fill and active pill background */
-  --accent-primary: #f0b44c;
-  /* Hover highlight for primary interactive controls */
-  --accent-primary-hover: #f7c56a;
-  /* High-contrast dark ink rendered atop amber buttons */
-  --accent-primary-ink: #141518;
-
-  /* Calm sage/teal secondary accent for verified references and success states */
-  /* Foreground and border tone for verified badges */
-  --accent-secondary: #68d3b8;
-  /* Translucent tint for verified callout fills */
-  --accent-secondary-soft: rgba(104, 211, 184, 0.14);
-
-  /* Status tones for TBD placeholders and playful HR Golden Rule notices */
-  /* Foreground tone for TBD status pills */
-  --status-tbd: #f0b44c;
-  /* Soft fill behind TBD status banners */
-  --status-tbd-soft: rgba(240, 180, 76, 0.14);
-  /* Foreground tone for validation error alerts */
-  --status-alert: #f4978e;
-  /* Soft fill behind validation error banners */
-  --status-alert-soft: rgba(244, 151, 142, 0.14);
-
-  /* High-definition structural borders and keyboard focus indicator color */
-  /* Default card and divider border */
-  --border-subtle: #2e333f;
-  /* Emphasized border for inputs, modals, and hovered buttons */
-  --border-strong: #464d5e;
-  /* High-visibility keyboard :focus-visible outline */
-  --focus-ring: #f7c56a;
-
-  /* System font stacks eliminate third-party font requests and prevent FOUT */
-  /* Sans-serif stack for headings and prose */
-  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  /* Monospace stack for file paths, handles, and Markdown reports */
-  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
-  /* Generous 17px base font size for reduced eye strain */
-  --text-base: 1.0625rem;
-  /* Spacious 1.65 line-height for effortless multi-line reading */
-  --line-height-body: 1.65;
-
-  /* Layout geometry, corner radii, and elevation shadows */
-  /* Maximum centered content width */
-  --container-max: 74rem;
-  /* Small radius for buttons and form inputs */
-  --radius-sm: 0.5rem;
-  /* Medium radius for cards and banners */
-  --radius-md: 0.875rem;
-  /* Large radius for hero snapshot and modal dialog */
-  --radius-lg: 1.25rem;
-  /* Full capsule radius for badges and filter pills */
-  --radius-pill: 9999px;
-  /* Subtle card elevation shadow */
-  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
-  /* Deep modal elevation shadow */
-  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
-
-  /* Smooth transition timing (disabled automatically under reduced motion) */
-  --transition-fast: 160ms ease;
+  /* Compact radius and spacing tokens for tight, scannable layout.
+   * Nested radii step up by 4px (8 -> 12 -> 16) to preserve optical concentricity
+   * when cards enclose inner controls, inputs, and status chips. */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --max-width: 1120px;
 }
 
-/* Reflect explicit meta[name="color-scheme"] override for modern-web-guidance */
-:root:has(> head > meta[name="color-scheme"][content="dark"]),
-:root[data-theme="dark"] {
-  /* Force dark native form controls and scrollbars when dark theme is active */
-  color-scheme: dark;
+/* Warm-paper daylight palette toggled via [data-theme="paper"].
+ * Borders and 3D lips collapse to solid dark charcoal (#1e1d1a) for a printed
+ * risograph / ink-on-cardstock silhouette with ~15.2:1 primary text contrast.
+ * Secondary ink (#57534a) on --surface (#fffdf8) maintains ~7.7:1 WCAG AAA
+ * legibility across dense captions, form hints, and footer metadata. */
+[data-theme="paper"] {
+  --bg: #f6f3ec;
+  --surface: #fffdf8;
+  --surface-alt: #ece7dc;
+  --ink: #1e1d1a;
+  --ink-muted: #57534a;
+  --border: #1e1d1a;
+  --lip: #1e1d1a;
+
+  /* Keep toy-block accents saturated and WCAG AAA readable on paper.
+   * Lip shadows are deepened by ~10% luminance relative to dark mode so 3D
+   * button edges remain clearly separable against bright #fffdf8 cards. */
+  --yellow: #ffc833;
+  --yellow-ink: #1a1814;
+  --yellow-lip: #9e7400;
+  --mint: #5ec3aa;
+  --mint-ink: #10241e;
+  --mint-lip: #226b59;
+  --coral: #ff6b57;
+  --coral-ink: #1f0e0b;
+  --coral-lip: #992c1d;
 }
 
-/* High-contrast warm-paper light theme for visitors who prefer daytime mode */
-:root:has(> head > meta[name="color-scheme"][content="light"]),
-:root[data-theme="light"] {
-  /* Force light native form controls and warm-paper backgrounds */
-  color-scheme: light;
-  /* Warm paper canvas avoids harsh pure-white screen glare */
-  --bg-page: #f7f5f0;
-  /* Slightly deeper parchment tint for alternating bands */
-  --bg-section-alt: #efece4;
-  /* Clean card surface for maximum text legibility */
-  --bg-surface: #ffffff;
-  /* Subtle elevated fill for callouts and secondary buttons */
-  --bg-surface-elevated: #f2efe8;
-  /* High-contrast input background */
-  --bg-input: #ffffff;
-
-  /* Deep charcoal inks (>15:1 primary, >8:1 secondary on warm paper) */
-  /* Primary ink */
-  --text-primary: #17191f;
-  /* Secondary body ink */
-  --text-secondary: #3e424d;
-  /* Muted caption ink */
-  --text-muted: #585d6b;
-
-  /* Rich ochre/amber button tone with >7:1 white-ink contrast */
-  /* Primary button background */
-  --accent-primary: #945600;
-  /* Primary button hover tone */
-  --accent-primary-hover: #7a4600;
-  /* Crisp white text atop ochre buttons */
-  --accent-primary-ink: #ffffff;
-
-  /* Deep forest teal for verified reference pills in light mode */
-  /* Verified badge ink and border */
-  --accent-secondary: #0c6b58;
-  /* Translucent verified fill */
-  --accent-secondary-soft: rgba(12, 107, 88, 0.12);
-
-  /* High-contrast TBD and alert accents tuned for light surfaces */
-  /* TBD badge ink */
-  --status-tbd: #8a5000;
-  /* TBD badge background */
-  --status-tbd-soft: rgba(148, 86, 0, 0.12);
-  /* Validation alert ink */
-  --status-alert: #a62626;
-  /* Validation alert background */
-  --status-alert-soft: rgba(166, 38, 38, 0.1);
-
-  /* Crisp warm-gray borders and focus outlines for light surfaces */
-  /* Default hairline border */
-  --border-subtle: #d5d0c5;
-  /* Emphasized border for inputs and modals */
-  --border-strong: #9f9a8e;
-  /* High-contrast keyboard focus ring */
-  --focus-ring: #945600;
-
-  /* Subtle elevation shadows suitable for bright backgrounds */
-  /* Card drop shadow */
-  --shadow-card: 0 8px 24px rgba(23, 25, 31, 0.08);
-  /* Modal drop shadow */
-  --shadow-modal: 0 24px 60px rgba(23, 25, 31, 0.22);
-}
-
-/* ============================================================================
- * 2. BASE RESET, TYPOGRAPHY & ACCESSIBILITY UTILITIES
- * Enforces border-box sizing, generous line-height, and unmistakable keyboard
- * focus outlines across every interactive control.
- * ============================================================================ */
-
-/* Apply predictable border-box sizing to every element and pseudo-element */
+/* --------------------------------------------------------------------------
+ * 2. Base Reset, Accessibility Helpers & Focus Rings
+ *    Ensure crisp keyboard focus outlines and comfortable reading rhythm.
+ *    Uses border-box sizing globally so 2px tactile borders never cause
+ *    unexpected horizontal overflow inside fixed-fraction CSS grids.
+ * -------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
-  /* Include padding and border inside declared widths and heights */
   box-sizing: border-box;
 }
 
-/* Enable smooth anchor scrolling and preserve user browser font-size scaling */
+/* Root typography baseline: 16px default respects user browser zoom while
+ * 1.5 line-height keeps dense captions scannable without eye strain. */
 html {
-  /* Smoothly scroll to section anchors unless reduced-motion is enabled */
-  scroll-behavior: smooth;
-  /* Respect user browser zoom and root font-size settings */
-  font-size: 100%;
-}
-
-/* Configure generous default typography and warm-charcoal page canvas */
-body {
-  /* Remove browser default body margin */
-  margin: 0;
-  /* Use clean system sans-serif stack */
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-sans);
-  /* Apply generous base size and airy line height */
-  font-size: var(--text-base);
-  line-height: var(--line-height-body);
-  /* Bind foreground and background to active theme tokens */
-  color: var(--text-primary);
-  background-color: var(--bg-page);
-  /* Improve text legibility on high-DPI displays */
+  font-size: 16px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-/* Prevent oversized images or SVGs from overflowing cards or mobile viewports */
-img,
-svg {
-  /* Eliminate inline baseline gaps below media elements */
-  display: block;
-  /* Constrain media width to parent container */
-  max-width: 100%;
+/* Full-viewport vertical flex column pins .studio-footer to the bottom edge
+ * even on sparse tabs (such as filtered empty gallery states). */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
 }
 
-/* Ensure form controls inherit the accessible font family and size */
-button,
-input,
-select,
-textarea {
-  /* Inherit body typography and foreground ink */
-  font: inherit;
-  color: inherit;
-}
-
-/* Style inline code references subtly without hurting readability */
-code {
-  /* Render paths and handles in monospace */
-  font-family: var(--font-mono);
-  font-size: 0.9em;
-}
-
-/* Crisp, unmistakable focus-visible outline for keyboard navigation */
-:focus-visible {
-  /* Thick high-contrast outline offset away from element edges */
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 3px;
-}
-
-/* Visually hidden utility for screen-reader-only labels */
+/* Visually hidden utility for screen-reader-only labels.
+ * Uses the standard 1px clip pattern so assistive tech reads the text node
+ * while keeping zero visual footprint and zero layout shift. */
 .sr-only {
-  /* Collapse element visually while keeping it in the accessibility tree */
   position: absolute;
   width: 1px;
   height: 1px;
@@ -259,9 +156,40 @@ code {
   border: 0;
 }
 
-/* Off-screen anti-spam honeypot field hidden from human visitors */
+/* Skip link jumps straight to the main studio workspace on Tab focus.
+ * Parked off-canvas until focused; pops in at z-index 100 above the sticky
+ * top bar (z-index 40) using high-contrast hardware yellow styling. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  font-weight: 800;
+  border: 2px solid var(--lip);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+/* Reveals the skip link inside the top-left viewport corner on keyboard Tab. */
+.skip-link:focus {
+  left: 12px;
+}
+
+/* High-contrast keyboard focus outline across all interactive controls.
+ * 3px solid yellow with a 2px offset guarantees visibility against both dark
+ * charcoal borders and light paper surfaces without shifting element geometry. */
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* Hidden honeypot wrapper positioned off-screen to trap automated bots.
+ * Uses off-canvas positioning rather than display:none so naive spam bots
+ * still populate the field, allowing client-side submission guards to reject it. */
 .hp-field {
-  /* Position far outside the viewport without affecting page scroll width */
   position: absolute;
   left: -9999px;
   width: 1px;
@@ -269,1306 +197,1227 @@ code {
   overflow: hidden;
 }
 
-/* Skip-to-main-content link: hidden off-screen until keyboard focus arrives */
-.skip-link {
-  /* Park above the viewport until focused */
-  position: absolute;
-  top: -100%;
-  left: 1rem;
-  z-index: 1000;
-  /* High-contrast pill styling when revealed */
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-sm);
-  background: var(--accent-primary);
-  color: var(--accent-primary-ink);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-/* Reveal skip link cleanly at the top-left corner when focused via Tab */
-.skip-link:focus {
-  /* Drop cleanly into the visible viewport */
-  top: 1rem;
-}
-
-/* Centered page container with comfortable horizontal breathing room */
-.container {
-  /* Maintain 1rem side gutters on mobile and cap width on ultrawide displays */
-  width: min(100% - 2rem, var(--container-max));
-  margin-inline: auto;
-}
-
-/* ============================================================================
- * 3. STICKY HEADER & PRIMARY NAVIGATION
- * Keeps navigation and the Light/Dark theme toggle reachable without clutter.
- * ============================================================================ */
-
-/* Sticky top bar with high-contrast bottom divider */
-.site-header {
+/* --------------------------------------------------------------------------
+ * 3. Sticky Tactile Top Bar, Brand Mark & Tilted London Sticker
+ *    Houses the brand mark, 4 studio tab buttons, and theme switcher.
+ *    Uses z-index 40 to stay above scrolling cards while yielding to native
+ *    top-layer <dialog> modals and the skip-link (z-index 100).
+ * -------------------------------------------------------------------------- */
+.top-bar {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background-color: var(--bg-page);
-  border-bottom: 1px solid var(--border-subtle);
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
 }
 
-/* Flex row aligning brand mark, navigation list, and theme toggle button */
-.header-inner {
+/* Flex-wrap inner container allows tabs to reflow gracefully on narrow viewports
+ * without forcing horizontal scrollbars or clipping the theme toggle. */
+.top-bar-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 10px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-block: 0.9rem;
+  gap: 10px;
 }
 
-/* Brand anchor wrapping geometric emblem and division title */
-.brand {
-  display: inline-flex;
+/* Groups the clickable brand lockup and decorative East London sticker badge. */
+.brand-cluster {
+  display: flex;
   align-items: center;
-  gap: 0.75rem;
-  color: var(--text-primary);
-  text-decoration: none;
+  gap: 10px;
 }
 
-/* Accent-tinted geometric Kiiplo brand mark */
+/* Tactile geometric brand lockup with tight tracking for hardware-label feel. */
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  color: var(--accent-primary);
-}
-
-/* Stacked brand title and subtitle typography */
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-/* Primary brand wordmark */
-.brand-name {
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-/* Division subtitle beneath brand wordmark */
-.brand-sub {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-}
-
-/* Horizontal list of section anchor links */
-.nav-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* Individual navigation link with generous hover hit area */
-.nav-link {
-  display: inline-block;
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-weight: 600;
+  gap: 8px;
   text-decoration: none;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-/* Highlight hovered navigation link with elevated surface tone */
-.nav-link:hover {
-  background-color: var(--bg-surface-elevated);
-  color: var(--text-primary);
-}
-
-/* Container for header utility controls such as the theme toggle */
-.header-actions {
-  display: flex;
-  align-items: center;
-}
-
-/* ============================================================================
- * 4. BUTTON SYSTEM & STATUS BANNERS
- * Every button meets generous 44px minimum tap-target height for accessibility.
- * ============================================================================ */
-
-/* Base interactive button styling shared across anchors and <button> controls */
-.btn {
-  /* Center icon and label horizontally with comfortable spacing */
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  /* Enforce WCAG-friendly >= 44px minimum tap target height */
-  min-height: 2.75rem;
-  padding: 0.65rem 1.25rem;
-  /* Reserve 2px border width to prevent layout shift across variants */
-  border: 2px solid transparent;
-  border-radius: var(--radius-sm);
-  /* Crisp bold typography without underline */
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-  /* Smooth visual feedback on hover and press */
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
-}
-
-/* Subtle tactile press feedback on active click */
-.btn:active {
-  /* Nudge 1px downward to acknowledge click */
-  transform: translateY(1px);
-}
-
-/* Clearly dimmed state for disabled buttons (e.g., pending TBD channels) */
-.btn:disabled {
-  /* Reduce opacity and disable pointer affordance */
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* Compact button variant for card footers and toolbars */
-.btn-sm {
-  /* Slightly tighter padding while preserving comfortable click targets */
-  min-height: 2.35rem;
-  padding: 0.45rem 0.95rem;
-  font-size: 0.92rem;
-}
-
-/* Primary high-contrast warm amber call-to-action button */
-.btn-primary {
-  /* High-contrast warm amber fill with dark ink (or ochre + white in light mode) */
-  background-color: var(--accent-primary);
-  color: var(--accent-primary-ink);
-}
-
-/* Brightened primary hover state */
-.btn-primary:hover:not(:disabled) {
-  /* Shift to hover accent token */
-  background-color: var(--accent-primary-hover);
-}
-
-/* Secondary elevated surface button */
-.btn-secondary {
-  /* Subtle elevated fill with crisp structural border */
-  background-color: var(--bg-surface-elevated);
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-}
-
-/* Accent border highlight on secondary hover */
-.btn-secondary:hover:not(:disabled) {
-  /* Highlight border and label in primary accent */
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
-/* Transparent outlined button for tertiary actions */
-.btn-outline {
-  /* Transparent fill framed by strong border */
-  background-color: transparent;
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-}
-
-/* Elevated fill on outline hover */
-.btn-outline:hover:not(:disabled) {
-  /* Fill subtly and tint border with accent */
-  background-color: var(--bg-surface-elevated);
-  border-color: var(--accent-primary);
-}
-
-/* Subtle ghost button used in header toggle and modal close control */
-.btn-ghost {
-  /* Minimal border keeps utility buttons calm and uncluttered */
-  background-color: transparent;
-  border-color: var(--border-subtle);
-  color: var(--text-primary);
-}
-
-/* Subtle surface reveal on ghost hover */
-.btn-ghost:hover:not(:disabled) {
-  /* Reveal elevated background on pointer hover */
-  background-color: var(--bg-surface-elevated);
-  border-color: var(--border-strong);
-}
-
-/* Status banner shown when offline fallback data is active */
-.status-banner {
-  /* Separate cleanly beneath sticky header */
-  margin-top: 1.25rem;
-  padding: 0.9rem 1.2rem;
-  border-radius: var(--radius-md);
-  /* Amber status border and translucent tint */
-  border: 1px solid var(--status-tbd);
-  background-color: var(--status-tbd-soft);
-  color: var(--text-primary);
-  font-size: 0.95rem;
-}
-
-/* ============================================================================
- * 5. HERO BANNER & THE GOLDEN RULE CALLOUT
- * Establishes immediate visual hierarchy, CEO Prof. Eaplo tribute, and CTAs.
- * ============================================================================ */
-
-/* Hero section spacing and bottom structural border */
-.hero-section {
-  /* Generous fluid vertical breathing room */
-  padding-block: clamp(2.75rem, 6vw, 4.75rem);
-  /* Crisp structural divider separating hero from gallery */
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-/* Asymmetric two-column hero grid collapsing cleanly on narrow viewports */
-.hero-grid {
-  /* Prioritize primary hero copy alongside compact snapshot panel */
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: clamp(1.75rem, 4vw, 3rem);
-  align-items: start;
-}
-
-/* Top eyebrow pill highlighting CEO Prof. Eaplo and the global community */
-.eyebrow-pill {
-  /* Inline capsule tinted with calm secondary accent */
-  display: inline-block;
-  margin: 0 0 1rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--accent-secondary-soft);
-  border: 1px solid var(--accent-secondary);
-  color: var(--accent-secondary);
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-/* Primary display headline scaled fluidly across mobile and desktop */
-.hero-title {
-  /* Fluid heading scale prevents awkward wrapping on small screens */
-  margin: 0 0 0.75rem;
-  font-size: clamp(2rem, 4.2vw, 3.1rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-/* Official slogan rendered in warm amber accent */
-.hero-slogan {
-  /* Prominent slogan directly below the division title */
-  margin: 0 0 1.15rem;
-  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
-  font-weight: 700;
-  color: var(--accent-primary);
-}
-
-/* Constrained reading measure (~62ch) for comfortable low-strain scanning */
-.hero-lead {
-  /* Limit line length to ~62 characters to reduce horizontal eye tracking */
-  margin: 0 0 1.6rem;
-  max-width: 62ch;
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-}
-
-/* Highlighted callout box for the non-negotiable Golden Rule of Kiiplo */
-.golden-rule-card {
-  /* Warm amber left accent stripe draws calm visual priority */
-  margin: 0 0 1.75rem;
-  padding: 1.25rem 1.4rem;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-left: 5px solid var(--accent-primary);
-  box-shadow: var(--shadow-card);
-}
-
-/* Golden Rule heading row pairing HR badge with section label */
-.golden-rule-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  margin: 0 0 0.55rem;
-  font-size: 1.05rem;
-  color: var(--text-primary);
-}
-
-/* Compact uppercase badge indicating an HR editorial invariant */
-.rule-badge {
-  display: inline-block;
-  padding: 0.18rem 0.6rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--status-tbd-soft);
-  border: 1px solid var(--status-tbd);
-  color: var(--status-tbd);
-  font-size: 0.76rem;
-  font-weight: 800;
-  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 900;
   letter-spacing: 0.04em;
 }
 
-/* Primary Golden Rule quote copy */
-.golden-rule-text {
-  margin: 0;
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--text-primary);
+/* Yellow hardware block holding the bold K glyph.
+ * 3px bottom lip shadow mimics a physical keycap mounted on the header rail. */
+.brand-block {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  border: 2px solid var(--lip);
+  border-radius: 9px;
+  box-shadow: 0 3px 0 var(--lip);
+  font-size: 1.1rem;
+  font-weight: 900;
 }
 
-/* Wrapping row of primary hero call-to-action buttons */
-.hero-ctas {
+/* Wordmark scales slightly above body copy to anchor the top-bar brand lockup. */
+.brand-word {
+  font-size: 1.1rem;
+}
+
+/* Playful tilted sticker badge celebrating East London craftsmanship.
+ * Slight -2.5deg rotation breaks rigid grid symmetry; hidden below 600px
+ * in Section 11 to reclaim horizontal space for the tab bar. */
+.sticker-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  background: var(--coral);
+  color: var(--coral-ink);
+  border: 2px solid var(--lip);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 var(--lip);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  transform: rotate(-2.5deg);
+  user-select: none;
+}
+
+/* 4-button studio tab navigation bar.
+ * Wrapping flex row keeps all four primary studio views reachable with a single
+ * click on desktop and stacks neatly into two balanced rows on narrow screens. */
+.studio-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  gap: 6px;
 }
 
-/* Right-hand Division Snapshot summary panel */
-.hero-panel {
-  padding: 1.6rem;
-  border-radius: var(--radius-lg);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-}
-
-/* Snapshot panel heading */
-.panel-heading {
-  margin: 0 0 1.15rem;
-  font-size: 1.15rem;
-  color: var(--text-primary);
-}
-
-/* Vertical definition list displaying live catalog counts */
-.stat-list {
-  display: grid;
-  gap: 0.9rem;
-  margin: 0 0 1.25rem;
-}
-
-/* Individual metric row separated by subtle divider */
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-/* Remove trailing border on the final metric item */
-.stat-item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-/* Metric label styling */
-.stat-item dt {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-}
-
-/* Metric value styling */
-.stat-item dd {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-/* Privacy and eye-comfort footnote inside the snapshot panel */
-.panel-footnote {
-  margin: 0;
-  padding-top: 0.9rem;
-  border-top: 1px dashed var(--border-subtle);
+/* Individual chunky pressable studio tab button.
+ * Combines a subtle 2px inset top specular highlight with a 3px solid bottom
+ * lip; 80ms transform easing gives immediate mechanical click feedback. */
+.tab-btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 7px 14px;
+  font: inherit;
   font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-
-/* ============================================================================
- * 6. SHARED SECTION & CARD GRID LAYOUTS
- * Generous vertical rhythm prevents visual crowding and reduces eye strain.
- * ============================================================================ */
-
-/* Standard section padding and horizontal divider */
-.content-section {
-  padding-block: clamp(3rem, 6vw, 4.75rem);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-/* Alternating subtle background tint to separate major portal bands */
-.section-alt {
-  background-color: var(--bg-section-alt);
-}
-
-/* Constrained section header width for optimal reading comfort */
-.section-header {
-  max-width: 66ch;
-  margin-bottom: 2rem;
-}
-
-/* Uppercase kicker label above each section title */
-.section-kicker {
-  margin: 0 0 0.4rem;
-  font-size: 0.86rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-primary);
+  color: var(--ink);
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), 0 3px 0 var(--lip);
+  transition: transform 80ms ease, box-shadow 80ms ease, background 120ms ease;
 }
 
-/* Fluid section title scale */
-.section-title {
-  margin: 0 0 0.65rem;
-  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+/* Hover brightens inactive tabs from --surface-alt to --surface for subtle lift. */
+.tab-btn:hover {
+  background: var(--surface);
 }
 
-/* Section introductory copy */
-.section-intro {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 1.05rem;
+/* Active squish-down physics on press:
+ * Translating down 2px while compressing the bottom lip from 3px to 1px keeps
+ * the shadow floor anchored in place, selling the illusion of key travel. */
+.tab-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--lip);
 }
 
-/* Subsection heading for nested blocks (e.g., Contacts vs. Socials) */
-.subsection-title {
-  margin: 0 0 1rem;
-  font-size: 1.3rem;
-  color: var(--text-primary);
+/* Active tab lights up in hardware yellow with high-contrast dark ink and
+ * switches its extrusion lip to --yellow-lip for cohesive molded-plastic depth. */
+.tab-btn.is-active {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  border-color: var(--lip);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 3px 0 var(--yellow-lip);
 }
 
-/* Explanatory subtitle beneath a subsection heading */
-.subsection-note {
-  margin: 0 0 1.25rem;
-  color: var(--text-secondary);
+/* --------------------------------------------------------------------------
+ * 4. Chunky Squishy 3D Pressable Buttons (play.date Tactile Physics)
+ *    Inset top highlight + crisp border + bottom lip + :active press-down.
+ *
+ *    Press-physics invariant:
+ *    - Resting state exposes a 4px solid extrusion lip (box-shadow: 0 4px 0).
+ *    - :active shifts the face down by 3px (translateY(3px)) and shrinks the
+ *      lip to 1px (box-shadow: 0 1px 0), so (3px travel + 1px residual lip)
+ *      equals the original 4px footprint with zero bottom-edge jitter.
+ *    - 75ms ease duration feels snappy like a tactile dome switch rather than
+ *      sluggish or floaty.
+ * -------------------------------------------------------------------------- */
+.chunky-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid var(--lip);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.42), 0 4px 0 var(--lip);
+  transition: transform 75ms ease, box-shadow 75ms ease, filter 120ms ease;
+  user-select: none;
 }
 
-/* Base CSS Grid gap shared by all responsive card collections */
-.card-grid {
+/* Subtle brightness lift on hover works uniformly across all color variants
+ * without requiring separate hover-color tokens for yellow, mint, and coral. */
+.chunky-btn:hover {
+  filter: brightness(1.04);
+}
+
+/* Satisfying physical button press when clicked:
+ * Dims the top bevel highlight as the keycap recesses below the lighting plane. */
+.chunky-btn:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 0 var(--lip);
+}
+
+/* Hardware Yellow primary button: highest visual priority for primary CTAs.
+ * Uses 0.50 alpha white top bevel to brighten the warm yellow ridge cleanly. */
+.chunky-btn-yellow {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 4px 0 var(--yellow-lip);
+}
+
+/* Preserves yellow lip hue during active compression so the button edge never
+ * flashes dark gray while held down. */
+.chunky-btn-yellow:active {
+  box-shadow: 0 1px 0 var(--yellow-lip);
+}
+
+/* Retro Mint secondary button: used for utility actions and ticker cycling.
+ * 0.45 alpha top specular bevel balances mint's mid-range luminance. */
+.chunky-btn-mint {
+  background: var(--mint);
+  color: var(--mint-ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 4px 0 var(--mint-lip);
+}
+
+/* Preserves mint lip hue during active compression (3px travel + 1px lip). */
+.chunky-btn-mint:active {
+  box-shadow: 0 1px 0 var(--mint-lip);
+}
+
+/* Coral danger/wipe button: reserved for reset or cautionary actions.
+ * 0.35 alpha top bevel prevents washing out the saturated coral face. */
+.chunky-btn-coral {
+  background: var(--coral);
+  color: var(--coral-ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 var(--coral-lip);
+}
+
+/* Preserves coral lip hue during active compression (3px travel + 1px lip). */
+.chunky-btn-coral:active {
+  box-shadow: 0 1px 0 var(--coral-lip);
+}
+
+/* Neutral surface ghost button: low-emphasis secondary action with 3px lip.
+ * Uses subtle 0.08 alpha bevel so dark-mode neutral controls stay understated. */
+.chunky-btn-ghost {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--border);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), 0 3px 0 var(--lip);
+}
+
+/* Slightly tighter padding for the top-bar theme switcher button so it aligns
+ * optically with the adjacent 34px brand block and studio tab buttons. */
+.theme-btn {
+  padding: 7px 12px;
+  font-size: 0.84rem;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Main Studio Container & Compact Playful Hero (< 35% Screen Height)
+ *    Keeps the Golden Rule and Random Kiiplo Use ticker immediately clickable
+ *    above the fold on standard 1080p and 768p laptop screens.
+ *    flex: 1 expands the main shell so the footer stays anchored at the bottom.
+ * -------------------------------------------------------------------------- */
+.studio-shell {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+  flex: 1;
+}
+
+/* Two-column compact hero banner.
+ * Asymmetric 1.15fr / 1fr split gives the headline enough measure to avoid
+ * awkward wrapping while keeping the interactive ticker box balanced on desktop.
+ * Collapses to a single column at <= 900px in Section 11. */
+.hero-strip {
   display: grid;
-  gap: 1.5rem;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 5px 0 var(--lip);
 }
 
-/* Auto-fit responsive gallery grid */
-.gallery-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20.5rem), 1fr));
+/* Monospace eyebrow label establishes studio hierarchy without vertical bloat. */
+.hero-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mint);
 }
 
-/* Auto-fit responsive HR document directory grid */
-.hr-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+/* Fluid headline sizing via clamp() scales smoothly from mobile to desktop
+ * without requiring separate media-query font-size steps. */
+.hero-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.02em;
 }
 
-/* Auto-fit responsive contact slot grid */
-.contacts-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+/* Warm hardware yellow highlight for key slogan phrase on dark charcoal. */
+.accent-yellow {
+  color: var(--yellow);
 }
 
-/* Auto-fit responsive social channels grid */
-.socials-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+/* WCAG contrast override for warm-paper daylight mode:
+ * Yellow text (#ffc833) on white paper (#fffdf8) fails WCAG AA (~1.5:1),
+ * so paper mode flips it to a highlighter pill with dark ink (~11.8:1 AAA). */
+[data-theme="paper"] .accent-yellow {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  padding: 0 6px;
+  border-radius: 6px;
 }
 
-/* Base elevated card surface shared across forms, HR, contact, and social cards */
-.surface-card {
+/* Cap line length at 54ch for comfortable eye tracking and fast scanning. */
+.hero-sub {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  max-width: 54ch;
+}
+
+/* Right-hand interactive Random Kiiplo Use ticker widget.
+ * Uses --surface-alt to visually recess the readout inside the hero card. */
+.ticker-box {
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  gap: 10px;
 }
 
-/* ============================================================================
- * 7. GALLERY FILTER CONTROLS & CAPABILITY CARDS
- * Interactive filter pills + live search input + high-contrast card stages.
- * ============================================================================ */
-
-/* Toolbar aligning category pills and live search box */
-.gallery-controls {
+/* Aligns category badge and "Roll Again" button across the top of the ticker. */
+.ticker-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 8px;
 }
 
-/* Wrapping group of category filter toggle buttons */
-.filter-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
+/* Pill-shaped monospace tag displaying the active ticker entry's category. */
+.ticker-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--mint);
 }
 
-/* Individual category filter pill with accessible tap target height */
-.filter-pill {
-  min-height: 2.5rem;
-  padding: 0.45rem 1rem;
-  border-radius: var(--radius-pill);
-  border: 2px solid var(--border-subtle);
-  background-color: var(--bg-surface);
-  color: var(--text-secondary);
-  font-weight: 700;
-  font-size: 0.94rem;
-  cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
-}
-
-/* Highlight filter pill on hover */
-.filter-pill:hover {
-  border-color: var(--accent-primary);
-  color: var(--text-primary);
-}
-
-/* High-contrast active state driven directly by aria-pressed="true" */
-.filter-pill[aria-pressed="true"] {
-  background-color: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: var(--accent-primary-ink);
-}
-
-/* Flexible wrapper for the gallery search input */
-.search-field {
-  flex: 1 1 16rem;
-  max-width: 24rem;
-}
-
-/* Live region showing filtered capability count */
-.gallery-status {
-  margin: 0 0 1.25rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-/* Individual Kiiplo capability card container */
-.kiiplo-card {
-  /* Vertical flex stack keeps media, copy, and footer aligned across rows */
+/* Vertical stack separating the bold Kiiplo use title from its short note. */
+.ticker-readout {
   display: flex;
   flex-direction: column;
+  gap: 2px;
+}
+
+/* Primary ticker headline rendered at 900 weight for instant peripheral scanning. */
+.ticker-label {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* Secondary muted note provides humorous context without competing with title. */
+.ticker-note {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+/* Quick mechanical bounce animation when cycling the ticker.
+ * Triggered by toggling .is-popping in JS; uses transform + opacity only so
+ * it stays on the compositor thread with zero layout thrashing. */
+.ticker-readout.is-popping {
+  animation: kiiplo-pop 190ms ease-out;
+}
+
+/* Keyframes settle from a subtle -3px upward offset and 0.985 scale back to
+ * rest, mimicking a mechanical flip-flap board snapping into place. */
+@keyframes kiiplo-pop {
+  0% {
+    transform: translateY(-3px) scale(0.985);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Tab 1: Gallery Filter Bar & 3-Column Bento Photo Grid
+ *    Concise 2-line captions prevent any wall-of-text fatigue.
+ *    Grid tracks use minmax(0, 1fr) so long unspaced tokens or wide images
+ *    never blow out column widths.
+ * -------------------------------------------------------------------------- */
+/* Wraps category pills on the left and the search/count cluster on the right. */
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* Horizontal pill list wraps cleanly onto a second row on narrow viewports. */
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Category filter pill buttons with mini 2px tactile lip. */
+.pill-btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 2px 0 var(--lip);
+  transition: transform 75ms ease, background 100ms ease;
+}
+
+/* Full 2px press travel removes the shadow lip cleanly on click. */
+.pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Active filter pill switches to retro mint with AAA dark ink contrast. */
+.pill-btn.is-active {
+  background: var(--mint);
+  color: var(--mint-ink);
+  border-color: var(--lip);
+}
+
+/* Flexible search input cluster grows down to 240px before wrapping below pills. */
+.search-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+/* Monospace result counter stays single-line beside the search box. */
+.count-chip {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+/* 3-column responsive bento photo grid.
+ * Steps down to 2 columns at <= 900px and 1 column at <= 600px (Section 11). */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Clickable tactile bento card rendered as a native <button> for full keyboard
+ * accessibility. Resetting appearance and text-align normalizes button defaults. */
+.bento-card {
+  appearance: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border);
   border-radius: var(--radius-md);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  /* Clip image corners cleanly to match card radius */
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-  /* Gentle hover feedback without disorienting motion */
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  box-shadow: 0 4px 0 var(--lip);
+  transition: transform 90ms ease, box-shadow 90ms ease, border-color 120ms ease;
 }
 
-/* Subtle lift and amber border cue on card hover */
-.kiiplo-card:hover {
-  /* Emphasize hovered card border in primary accent */
-  border-color: var(--accent-primary);
-  /* Lift card 2px smoothly on pointer hover */
+/* Hover lifts the card 2px and deepens the bottom lip from 4px to 6px so the
+ * shadow base remains grounded while signaling clickability. */
+.bento-card:hover {
   transform: translateY(-2px);
+  border-color: var(--yellow);
+  box-shadow: 0 6px 0 var(--lip);
 }
 
-/* Consistent 16:10 image stage for both real photos and editorial SVGs */
-.kiiplo-card-media {
-  /* Enforce uniform aspect ratio so grid rows align horizontally */
+/* Press-down mirrors chunky button physics: 2px travel with 1px residual lip. */
+.bento-card:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--lip);
+}
+
+/* Crisp 16:10 photo frame locks card media heights uniformly across rows to
+ * prevent jagged masonry shifts before images finish decoding. */
+.bento-media {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 10;
-  background-color: var(--bg-surface-elevated);
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-alt);
   overflow: hidden;
+  border-bottom: 2px solid var(--border);
 }
 
-/* Crop card media cleanly without distortion */
-.kiiplo-card-media img {
-  /* Fill the 16:10 media stage edge-to-edge */
+/* object-fit: cover fills the 16:10 box cleanly without stretching SVGs/photos. */
+.bento-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-/* Card text and footer container */
-.kiiplo-card-body {
-  /* Stretch body to equalize heights across adjacent cards */
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 0.75rem;
-  padding: 1.35rem;
-}
-
-/* Wrapping row for category, difficulty, and footage badges */
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-/* Base pill styling shared across status and metadata badges */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.65rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-/* Neutral domain/category badge */
-.pill-category {
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-strong);
-  color: var(--text-primary);
-}
-
-/* Teal difficulty or HR document badge */
-.pill-difficulty {
-  background-color: var(--accent-secondary-soft);
-  border: 1px solid var(--accent-secondary);
-  color: var(--accent-secondary);
-}
-
-/* Amber badge for TBD placeholders and session previews */
-.pill-tbd {
-  background-color: var(--status-tbd-soft);
-  border: 1px solid var(--status-tbd);
-  color: var(--status-tbd);
-}
-
-/* Teal badge for verified references and Zero-PII guarantees */
-.pill-reference {
-  background-color: var(--accent-secondary-soft);
-  border: 1px solid var(--accent-secondary);
-  color: var(--accent-secondary);
-}
-
-/* High-contrast badge highlighting real Prof. Eaplo field footage entries */
-.pill-footage {
-  background-color: var(--accent-primary);
-  border: 1px solid var(--accent-primary);
-  color: var(--accent-primary-ink);
-}
-
-/* Card heading */
-.card-title {
-  margin: 0;
-  font-size: 1.22rem;
-  line-height: 1.3;
-  color: var(--text-primary);
-}
-
-/* Card body description expanding to align card footers evenly */
-.card-copy {
-  margin: 0;
-  color: var(--text-secondary);
-  flex: 1;
-}
-
-/* Muted metadata line (e.g., Field Observation attribution) */
-.card-meta {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-/* Bottom card action bar separated by a crisp hairline rule */
-.card-footer {
-  margin-top: 0.35rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-/* Full-width empty state card shown when gallery filters yield zero items */
-.empty-state {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 2.5rem 1.5rem;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-surface);
-  border: 1px dashed var(--border-strong);
-}
-
-/* ============================================================================
- * 8. INTERACTIVE DISCOVERY COMPOSER & ZERO-PII INTAKE FORMS
- * Spacious two-column layout on desktop, clean single-column stack on mobile.
- * ============================================================================ */
-
-/* Two-column layout pairing an interactive form with its live output panel */
-.composer-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 1.75rem;
-  align-items: start;
-}
-
-/* Security guarantee callout banner above the Zero-PII contact intake form */
-.security-guarantee-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.85rem;
-  margin-bottom: 1.5rem;
-  padding: 1.1rem 1.3rem;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--accent-secondary);
-  border-left: 5px solid var(--accent-secondary);
-}
-
-/* Security guarantee explanatory copy */
-.security-guarantee-text {
-  margin: 0;
-  flex: 1 1 20rem;
-  font-size: 0.96rem;
-  color: var(--text-primary);
-}
-
-/* Vertical form field wrapper */
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  margin-bottom: 1.2rem;
-}
-
-/* Two-column horizontal row for paired form inputs */
-.form-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-/* Accessible bold field label */
-.form-label {
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: var(--text-primary);
-}
-
-/* Required field asterisk tinted with primary accent */
-.required-mark {
-  color: var(--accent-primary);
-}
-
-/* Subtle optional label annotation */
-.optional-tag {
-  font-weight: 500;
-  color: var(--text-muted);
-  font-size: 0.88rem;
-}
-
-/* High-contrast input, select, and textarea styling */
-.text-input {
-  width: 100%;
-  min-height: 2.85rem;
-  padding: 0.65rem 0.9rem;
-  border-radius: var(--radius-sm);
-  border: 2px solid var(--border-subtle);
-  background-color: var(--bg-input);
-  color: var(--text-primary);
-  transition: border-color var(--transition-fast);
-}
-
-/* Muted placeholder text that still maintains legibility */
-.text-input::placeholder {
-  color: var(--text-muted);
-}
-
-/* Stronger border feedback on hover */
-.text-input:hover {
-  border-color: var(--border-strong);
-}
-
-/* Alert border cue driven by aria-invalid="true" during client validation */
-.text-input[aria-invalid="true"] {
-  border-color: var(--status-alert);
-}
-
-/* Vertically resizable multi-line description textarea */
-.textarea-input {
-  resize: vertical;
-  min-height: 7.5rem;
-  line-height: 1.55;
-}
-
-/* Helper hint paragraph beneath inputs */
-.field-hint {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-/* Elevated Golden Rule confirmation checkbox container */
-.checkbox-group {
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.95rem 1rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-}
-
-/* Generously sized native checkbox styled with accent-color */
-.checkbox-input {
-  flex-shrink: 0;
-  width: 1.3rem;
-  height: 1.3rem;
-  margin-top: 0.2rem;
-  accent-color: var(--accent-primary);
-  cursor: pointer;
-}
-
-/* Clickable checkbox label text */
-.checkbox-label {
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-
-/* Accessible live-region feedback banner for validation and HR notices */
-.composer-feedback {
-  margin-bottom: 1.2rem;
-  padding: 0.95rem 1.1rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  font-size: 0.95rem;
-}
-
-/* Validation error modifier */
-.composer-feedback.is-error {
-  border-color: var(--status-alert);
-  background-color: var(--status-alert-soft);
-}
-
-/* Golden Rule warning modifier */
-.composer-feedback.is-warning {
-  border-color: var(--status-tbd);
-  background-color: var(--status-tbd-soft);
-}
-
-/* Success confirmation modifier */
-.composer-feedback.is-success {
-  border-color: var(--accent-secondary);
-  background-color: var(--accent-secondary-soft);
-}
-
-/* Wrapping row for submit and reset buttons */
-.form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-}
-
-/* Output card header aligning title and copy action or status badge */
-.report-output-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-/* Output panel subheading */
-.card-heading {
-  margin: 0;
-  font-size: 1.2rem;
-}
-
-/* Dashed placeholder state shown before a report or draft is generated */
-.report-placeholder {
-  margin: 0;
-  padding: 1.25rem;
-  border-radius: var(--radius-sm);
-  border: 1px dashed var(--border-strong);
-  color: var(--text-secondary);
-}
-
-/* Monospace preview box for generated Markdown reports and private drafts */
-.code-output {
-  margin: 0 0 1.25rem;
-  padding: 1.1rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-input);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: var(--text-primary);
-  white-space: pre-wrap;
-  word-break: break-word;
-  overflow-x: auto;
-}
-
-/* GitHub Issue / TBD submission pathway block */
-.submission-pathway {
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-/* Pathway subheading */
-.pathway-heading {
-  margin: 0 0 0.45rem;
-  font-size: 1rem;
-}
-
-/* Pathway guidance copy */
-.pathway-note {
-  margin: 0 0 0.9rem;
-  font-size: 0.94rem;
-  color: var(--text-secondary);
-}
-
-/* Wrapping container for GitHub Issue link or TBD status pill */
-.pathway-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-/* Live session discoveries preview tray beneath the composer */
-.session-discoveries {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-/* ============================================================================
- * 9. HR DIVISION HUB, CONTACTS & SOCIAL CHANNELS
- * Clean cards with file-path tags, TBD status badges, and verified link cues.
- * ============================================================================ */
-
-/* Consistent vertical gap inside HR, contact, and social cards */
-.hr-card,
-.contact-card,
-.social-card {
-  gap: 0.75rem;
-}
-
-/* Monospace repository path pill shown on each HR document card */
-.doc-path {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 0.22rem 0.55rem;
-  border-radius: 0.35rem;
-  background-color: var(--bg-input);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  word-break: break-all;
-}
-
-/* Generous spacing between stacked hub blocks inside the Contact section */
-.hub-block + .hub-block {
-  margin-top: 2.75rem;
-}
-
-/* Monospace display for TBD or verified contact values */
-.contact-value {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-/* Accent-highlighted social media handle */
-.social-handle {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  color: var(--accent-primary);
-  font-weight: 700;
-}
-
-/* ============================================================================
- * 10. FOOTER
- * Displays CEO Prof. Eaplo tribute, Golden Rule, hashtags, and Back to Top.
- * ============================================================================ */
-
-/* Footer surface and vertical breathing room */
-.site-footer {
-  padding-block: 2.5rem;
-  background-color: var(--bg-page);
-}
-
-/* Responsive two-column footer alignment */
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-/* Footer division title */
-.footer-title {
-  margin: 0 0 0.3rem;
-  font-weight: 800;
-  color: var(--text-primary);
-}
-
-/* Footer slogan and CEO tribute line */
-.footer-rule {
-  margin: 0 0 0.4rem;
-  color: var(--accent-primary);
-  font-weight: 600;
-}
-
-/* Origin and last-updated catalog metadata */
-.footer-meta {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-/* Right-aligned hashtag pills and Back to Top button */
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.75rem;
-}
-
-/* Wrapping row of official Kiiplo community hashtags */
-.hashtag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0;
-}
-
-/* Monospace hashtag badge */
-.hashtag-pill {
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-}
-
-/* ============================================================================
- * 11. NATIVE <dialog> LIGHTBOX MODAL (MODERN WEB GUIDANCE COMPLIANT)
- * - Includes BOTH mandatory scroll-lock rules (dialog:modal & dialog::backdrop)
- * - Never sets display unconditionally on dialog; scoped strictly to dialog[open]
- * - Relies on native browser top-layer, inert background, and Esc handling
- * - Uses level-1 heading for modal title and preserves generous padding
- * ============================================================================ */
-
-/* Prevent scroll chaining from inside the open modal to the underlying page */
-dialog:modal {
-  /* Contain wheel and touch scroll gestures within the modal container */
-  overscroll-behavior: contain;
-}
-
-/* Turn ::backdrop into a scroll-containing overlay with soft darkened scrim */
-dialog::backdrop {
-  /* Make ::backdrop a scroll container so overscroll-behavior takes effect */
-  overflow: hidden;
-  /* Prevent backdrop scroll gestures from scrolling the inert page behind */
-  overscroll-behavior: contain;
-  /* Dim the underlying page cleanly for strong modal focus */
-  background-color: rgba(10, 12, 16, 0.78);
-  /* Subtle blur separates modal content from background text */
-  backdrop-filter: blur(4px);
-}
-
-/* Native modal container sized cleanly for both desktop and mobile viewports */
-.kiiplo-modal {
-  /* Constrain width and height within the viewport with breathing room */
-  width: min(94vw, 54rem);
-  max-height: min(90vh, 54rem);
-  /* Remove default browser dialog padding so inner header aligns edge-to-edge */
-  padding: 0;
-  /* High-contrast border and rounded corners */
-  border: 2px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  /* Match active theme surface and foreground tokens */
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  /* Deep shadow anchors modal above the backdrop */
-  box-shadow: var(--shadow-modal);
-  /* Allow internal vertical scrolling on compact screens */
-  overflow: auto;
-}
-
-/* Scope display strictly to [open] so the closed state remains hidden */
-.kiiplo-modal[open] {
   display: block;
 }
 
-/* Inner flex column stacking modal header and two-column body */
-.modal-surface {
-  display: flex;
-  flex-direction: column;
+/* Corner badge differentiating Real Footage from Editorial SVGs.
+ * Positioned top-left over the media frame with a solid lip border for legibility
+ * regardless of underlying photo brightness. */
+.bento-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 900;
+  border: 1.5px solid var(--lip);
+  border-radius: 6px;
 }
 
-/* Modal header bar holding badges and native dialog close button */
-.modal-header {
+/* Coral stamp highlights real physical Kiiplo field photography. */
+.badge-real {
+  background: var(--coral);
+  color: var(--coral-ink);
+}
+
+/* Neutral surface stamp labels illustrated editorial category cards. */
+.badge-cat {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Card text container uses compact asymmetric padding (11px top, 13px bottom)
+ * to optically balance the 2-line clamped caption above the bottom card border. */
+.bento-body {
+  padding: 11px 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Baseline alignment keeps the title and right-aligned difficulty tag level. */
+.bento-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Compact 0.95rem heading prevents multi-line wrapping on short card titles. */
+.bento-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* Monospace difficulty label (e.g., EASY, PRO) stays unbreakable via nowrap. */
+.bento-diff {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--mint);
+  white-space: nowrap;
+}
+
+/* Strictly clamp card captions to 2 clean lines so every card in a row stays
+ * optically even; full descriptions are revealed inside the <dialog> inspector. */
+.bento-caption {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Spans all grid tracks when a search query returns zero matching entries. */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 28px;
+  text-align: center;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* Empty-state guidance line keeps muted ink readable above the reset button. */
+.empty-state-text {
+  margin: 0 0 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Shared 2-Column Studio Cards, Forms & Status Badges (Tabs 2, 3, 4)
+ *    Keeps Share a Use, HR Desk, and Join & Links compact and balanced.
+ *    align-items: start prevents shorter cards from stretching vertically to
+ *    match tall neighbor panels with extra blank whitespace inside.
+ * -------------------------------------------------------------------------- */
+.two-col-studio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+/* Primary elevated studio panel with 4px solid lip shadow.
+ * Shared across Share a Use (Tab 2), HR Desk (Tab 3), and Join & Links (Tab 4)
+ * so every workspace tab maintains identical visual cadence and border weight. */
+.studio-card {
+  padding: 18px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 0 var(--lip);
+}
+
+/* Card header pairs the panel title with a right-aligned monospace status tag. */
+.card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1.15rem 1.5rem;
-  border-bottom: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface-elevated);
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
-/* Badge cluster inside the modal header */
-.modal-badges {
+/* Panel heading scales to 1.12rem 900-weight for clear section hierarchy. */
+.card-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+/* Short lead-in copy explains each studio panel in one concise sentence. */
+.card-intro {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* Compact flat status tags using the WCAG-verified accent ink triads. */
+.mini-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 900;
+  border: 1.5px solid var(--lip);
+  border-radius: 6px;
+}
+
+/* Yellow tag: primary studio highlight / active workflow indicator. */
+.tag-yellow {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+}
+
+/* Mint tag: verified, open, or informational status badge. */
+.tag-mint {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+/* Coral tag: policy reminder, Golden Rule notice, or real-footage callout. */
+.tag-coral {
+  background: var(--coral);
+  color: var(--coral-ink);
+}
+
+/* Form layout and inputs:
+ * Two-up field rows conserve vertical height on desktop and collapse to 1fr
+ * at <= 600px (Section 11) so touch targets remain comfortable on mobile. */
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Vertical label-plus-control stack keeps related inputs tightly grouped. */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+/* Bold 800-weight labels keep form fields scannable without extra helper chrome. */
+.field-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Recessed input surface (--surface-alt) distinguishes editable fields from
+ * the enclosing --surface card; 2px border matches tactile button weight. */
+.studio-input {
+  width: 100%;
+  padding: 8px 11px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Border shifts to hardware yellow on focus in tandem with :focus-visible. */
+.studio-input:focus {
+  border-color: var(--yellow);
+}
+
+/* Restrict resize to vertical only so users cannot break the 2-column grid. */
+.studio-textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+
+/* Horizontal action bar wraps cleanly when multiple chunky buttons sit side by side. */
+.btn-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 10px;
+  margin-top: 8px;
 }
 
-/* Two-column modal layout pairing media preview with capability details */
-.modal-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 1.5rem;
-  padding: 1.5rem;
+/* Live Markdown output card:
+ * pre-wrap preserves generated Markdown line breaks while word-break: break-word
+ * prevents long GitHub issue URLs from overflowing the card container. */
+.markdown-box {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
-/* Framed image container inside the modal */
-.modal-media {
-  border-radius: var(--radius-md);
+/* Golden Rule playful nudge banner displayed when a user enters "dog" or "leash". */
+.rule-alert {
+  margin: 4px 0 10px;
+  padding: 9px 12px;
+  background: var(--coral);
+  color: var(--coral-ink);
+  border: 2px solid var(--lip);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+/* Live-region status line reserves 1.3em min-height so feedback messages
+ * ("Copied!", "Draft ready") never cause vertical layout shift on update. */
+.form-status {
+  margin: 10px 0 0;
+  min-height: 1.3em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+/* Warning variant switches status text to coral for validation reminders. */
+.form-status.status-warn {
+  color: var(--coral);
+}
+
+/* --------------------------------------------------------------------------
+ * 8. Tab 3: HR Quick Answers Accordion & 10-Doc Compact Pill Grid
+ *    Deadpan-serious HR answers paired with direct GitHub document pills.
+ *    Accordion triggers use native <button> elements with aria-expanded so
+ *    keyboard and screen-reader users can toggle answers without custom ARIA roles.
+ * -------------------------------------------------------------------------- */
+/* Vertical stack of HR quick-answer accordion items with consistent 8px rhythm. */
+.qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Individual accordion card clips inner border-top lines cleanly at radius-sm. */
+.qa-item {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface-elevated);
-  align-self: start;
 }
 
-/* Responsive 16:10 image inside the modal */
-.modal-img {
+/* Full-width accordion toggle button with left-aligned question and right chevron. */
+.qa-trigger {
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  appearance: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  text-align: left;
 }
 
-/* Level-1 modal heading per Modern Web Guidance dialog scope guidance */
-.modal-title {
-  margin: 0 0 0.4rem;
-  font-size: 1.55rem;
+/* Monospace +/- indicator in yellow provides clear visual toggle affordance. */
+.qa-chevron {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--yellow);
+}
+
+/* Expanded answer panel separated from the trigger by a 1.5px divider rule. */
+.qa-panel {
+  padding: 0 12px 12px;
+  border-top: 1.5px solid var(--border);
+  padding-top: 10px;
+}
+
+/* Bureaucratic policy stamp badge inside each HR quick-answer panel. */
+.qa-stamp {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 900;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  border-radius: 4px;
+}
+
+/* Answer body uses muted ink for visual separation from the bold question row. */
+.qa-answer {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* Compact 2-column HR document pill directory.
+ * Uses minmax(0, 1fr) so long repository file paths truncate cleanly via
+ * .hr-doc-path ellipsis rather than pushing grid tracks wider than 50%.
+ * Collapses to 1 column at <= 600px (Section 11) so long file paths stay readable. */
+.hr-doc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Tactile link card for each HR policy/template file in the repository.
+ * Uses a 3px lip with 1px hover lift and 2px press-down for consistent feel. */
+.hr-doc-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 11px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 3px 0 var(--lip);
+  transition: transform 80ms ease, border-color 100ms ease;
+}
+
+/* Hover shifts border to mint with a 1px upward nudge to signal link target. */
+.hr-doc-pill:hover {
+  border-color: var(--mint);
+  transform: translateY(-1px);
+}
+
+/* Press-down mirrors 2px keycap travel, reducing 3px lip to 1px floor. */
+.hr-doc-pill:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--lip);
+}
+
+/* Top row pairs document title on the left with category badge on the right. */
+.hr-doc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Compact 0.85rem title keeps 2-column HR document cards scannable. */
+.hr-doc-title {
+  font-size: 0.85rem;
+  font-weight: 800;
   line-height: 1.25;
 }
 
-/* Field observation attribution line */
-.modal-verified {
-  margin: 0 0 1.15rem;
-  font-size: 0.92rem;
-  color: var(--text-muted);
+/* Category micro-badge (e.g., POLICY, FORM) stays single-line via nowrap. */
+.hr-doc-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--yellow);
+  white-space: nowrap;
 }
 
-/* Spacing block for the "What It Can Do" copy */
-.modal-section {
-  margin-bottom: 1.15rem;
+/* Single-line ellipsis truncation protects grid alignment for deep paths. */
+.hr-doc-path {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* Uppercase subheading inside the modal details column */
-.modal-subheading {
-  margin: 0 0 0.35rem;
-  font-size: 0.9rem;
-  font-weight: 800;
+/* --------------------------------------------------------------------------
+ * 9. Tab 4: Official Channels Tactile Pills & TBD Contact Slots
+ *    Highlights verified social links while keeping TBD items clearly labeled.
+ *    Solid yellow pills denote active external links; dashed muted pills denote
+ *    unclaimed TBD channels so users never mistake placeholders for live links.
+ * -------------------------------------------------------------------------- */
+/* Two-column grid for verified primary social channels (Instagram, GitHub).
+ * Collapses to 1fr at <= 600px (Section 11) so handles never clip prematurely. */
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+/* Compact 3-column variant used for planned/TBD social channel grids so five
+ * or six upcoming platforms fit cleanly without excessive vertical scrolling. */
+.channel-grid-compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Shared base geometry for both live external channels and TBD placeholders. */
+.channel-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--lip);
+}
+
+/* Active verified channel pill with chunky hardware-yellow 3D lip physics. */
+.channel-live {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 3px 0 var(--yellow-lip);
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+/* Matches standard 2px press travel, shrinking 3px lip to 1px residual edge. */
+.channel-live:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--yellow-lip);
+}
+
+/* Flat dashed styling signals non-interactive TBD channel placeholders. */
+.channel-tbd {
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  border: 2px dashed var(--border);
+}
+
+/* Platform name rendered at 900 weight above the monospace handle string. */
+.channel-platform {
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+/* Ellipsis prevents long handles from pushing 3-column compact tiles out of line. */
+.channel-handle {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Uppercase monospace section divider inside the Join & Links cards. */
+.sub-heading {
+  margin: 12px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--accent-primary);
+  color: var(--ink-muted);
 }
 
-/* Primary modal body text */
-.modal-copy {
-  margin: 0;
-  color: var(--text-primary);
-}
-
-/* Highlighted community challenge callout box inside the modal */
-.modal-prompt-box {
-  margin-bottom: 1.35rem;
-  padding: 1rem 1.1rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-surface-elevated);
-  border-left: 4px solid var(--accent-secondary);
-}
-
-/* Action bar at the bottom of the modal (Watch Footage, Log Variation, Done) */
-.modal-footer-actions {
+/* Wrapping chip container holds reserved email/phone TBD contact indicators. */
+.tbd-slot-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 6px;
 }
 
-/* ============================================================================
- * 12. RESPONSIVE BREAKPOINTS & REDUCED MOTION RESPECT
- * Adapts gracefully from compact mobile screens up to wide desktop monitors.
- * ============================================================================ */
+/* Monospace placeholder chip for official email/phone slots awaiting registration. */
+.tbd-slot-chip {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  padding: 4px 8px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink-muted);
+}
 
-/* Collapse two-column hero, forms, and modal layouts on tablets and below */
+/* --------------------------------------------------------------------------
+ * 10. Native HTML <dialog> Inspector & Scroll Containment Rules
+ *     Uses modern dialog:modal and ::backdrop overscroll-behavior: contain.
+ *
+ *     Scroll-lock invariants:
+ *     - The inspector uses native <dialog>.showModal() so the browser manages
+ *       the top layer, Escape dismissal, and inert background focus trapping
+ *       without brittle JS body-scroll-lock hacks or padding-right jumps.
+ *     - max-height: calc(100vh - 32px) with overflow: auto constrains tall
+ *       entries inside the viewport with a smooth internal scroll region.
+ *     - Pairing overscroll-behavior: contain on BOTH dialog:modal and
+ *       dialog::backdrop prevents wheel/touch momentum from chaining into the
+ *       underlying page when the user reaches the top or bottom of the modal.
+ * -------------------------------------------------------------------------- */
+/* Native <dialog> modal surface:
+ * - width: min(760px, calc(100vw - 24px)) preserves 12px horizontal gutters on
+ *   small screens while capping wide-screen reading width at 760px.
+ * - 3px solid lip border + 10px bottom extrusion visually elevates the inspector
+ *   above standard 4px studio cards without relying on blurry drop shadows.
+ * - padding: 0 delegates spacing to .modal-shell so scrollbars sit flush inside
+ *   the dialog border cleanly. */
+.kiiplo-modal {
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 3px solid var(--lip);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 0 var(--lip);
+  overflow: auto;
+}
+
+/* Prevent scroll chaining from the modal scroll container to the background page. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+/* Dimmed charcoal backdrop blocks pointer scroll-through while keeping the
+ * underlying page context subtly recognizable behind the top-layer dialog. */
+dialog::backdrop {
+  background: rgba(12, 11, 9, 0.76);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Inner padding wrapper keeps the dialog border and scrollbar cleanly separated. */
+.modal-shell {
+  padding: 18px;
+}
+
+/* Aligns entry metadata/title on the left with the Close button on the right. */
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Monospace category and difficulty eyebrow above the modal entry title. */
+.modal-meta {
+  margin: 0 0 3px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+/* Modal title scales up to 1.25rem for clear focal hierarchy inside dialog. */
+.modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+/* Side-by-side media + description grid; collapses to 1 column at <= 900px. */
+.modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Framed media container clips image corners cleanly to --radius-md. */
+.modal-media {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+/* Natural aspect ratio inside the inspector preserves full uncropped framing. */
+.modal-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Full unclamped gallery entry narrative rendered at primary --ink contrast. */
+.modal-desc {
+  margin: 0 0 12px;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+/* Recessed prompt box highlights the contributor's creative Kiiplo challenge. */
+.modal-prompt-box {
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Secondary prompt copy sits below the prompt badge with muted ink contrast. */
+.modal-prompt {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+ * 11. Compact Footer & Responsive Breakpoints
+ *     Clean single-bar footer and mobile-friendly stacking under 900px / 600px.
+ *
+ *     Breakpoint strategy (two deliberate tiers):
+ *     - <= 900px (tablet / narrow split-screen):
+ *       Collapses 2-column studio layouts (hero, forms, modal) to 1 column and
+ *       steps the 3-column bento gallery down to 2 columns to preserve readable
+ *       16:10 thumbnails and 2-line captions.
+ *     - <= 600px (mobile portrait):
+ *       Stacks all remaining multi-column grids (bento gallery, HR doc pills,
+ *       form field rows, social channel grids) to 1fr and hides .sticker-badge
+ *       so the sticky top bar stays compact and never wraps into 3+ rows.
+ * -------------------------------------------------------------------------- */
+/* Compact single-bar footer aligned to --max-width.
+ * Wraps cleanly onto two lines on narrow mobile screens via flex-wrap while
+ * keeping left attribution and right repository links separated on desktop. */
+.studio-footer {
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 16px 20px;
+  border-top: 2px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* Dark-mode footer links use hardware yellow (~11.9:1 contrast on --bg). */
+.studio-footer a {
+  color: var(--yellow);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* WCAG contrast override for warm-paper mode:
+ * Yellow text on #f6f3ec paper fails contrast, so footer links switch to dark
+ * charcoal ink with an explicit underline to preserve non-color link affordance. */
+[data-theme="paper"] .studio-footer a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* Tablet and narrow desktop breakpoint (<= 900px):
+ * Converts wide 2-column studio panels and modal body to single-column flow,
+ * while stepping the 3-column bento gallery down to 2 columns. */
 @media (max-width: 900px) {
-  .hero-grid,
-  .composer-layout,
+  .hero-strip,
+  .two-col-studio,
   .modal-body {
     grid-template-columns: 1fr;
   }
 
-  /* Left-align footer links when stacked vertically */
-  .footer-links {
-    align-items: flex-start;
+  /* Two-up bento grid preserves 16:10 image legibility on medium tablets. */
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Stack paired form inputs and wrap navigation cleanly on small phones */
+/* Mobile portrait breakpoint (<= 600px):
+ * Collapses all remaining multi-column grids to single-column vertical flow
+ * so inputs, HR document links, and channel pills stay comfortably tappable. */
 @media (max-width: 600px) {
-  .form-row {
+  .bento-grid,
+  .hr-doc-grid,
+  .field-row,
+  .channel-grid,
+  .channel-grid-compact {
     grid-template-columns: 1fr;
   }
 
-  /* Tighten header spacing on narrow screens */
-  .header-inner {
-    gap: 0.75rem;
-  }
-
-  /* Move primary navigation onto its own row beneath brand + theme toggle */
-  .site-nav {
-    order: 3;
-    width: 100%;
-  }
-
-  /* Left-align wrapped navigation links */
-  .nav-list {
-    justify-content: flex-start;
-  }
-}
-
-/* Respect user OS preference for reduced motion across all transitions */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  /* Disable transition and animation durations for motion-sensitive users */
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  /* Hide decorative tilted sticker on narrow screens to keep header single-row. */
+  .sticker-badge {
+    display: none;
   }
 }

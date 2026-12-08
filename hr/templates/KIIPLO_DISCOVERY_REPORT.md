@@ -1,4 +1,4 @@
-# Team Kiiplo — Official Kiiplo Discovery Report
+# Team Kiiplo: Official Kiiplo Discovery Report
 
 **Form ID:** `TK-FORM-002`  
 **Division:** Volunteer Services & Archival Operations  
@@ -11,7 +11,7 @@
 
 ## 1. Discovery Metadata
 
-- **Discovery Title:** `[Short, memorable title — e.g., "Precision Pizza Box Deployment"]`
+- **Discovery Title:** `[Short, memorable title, e.g., "Precision Pizza Box Deployment"]`
 - **Discovered By (Display Name / Handle):** `[Your chosen name or handle]`
 - **Date Observed:** `[YYYY-MM-DD]`
 - **Category (check one):**
@@ -29,7 +29,7 @@
 
 ## 2. What the Kiiplo Can Do
 
-Describe the capability clearly, warmly, and—if you wish—with deadpan scientific gravitas.
+Describe the capability clearly, warmly, and (if you wish) with deadpan scientific gravitas.
 
 > `[Describe what the Kiiplo can do, how it helped, and what happened]`
 
@@ -39,13 +39,13 @@ Describe the capability clearly, warmly, and—if you wish—with deadpan scient
 
 If this capability involves heat (such as checking fry oil), food, or workshop environments, add a quick safety reminder:
 
-> `[Optional safety note — or write "Standard everyday safety applies."]`
+> `[Optional safety note, or write "Standard everyday safety applies."]`
 
 ---
 
 ## 4. Visual Evidence (Optional)
 
-- **Photo or Illustration Attached?** `[Yes / No — ensure zero private PII appears in the background]`
+- **Photo or Illustration Attached?** `[Yes / No; ensure zero private PII appears in the background]`
 - **Accessible Alt Text Description:** `[Brief, clear description of the image for screen readers]`
 
 ---

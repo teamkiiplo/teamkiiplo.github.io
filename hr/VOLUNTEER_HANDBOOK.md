@@ -1,4 +1,4 @@
-# Team Kiiplo — Official Volunteer Services Handbook
+# Team Kiiplo: Official Volunteer Services Handbook
 
 **Document ID:** `TK-HR-001`  
 **Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`)  
@@ -12,10 +12,10 @@
 
 Welcome to the most earnest, welcoming, and gloriously deadpan Volunteer Services organization on Earth.
 
-Team Kiiplo Volunteer Services proudly operates in support of our Founder & CEO, **Prof. Eaplo** — *respect his name!* — and the extraordinary **Kiiplo community** that stands behind his vision. Together, we celebrate **unity, creativity, and the indefinite capabilities of a Kiiplo**. Whether you are here to archive a newly observed culinary maneuver, welcome a first-time contributor, or simply uphold morale from your desk, you belong here.
+Team Kiiplo Volunteer Services proudly operates in support of our Founder & CEO, **Prof. Eaplo** (*respect his name!*) and the extraordinary **Kiiplo community** that stands behind his vision. Together, we celebrate **unity, creativity, and the indefinite capabilities of a Kiiplo**. Whether you are here to archive a newly observed culinary maneuver, welcome a first-time contributor, or simply uphold morale from your desk, you belong here.
 
 > **Our Guiding Principle:**  
-> A Kiiplo is a Kiiplo. We do not define what it *is*. We celebrate what it *can do*—and we want to hear what *you* can do with it.
+> A Kiiplo is a Kiiplo. We do not define what it *is*. We celebrate what it *can do*, and we want to hear what *you* can do with it.
 
 ---
 
@@ -57,7 +57,7 @@ Every Team Kiiplo volunteer moves through a gentle, pressure-free lifecycle:
 - Collaborate with fellow volunteers, review new discoveries, and encourage newcomers.
 
 ### Stage 4: Sabbaticals & Alumni Status
-- Need a break? Step away anytime—no guilt, no exit interview required.
+- Need a break? Step away anytime, no guilt and no exit interview required.
 - Once a Kiiplo Volunteer, always welcome back with full Kiiplo Alumni privileges (unlimited goodwill and a warm hello).
 
 ---
@@ -75,7 +75,7 @@ Team Kiiplo operates **100% remote and asynchronous by default**.
 
 ## 5. Communication Standards
 
-When speaking on behalf of Team Kiiplo—in documentation, community threads, or social posts (`@kiiplo.eaplo` on Instagram, [Kiiplo by Eaplo](https://www.youtube.com/@kiiplobyeaplo) on YouTube; other channels `TBD`):
+When speaking on behalf of Team Kiiplo, in documentation, community threads, or social posts (`@kiiplo.eaplo` on Instagram, [Kiiplo by Eaplo](https://www.youtube.com/@kiiplobyeaplo) on YouTube; other channels `TBD`):
 
 - **DO** honor our Founder & CEO, **Prof. Eaplo**, and celebrate the **Kiiplo community** that powers this movement.
 

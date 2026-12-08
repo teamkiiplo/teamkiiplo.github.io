@@ -1,4 +1,4 @@
-# Team Kiiplo — Day-1 New Volunteer Onboarding Packet
+# Team Kiiplo: Day-1 New Volunteer Onboarding Packet
 
 **Document ID:** `TK-HR-003`  
 **Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`)  
@@ -9,9 +9,9 @@
 
 ## Welcome Aboard!
 
-Congratulations on joining **Team Kiiplo — Volunteer Services & Human Resources Division**, proudly serving under the visionary leadership of our Founder & CEO, **Prof. Eaplo** — *respect his name!* — alongside the global **Kiiplo community** that supports him.
+Congratulations on joining **Team Kiiplo, Volunteer Services & Human Resources Division**, proudly serving under the visionary leadership of our Founder & CEO, **Prof. Eaplo** (*respect his name!*), alongside the global **Kiiplo community** that supports him.
 
-You are now officially part of an international, asynchronous, zero-ego community dedicated to celebrating *"One tool, indefinite use!"* There is no dress code, no surprise 7:00 AM stand-up, and no pop quiz—except one very important question:
+You are now officially part of an international, asynchronous, zero-ego community dedicated to celebrating *"One tool, indefinite use!"* There is no dress code, no surprise 7:00 AM stand-up, and no pop quiz, except one very important question:
 
 > **Q:** What is a Kiiplo?  
 > **A:** A Kiiplo is a Kiiplo.
@@ -35,12 +35,12 @@ Here is everything you need to know on your very first day:
 
 Work through these steps at your own relaxed pace:
 
-- [ ] **Step 1 — Read the Essentials:** Skim [VOLUNTEER_HANDBOOK.md](./VOLUNTEER_HANDBOOK.md) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
-- [ ] **Step 2 — Pick a Role (Optional):** Browse [ROLE_DESCRIPTIONS.md](./ROLE_DESCRIPTIONS.md) and decide if a specific Volunteer Services role appeals to you—or stay a free-roaming generalist.
-- [ ] **Step 3 — Take the Oath:** Recite the Official Kiiplo Volunteer Oath below.
-- [ ] **Step 4 — Log Your First Discovery:** Fill out [templates/KIIPLO_DISCOVERY_REPORT.md](./templates/KIIPLO_DISCOVERY_REPORT.md) with one real or wonderfully creative thing a Kiiplo can do.
-- [ ] **Step 5 — Spread Kiiplo Kudos:** Notice someone else's great idea or kind comment? Nominate them using [templates/HR_INCIDENT_AND_KUDOS_FORM.md](./templates/HR_INCIDENT_AND_KUDOS_FORM.md).
-- [ ] **Step 6 — Follow Official Channels:** Check out `@kiiplo.eaplo` on Instagram and subscribe to [Kiiplo by Eaplo](https://www.youtube.com/@kiiplobyeaplo) on YouTube (all additional official social channels remain `TBD` until confirmed).
+- [ ] **Step 1: Read the Essentials.** Skim [VOLUNTEER_HANDBOOK.md](./VOLUNTEER_HANDBOOK.md) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
+- [ ] **Step 2: Pick a Role (Optional).** Browse [ROLE_DESCRIPTIONS.md](./ROLE_DESCRIPTIONS.md) and decide if a specific Volunteer Services role appeals to you, or stay a free-roaming generalist.
+- [ ] **Step 3: Take the Oath.** Recite the Official Kiiplo Volunteer Oath below.
+- [ ] **Step 4: Log Your First Discovery.** Fill out [templates/KIIPLO_DISCOVERY_REPORT.md](./templates/KIIPLO_DISCOVERY_REPORT.md) with one real or wonderfully creative thing a Kiiplo can do.
+- [ ] **Step 5: Spread Kiiplo Kudos.** Notice someone else's great idea or kind comment? Nominate them using [templates/HR_INCIDENT_AND_KUDOS_FORM.md](./templates/HR_INCIDENT_AND_KUDOS_FORM.md).
+- [ ] **Step 6: Follow Official Channels.** Check out `@kiiplo.eaplo` on Instagram and subscribe to [Kiiplo by Eaplo](https://www.youtube.com/@kiiplobyeaplo) on YouTube (all additional official social channels remain `TBD` until confirmed).
 
 ---
 
@@ -50,11 +50,11 @@ Please place one hand near your heart (or near a Kiiplo, if one is within reach)
 
 > *"I, a proud volunteer of Team Kiiplo, solemnly affirm:*
 >
-> *I honor our Founder & CEO, Prof. Eaplo — respect his name! — and stand in unity with the Kiiplo community that supports his vision.*
+> *I honor our Founder & CEO, Prof. Eaplo (respect his name!), and stand in unity with the Kiiplo community that supports his vision.*
 >
 > *I will never define what a Kiiplo is, other than that a Kiiplo is a Kiiplo.*
 >
-> *I will boldly document what a Kiiplo can do—from opening a pizza and checking fry oil to anchoring desk morale and indefinite everyday feats.*
+> *I will boldly document what a Kiiplo can do, from opening a pizza and checking fry oil to anchoring desk morale and indefinite everyday feats.*
 >
 > *I will greet every fellow human with unity, radical kindness, and zero gatekeeping.*
 >
@@ -69,7 +69,7 @@ Please place one hand near your heart (or near a Kiiplo, if one is within reach)
 Logging a capability is the heartbeat of Team Kiiplo. Here is the 3-step protocol:
 
 1. **Observe or Imagine a Capability:**  
-   Think of something a Kiiplo can do—culinary, office morale, creative arts, everyday problem-solving, or community fun.
+   Think of something a Kiiplo can do: culinary, office morale, creative arts, everyday problem-solving, or community fun.
 2. **Run the Golden Rule Check:**  
    Read your description back. Did you describe what it *does* without defining what it *is*? If yes, you are cleared for archival.
 3. **Submit the Form:**  

@@ -1,4 +1,4 @@
-# Team Kiiplo — Official Volunteer Role Descriptions
+# Team Kiiplo: Official Volunteer Role Descriptions
 
 **Document ID:** `TK-HR-004`  
 **Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`)  
@@ -10,7 +10,7 @@
 
 ## Executive Sponsorship & How Roles Work
 
-All Volunteer Services roles operate in joyful support of our Founder & CEO, **Prof. Eaplo** — *respect his name!* — and the global **Kiiplo community** that keeps unity and creativity thriving.
+All Volunteer Services roles operate in joyful support of our Founder & CEO, **Prof. Eaplo** (*respect his name!*) and the global **Kiiplo community** that keeps unity and creativity thriving.
 
 Every role below is **flexible, unpaid, self-paced, and open to beginners**. You may hold one role, swap roles anytime, or invent a brand-new specialty title with HR's enthusiastic blessing.
 
@@ -27,7 +27,7 @@ Serves as the friendly, deadpan-serious steward of Team Kiiplo's people, policie
 - Coordinate Kiiplo Kudos recognitions and confidentially handle any Code of Conduct concerns.
 - Keep all `TBD` contact placeholders accurate until officially verified.
 
-**Suggested Time Commitment:** 1–2 hours per week (asynchronous).  
+**Suggested Time Commitment:** 1 to 2 hours per week (asynchronous).  
 **Ideal For:** Organizers, empathetic listeners, and lovers of hilariously well-written handbooks.
 
 ---
@@ -43,7 +43,7 @@ Curates, categorizes, and celebrates every newly reported Kiiplo capability acro
 - Assign official verification numbers (e.g., `HR Field Observation #007`) and difficulty ratings (*Effortless*, *Intermediate*, *Visionary*).
 - Craft warm community prompts encouraging readers to share their own variations.
 
-**Suggested Time Commitment:** 1–3 hours per week (asynchronous).  
+**Suggested Time Commitment:** 1 to 3 hours per week (asynchronous).  
 **Ideal For:** Detail-oriented archivists, catalog lovers, and creative writers.
 
 ---
@@ -59,7 +59,7 @@ Champions radical kindness, creative freedom, and zero gatekeeping wherever Kiip
 - Gently remind folks of Article 1 (The Golden Rule) with humor and warmth whenever someone tries to define what a Kiiplo *is*.
 - Spot awesome community moments and submit Kiiplo Kudos nominations.
 
-**Suggested Time Commitment:** Flexible — pop in whenever you have 15 minutes.  
+**Suggested Time Commitment:** Flexible: pop in whenever you have 15 minutes.  
 **Ideal For:** Warm connectors, cheerleaders, and natural community builders.
 
 ---
@@ -74,7 +74,7 @@ Maintains the Kiiplo visual archive so every documented feat looks sharp, access
 - Write clear, descriptive `alt` text for every image so visually impaired and eye-strain-sensitive visitors have a first-class experience.
 - Ensure all gallery visuals respect copyright, privacy (zero unintended PII), and the Golden Rule.
 
-**Suggested Time Commitment:** 1–2 hours per week (asynchronous).  
+**Suggested Time Commitment:** 1 to 2 hours per week (asynchronous).  
 **Ideal For:** Photographers, designers, accessibility advocates, and visual storytellers.
 
 ---
@@ -86,11 +86,11 @@ Coordinates Team Kiiplo's public voice across social platforms while upholding s
 
 **Key Responsibilities:**
 - Highlight verified Kiiplo discoveries using `#kiiplo`, `#kiiplotool`, and `#kiiplohacker`.
-- Reference the verified Instagram handle (`@kiiplo.eaplo`) and verified YouTube channel ([Kiiplo by Eaplo](https://www.youtube.com/@kiiplobyeaplo)), and track launch readiness for pending channels (LinkedIn, Discord, Reddit, TikTok — currently `TBD`).
+- Reference the verified Instagram handle (`@kiiplo.eaplo`) and verified YouTube channel ([Kiiplo by Eaplo](https://www.youtube.com/@kiiplobyeaplo)), and track launch readiness for pending channels (LinkedIn, Discord, Reddit, TikTok; currently `TBD`).
 - Never publish unverified links, emails, or phone numbers.
 - Invite audiences to submit their own Kiiplo capabilities to the community archive.
 
-**Suggested Time Commitment:** 1–2 hours per week (asynchronous).  
+**Suggested Time Commitment:** 1 to 2 hours per week (asynchronous).  
 **Ideal For:** Storytellers, meme artisans, and community managers.
 
 ---
@@ -112,4 +112,4 @@ Boldly tests and documents everyday, culinary, office, and visionary Kiiplo capa
 
 ## Ready to Apply?
 
-Complete [templates/VOLUNTEER_APPLICATION.md](./templates/VOLUNTEER_APPLICATION.md) and route it through our official Volunteer Intake channel (`Email: TBD`). No resume required—just tell us one thing you think a Kiiplo can do!
+Complete [templates/VOLUNTEER_APPLICATION.md](./templates/VOLUNTEER_APPLICATION.md) and route it through our official Volunteer Intake channel (`Email: TBD`). No resume required. Just tell us one thing you think a Kiiplo can do!

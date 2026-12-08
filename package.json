@@ -1,0 +1,14 @@
+{
+  "name": "team-kiiplo-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Team Kiiplo v2 — Compact Tactile TypeScript Frontend",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "check": "tsc --noEmit && tsc && node --check site/app.js"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

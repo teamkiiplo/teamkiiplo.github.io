@@ -1,17 +1,17 @@
-# Team Kiiplo — Official Volunteer Services Application
+# Team Kiiplo: Official Volunteer Services Application
 
 **Form ID:** `TK-FORM-001`  
 **Routing Destination:** `Email: TBD` · `GitHub Issue Template: volunteer-onboarding.yml`  
 **Phone Desk:** `TBD`
 
-> **Privacy Note:** Only share what you are comfortable sharing. A chosen display name or handle is completely sufficient—no legal name, street address, or personal phone number is required.
+> **Privacy Note:** Only share what you are comfortable sharing. A chosen display name or handle is completely sufficient; no legal name, street address, or personal phone number is required.
 
 ---
 
 ## 1. Applicant Information
 
 - **Preferred Name or Handle:** `[Enter your display name or handle]`
-- **Preferred Contact Channel:** `[Optional — e.g., GitHub handle or TBD]`
+- **Preferred Contact Channel:** `[Optional, e.g., GitHub handle or TBD]`
 - **Time Zone (Optional):** `[Helps with async collaboration]`
 - **Date:** `[YYYY-MM-DD]`
 
@@ -36,7 +36,7 @@ Check any that spark joy (see [../ROLE_DESCRIPTIONS.md](../ROLE_DESCRIPTIONS.md)
 
 - **Comfortable Pace:**
   - [ ] Occasional drop-in (whenever inspiration strikes)
-  - [ ] Light async (1–2 hours/week)
+  - [ ] Light async (1 to 2 hours/week)
   - [ ] Enthusiastic regular (2+ hours/week)
 - **Accessibility or Communication Preferences (Optional):**  
   `[Let us know how we can make collaborating effortless for you]`
@@ -45,7 +45,7 @@ Check any that spark joy (see [../ROLE_DESCRIPTIONS.md](../ROLE_DESCRIPTIONS.md)
 
 ## 4. The Kiiplo Creativity Prompt
 
-*Remember Article 1 (The Golden Rule): Never define what a Kiiplo is beyond "a Kiiplo"—only tell us what it can do!*
+*Remember Article 1 (The Golden Rule): Never define what a Kiiplo is beyond "a Kiiplo"; only tell us what it can do!*
 
 **What is one real, everyday, or delightfully visionary thing YOU can do with a Kiiplo?**
 

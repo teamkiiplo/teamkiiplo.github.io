@@ -2,12 +2,13 @@
  * PROGRAM / FILE: security/kiiplo_security.yar
  * PROGRAMMER:     Principal Security & DNS Architect / Adversarial Security Engineer — Team Kiiplo Volunteer Services & HR Division
  * LAST MODIFIED:  2026-12-08
- * PURPOSE:        Open-source YARA detection ruleset for the Team Kiiplo static website
- *                 and repository. Detects accidental secrets/tokens, dangerous JavaScript
- *                 DOM/XSS sinks, unauthorized external script injections, browser
- *                 cryptominer or webshell indicators, external form/fetch exfiltration,
- *                 accidental localStorage/sessionStorage/cookie PII persistence, and
- *                 clickjacking/embedded object injections.
+ * PURPOSE:        Open-source YARA detection ruleset for the Team Kiiplo static website,
+ *                 TypeScript sources (src/*.ts), and repository. Detects accidental
+ *                 secrets/tokens, dangerous JavaScript/TypeScript DOM/XSS sinks,
+ *                 unauthorized external script injections, browser cryptominer or
+ *                 webshell indicators, external form/fetch exfiltration, accidental
+ *                 localStorage/sessionStorage/cookie PII persistence, clickjacking/
+ *                 embedded object injections, and TypeScript compiler safety bypasses.
  */
 
 rule Kiiplo_Accidental_Secret_Or_Token
@@ -31,10 +32,10 @@ rule Kiiplo_Accidental_Secret_Or_Token
 rule Kiiplo_Dangerous_JS_Sink_Or_Obfuscation
 {
     meta:
-        description = "Detects dangerous JavaScript execution sinks and DOM XSS injection points"
+        description = "Detects dangerous JavaScript/TypeScript execution sinks and DOM XSS injection points"
         author = "Team Kiiplo Security & DNS Architecture"
         severity = "high"
-        version = "1.0"
+        version = "1.1"
 
     strings:
         $eval_call = /\beval\s*\(/
@@ -90,7 +91,7 @@ rule Kiiplo_Cryptominer_Or_WebShell_Indicators
 rule Kiiplo_Form_Action_Exfiltration
 {
     meta:
-        description = "Detects unauthorized external form action or hardcoded http(s) fetch exfiltration in static site assets"
+        description = "Detects unauthorized external form action or hardcoded http(s) fetch exfiltration in static site and TypeScript assets"
         author = "Team Kiiplo Adversarial Security Engineering"
         severity = "high"
         version = "1.1"
@@ -134,6 +135,23 @@ rule Kiiplo_Clickjacking_Or_Embedded_Object
         $iframe_tag = /(^|[^A-Za-z0-9_])<iframe[\s>]/ nocase
         $object_tag = /(^|[^A-Za-z0-9_])<object[\s>]/ nocase
         $embed_tag  = /(^|[^A-Za-z0-9_])<embed[\s>]/ nocase
+
+    condition:
+        any of them
+}
+
+rule Kiiplo_TypeScript_Unsafe_Cast_Or_Bypass
+{
+    meta:
+        description = "Detects TypeScript compiler safety bypasses (@ts-ignore, @ts-nocheck) or dangerouslySetInnerHTML sinks"
+        author = "Team Kiiplo Adversarial Security Engineering"
+        severity = "high"
+        version = "1.2"
+
+    strings:
+        $ts_ignore = /@ts-ignore\b/ nocase
+        $ts_nocheck = /@ts-nocheck\b/ nocase
+        $dangerously_set_html = /\bdangerouslySetInnerHTML\b/
 
     condition:
         any of them

@@ -1,4 +1,4 @@
-# Team Kiiplo — Code of Conduct
+# Team Kiiplo: Code of Conduct
 
 **Document ID:** `TK-HR-002`  
 **Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`)  
@@ -9,7 +9,7 @@
 
 ## Preamble
 
-Team Kiiplo is built on **community unity, radical kindness, creative freedom, and zero gatekeeping**. Inspired by our Founder & CEO, **Prof. Eaplo** — *respect his name!* — and sustained by the **Kiiplo community** that supports him, this Code of Conduct protects both the people who make Team Kiiplo wonderful and the sacred mystery of the Kiiplo itself.
+Team Kiiplo is built on **community unity, radical kindness, creative freedom, and zero gatekeeping**. Inspired by our Founder & CEO, **Prof. Eaplo** (*respect his name!*), and sustained by the **Kiiplo community** that supports him, this Code of Conduct protects both the people who make Team Kiiplo wonderful and the sacred mystery of the Kiiplo itself.
 
 ---
 
@@ -21,7 +21,7 @@ This article is the foundational law of Team Kiiplo and admits zero exceptions:
    If asked *"What is a Kiiplo?"*, the sole approved answer is:
    > **"A Kiiplo is a Kiiplo."**
 2. **Always Celebrate What a Kiiplo *Can Do*.**  
-   Speak freely, proudly, and specifically about Kiiplo capabilities—opening a pizza, checking fry oil, anchoring desk morale, bookmarking a chapter, focusing a meeting, or any of its indefinite everyday uses.
+   Speak freely, proudly, and specifically about Kiiplo capabilities: opening a pizza, checking fry oil, anchoring desk morale, bookmarking a chapter, focusing a meeting, or any of its indefinite everyday uses.
 3. **Always Invite Discovery.**  
    End conversations with curiosity: ask people what *they* can do with a Kiiplo and welcome every imaginative answer.
 
@@ -54,7 +54,7 @@ We are committed to providing a welcoming, respectful, and harassment-free exper
 
 - **No "Wrong" Uses:** Within basic physical safety and kindness, every Kiiplo capability is valid.
 - **No Pedigree Required:** Whether you discovered Team Kiiplo five minutes ago or five years ago, your ideas carry equal weight.
-- **Keep It Playful:** Our deadpan HR tone is a shared comedy engine for joy and belonging—never a weapon for bureaucracy or exclusion.
+- **Keep It Playful:** Our deadpan HR tone is a shared comedy engine for joy and belonging, never a weapon for bureaucracy or exclusion.
 
 ---
 
@@ -82,4 +82,4 @@ If you experience or witness behavior that violates this Code of Conduct:
 
 ## Acknowledgment
 
-By participating in Team Kiiplo Volunteer Services, you agree to uphold this Code of Conduct—including radical kindness, creative freedom, and Article 1: **A Kiiplo is a Kiiplo.**
+By participating in Team Kiiplo Volunteer Services, you agree to uphold this Code of Conduct, including radical kindness, creative freedom, and Article 1: **A Kiiplo is a Kiiplo.**

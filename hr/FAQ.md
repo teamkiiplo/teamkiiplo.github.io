@@ -1,4 +1,4 @@
-# Team Kiiplo — Official HR & Volunteer Services FAQ
+# Team Kiiplo: Official HR & Volunteer Services FAQ
 
 **Document ID:** `TK-HR-006`  
 **HR Inquiries:** `Email: TBD` · `Phone: TBD`
@@ -12,8 +12,8 @@
 
 ---
 
-### Q: No, seriously—can you define what a Kiiplo *is*?
-**A:** Under Article 1 of our [Code of Conduct](./CODE_OF_CONDUCT.md) (The Golden Rule of Kiiplo), a Kiiplo is a Kiiplo. However, we are delighted to tell you what a Kiiplo *can do*—and even more delighted to hear what *you* can do with it!
+### Q: No, seriously, can you define what a Kiiplo *is*?
+**A:** Under Article 1 of our [Code of Conduct](./CODE_OF_CONDUCT.md) (The Golden Rule of Kiiplo), a Kiiplo is a Kiiplo. However, we are delighted to tell you what a Kiiplo *can do*, and even more delighted to hear what *you* can do with it!
 
 ---
 
@@ -30,7 +30,7 @@ Verified HR Field Observations already include:
 ---
 
 ### Q: Who is the CEO of Kiiplo, and where did it originate?
-**A:** Our Founder & CEO is **Prof. Eaplo** — *respect his name!* — creator of **eaplo.engineering** (handmade in East London, UK). Team Kiiplo Volunteer Services exists to support Prof. Eaplo's vision of unity and creativity alongside the amazing **Kiiplo community** worldwide.
+**A:** Our Founder & CEO is **Prof. Eaplo** (*respect his name!*), creator of **eaplo.engineering** (handmade in East London, UK). Team Kiiplo Volunteer Services exists to support Prof. Eaplo's vision of unity and creativity alongside the amazing **Kiiplo community** worldwide.
 
 You can follow the verified channels here:
 - **YouTube:** [Kiiplo by Eaplo](https://www.youtube.com/@kiiplobyeaplo) (`@kiiplobyeaplo`)
@@ -60,7 +60,7 @@ You can follow the verified channels here:
 ---
 
 ### Q: How much time do I need to commit?
-**A:** Zero minimum hours. Team Kiiplo is 100% remote, asynchronous, and guilt-free. Contribute for five minutes a month or five hours a week—and take unlimited PTO (*Paid Time Observing Kiiplos*) whenever you need a break.
+**A:** Zero minimum hours. Team Kiiplo is 100% remote, asynchronous, and guilt-free. Contribute for five minutes a month or five hours a week, and take unlimited PTO (*Paid Time Observing Kiiplos*) whenever you need a break.
 
 ---
 
@@ -74,5 +74,5 @@ You can follow the verified channels here:
 
 ---
 
-### Q: How do I praise an awesome volunteer—or report a concern?
+### Q: How do I praise an awesome volunteer, or report a concern?
 **A:** Use our dual-purpose [templates/HR_INCIDENT_AND_KUDOS_FORM.md](./templates/HR_INCIDENT_AND_KUDOS_FORM.md). You can nominate a volunteer for **Kiiplo Kudos** or submit a confidential HR/Code of Conduct report (`Routing: TBD`).

@@ -27,3 +27,7 @@ env/
 *.log
 *.tmp
 .cache/
+
+# Node.js dependencies (TypeScript compiler)
+node_modules/
+

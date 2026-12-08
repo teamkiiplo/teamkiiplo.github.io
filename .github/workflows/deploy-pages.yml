@@ -1,5 +1,5 @@
 # Official Free GitHub Pages Deployment Workflow for Team Kiiplo
-# Deploys the static ./site directory with zero build step and zero cost on public repos.
+# Uploads the compiled static ./site directory and deploys to GitHub Pages with minimal permissions.
 
 name: Deploy Team Kiiplo Site to GitHub Pages
 
@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Build & Deploy Static Site
+    name: Deploy Static Site to GitHub Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

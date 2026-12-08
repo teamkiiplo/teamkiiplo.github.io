@@ -7,9 +7,12 @@ PURPOSE:        Deterministic open-source security verification gate for Team Ki
                 Verifies required security policy/playbook/YARA artifacts, audits
                 site/index.html for strict CSP and referrer meta tags (plus zero inline
                 scripts, zero inline on*= handlers, and zero external script/stylesheet
-                loads), audits site/app.js for zero dangerous DOM/JS XSS sinks, scans
-                the repository for accidental secrets or private keys, and executes
-                native YARA scanning (with an automatic Python stdlib fallback mirror).
+                loads), audits site/app.js and src/*.ts for zero dangerous DOM/JS XSS
+                sinks, TypeScript compiler safety bypasses (@ts-ignore/@ts-nocheck),
+                and accidental localStorage PII writes, scans the repository for
+                accidental secrets or private keys, verifies SHA-384 SRI parity, and
+                executes native YARA scanning across site/ and src/ (with an automatic
+                Python stdlib fallback mirror of all 8 rules).
 
 INVARIANTS:
   - Uses Python 3 standard library only (zero third-party package dependencies).
@@ -64,17 +67,54 @@ SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
 )
 
-# Dangerous JavaScript execution and DOM XSS sink patterns audited in site/app.js.
+# Dangerous JavaScript/TypeScript execution and DOM XSS sink patterns audited in site/app.js and src/*.ts.
 # All dynamic DOM rendering must use document.createElement() and textContent instead.
 DANGEROUS_JS_SINKS: tuple[tuple[str, re.Pattern[str]], ...] = (
     # Direct HTML string injection sinks.
     ("innerHTML", re.compile(r"\binnerHTML\b")),
     ("outerHTML", re.compile(r"\bouterHTML\b")),
+    ("dangerouslySetInnerHTML", re.compile(r"\bdangerouslySetInnerHTML\b")),
     # Legacy document stream injection sink.
     ("document.write", re.compile(r"\bdocument\.write(?:ln)?\b")),
     # Dynamic code evaluation sinks that violate strict CSP.
     ("eval(", re.compile(r"\beval\s*\(")),
     ("new Function(", re.compile(r"\bnew\s+Function\s*\(")),
+)
+
+# TypeScript compiler safety bypass directives audited on raw src/*.ts text (including comments).
+TS_BYPASS_DIRECTIVES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    # Silences single-line TypeScript type checks without fixing the underlying unsafe cast.
+    ("@ts-ignore", re.compile(r"@ts-ignore\b", re.IGNORECASE)),
+    # Disables TypeScript type checking across an entire source file.
+    ("@ts-nocheck", re.compile(r"@ts-nocheck\b", re.IGNORECASE)),
+)
+
+# Client-side PII storage patterns audited in src/*.ts to prevent accidental PII persistence.
+LOCAL_STORAGE_PII_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    # Accidental PII write into browser localStorage.
+    (
+        "localStorage PII write",
+        re.compile(
+            r"\blocalStorage\.setItem\s*\([^;\n]{0,160}(?:email|phone|contact|ssn|address)",
+            re.IGNORECASE,
+        ),
+    ),
+    # Accidental PII write into browser sessionStorage.
+    (
+        "sessionStorage PII write",
+        re.compile(
+            r"\bsessionStorage\.setItem\s*\([^;\n]{0,160}(?:email|phone|contact|ssn|address)",
+            re.IGNORECASE,
+        ),
+    ),
+    # Accidental PII write into document.cookie.
+    (
+        "document.cookie PII write",
+        re.compile(
+            r"\bdocument\.cookie\s*=[^;\n]{0,160}(?:email|phone|contact|ssn|address)",
+            re.IGNORECASE,
+        ),
+    ),
 )
 
 # Python fallback mirror of security/kiiplo_security.yar when native `yara` is absent.
@@ -153,6 +193,15 @@ YARA_FALLBACK_RULES: tuple[tuple[str, tuple[re.Pattern[str], ...]], ...] = (
         "Kiiplo_Clickjacking_Or_Embedded_Object",
         (
             re.compile(r"(?:^|[^A-Za-z0-9_])<(?:iframe|object|embed)[\s>]", re.IGNORECASE),
+        ),
+    ),
+    # Rule 8 mirror: TypeScript compiler safety bypasses or dangerouslySetInnerHTML sinks.
+    (
+        "Kiiplo_TypeScript_Unsafe_Cast_Or_Bypass",
+        (
+            re.compile(r"@ts-ignore\b", re.IGNORECASE),
+            re.compile(r"@ts-nocheck\b", re.IGNORECASE),
+            re.compile(r"\bdangerouslySetInnerHTML\b"),
         ),
     ),
 )
@@ -468,6 +517,61 @@ def check_app_js_sinks(repo_root: Path, errors: list[str]) -> None:
     print("[SEC] Audited site/app.js for dangerous DOM XSS & execution sinks")
 
 
+def check_typescript_sources(repo_root: Path, errors: list[str]) -> None:
+    """Audit src/*.ts for DOM XSS sinks, TS safety bypasses, and localStorage PII writes.
+
+    Args:
+        repo_root: Root directory of the `team-kiiplo` repository.
+        errors: Mutable list receiving any failure diagnostics.
+    """
+    # Gracefully skip when src/ is not yet present; enforce strictly once src/ exists.
+    src_dir = repo_root / "src"
+    if not src_dir.is_dir():
+        print("[SEC] src/ directory not present; skipping TypeScript source audit")
+        return
+
+    ts_files = sorted(src_dir.rglob("*.ts"))
+    if not ts_files:
+        print("[SEC] No .ts files found in src/; skipping TypeScript source audit")
+        return
+
+    # Walk every TypeScript module in src/ and enforce XSS, TS-safety, and PII invariants.
+    for ts_path in ts_files:
+        rel = ts_path.relative_to(repo_root)
+        # Read raw source for comment-embedded directives and strip comments for code checks.
+        raw_ts = ts_path.read_text(encoding="utf-8")
+        code_only = strip_js_comments(raw_ts)
+
+        # 1. Verify zero dangerous DOM XSS and dynamic code-execution sinks in executable code.
+        for sink_name, pattern in DANGEROUS_JS_SINKS:
+            if pattern.search(code_only):
+                errors.append(
+                    f"{rel} contains forbidden dangerous JS/DOM sink: {sink_name}"
+                )
+
+        # 2. Verify zero TypeScript compiler bypass directives (@ts-ignore / @ts-nocheck).
+        # Must inspect raw source because compiler directives live inside TypeScript comments.
+        for directive_name, pattern in TS_BYPASS_DIRECTIVES:
+            if pattern.search(raw_ts):
+                errors.append(
+                    f"{rel} contains forbidden TypeScript safety bypass: {directive_name}"
+                )
+
+        # 3. Verify zero accidental localStorage/sessionStorage/cookie PII persistence calls.
+        # Prevents volunteer contact data from ever leaking into browser-persistent storage.
+        for pii_label, pattern in LOCAL_STORAGE_PII_PATTERNS:
+            if pattern.search(code_only):
+                errors.append(
+                    f"{rel} contains forbidden client-side PII persistence ({pii_label})"
+                )
+
+    # Report the total number of TypeScript modules verified during this run.
+    print(
+        f"[SEC] Audited {len(ts_files)} TypeScript file(s) in src/ "
+        "(DOM sinks, @ts-ignore/@ts-nocheck, localStorage PII)"
+    )
+
+
 def check_repo_secrets(repo_root: Path, errors: list[str]) -> None:
     """Scan all text files across the repository for accidental secrets or private keys.
 
@@ -475,10 +579,10 @@ def check_repo_secrets(repo_root: Path, errors: list[str]) -> None:
         repo_root: Root directory of the `team-kiiplo` repository.
         errors: Mutable list receiving any failure diagnostics.
     """
-    # Walk every tracked/untracked file in the repository while skipping .git/ internals.
+    # Walk every repository text file while skipping .git/ internals and node_modules/.
     scanned_files = 0
     for path in sorted(repo_root.rglob("*")):
-        if ".git" in path.parts or not path.is_file():
+        if ".git" in path.parts or "node_modules" in path.parts or not path.is_file():
             continue
         if path.suffix.lower() in BINARY_EXTENSIONS:
             continue
@@ -498,7 +602,7 @@ def check_repo_secrets(repo_root: Path, errors: list[str]) -> None:
 
 
 def run_yara_scan(repo_root: Path, errors: list[str]) -> None:
-    """Run native `yara` against site/ if installed, else run Python fallback mirror.
+    """Run native `yara` against site/ and src/ if installed, else run Python fallback mirror.
 
     Args:
         repo_root: Root directory of the `team-kiiplo` repository.
@@ -506,50 +610,72 @@ def run_yara_scan(repo_root: Path, errors: list[str]) -> None:
     """
     rules_path = repo_root / "security" / "kiiplo_security.yar"
     site_dir = repo_root / "site"
+    src_dir = repo_root / "src"
     if not rules_path.is_file() or not site_dir.is_dir():
         errors.append("Cannot execute YARA scan: missing ruleset or site/ directory")
         return
 
+    # Always scan site/, and include src/ whenever the TypeScript source directory exists.
+    scan_targets: list[Path] = [site_dir]
+    if src_dir.is_dir():
+        scan_targets.append(src_dir)
+    target_labels = ", ".join(f"{t.name}/" for t in scan_targets)
+
     yara_bin = shutil.which("yara")
     if yara_bin:
-        # Execute native YARA binary recursively over site/.
-        print(f"[YARA] Native `yara` binary found at {yara_bin}; scanning site/...")
-        proc = subprocess.run(
-            [yara_bin, "-r", str(rules_path), str(site_dir)],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if proc.returncode != 0:
-            stderr_msg = proc.stderr.strip() or f"exit code {proc.returncode}"
-            errors.append(f"Native `yara` execution failed: {stderr_msg}")
-            return
+        # Execute native YARA binary recursively over each target directory (yara accepts 1 target per run).
+        print(f"[YARA] Native `yara` binary found at {yara_bin}; scanning {target_labels}...")
+        total_hits = 0
+        for target_dir in scan_targets:
+            # Invoke native `yara -r` against this directory and capture any rule matches.
+            proc = subprocess.run(
+                [yara_bin, "-r", str(rules_path), str(target_dir)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            # Fail closed immediately if native YARA fails to compile rules or scan files.
+            if proc.returncode != 0:
+                stderr_msg = proc.stderr.strip() or f"exit code {proc.returncode}"
+                errors.append(
+                    f"Native `yara` execution failed on {target_dir.name}/: {stderr_msg}"
+                )
+                return
 
-        matches = [line.strip() for line in proc.stdout.splitlines() if line.strip()]
-        if matches:
+            # Record every non-empty output line as a high-priority YARA rule finding.
+            matches = [line.strip() for line in proc.stdout.splitlines() if line.strip()]
             for hit in matches:
-                errors.append(f"YARA rule match in site/: {hit}")
-        else:
-            print("[YARA] Native `yara` scan clean: 0 rule hits in site/")
+                total_hits += 1
+                errors.append(f"YARA rule match in {target_dir.name}/: {hit}")
+
+        # Emit clean summary when zero YARA rules matched across all scanned directories.
+        if total_hits == 0:
+            print(f"[YARA] Native `yara` scan clean: 0 rule hits in {target_labels}")
         return
 
-    # Native `yara` is not installed on PATH; run deterministic Python fallback mirror.
-    print("[YARA] Native `yara` not found on PATH; running Python fallback mirror on site/...")
+    # Native `yara` is not installed on PATH; run deterministic 8-rule Python fallback mirror.
+    print(
+        f"[YARA] Native `yara` not found on PATH; running Python fallback mirror on {target_labels}..."
+    )
     hit_count = 0
-    for target in sorted(site_dir.rglob("*")):
-        if not target.is_file() or target.suffix.lower() in BINARY_EXTENSIONS:
-            continue
-        rel = target.relative_to(repo_root)
-        text = target.read_text(encoding="utf-8", errors="replace")
-        for rule_name, patterns in YARA_FALLBACK_RULES:
-            for pattern in patterns:
-                if pattern.search(text):
-                    hit_count += 1
-                    errors.append(f"YARA fallback match ({rule_name}) in {rel}")
-                    break
+    # Scan every non-binary text file under each target directory against all 8 mirrored rules.
+    for target_dir in scan_targets:
+        for target in sorted(target_dir.rglob("*")):
+            if not target.is_file() or target.suffix.lower() in BINARY_EXTENSIONS:
+                continue
+            rel = target.relative_to(repo_root)
+            text = target.read_text(encoding="utf-8", errors="replace")
+            # Stop checking a rule on the first matching pattern to match native YARA behavior.
+            for rule_name, patterns in YARA_FALLBACK_RULES:
+                for pattern in patterns:
+                    if pattern.search(text):
+                        hit_count += 1
+                        errors.append(f"YARA fallback match ({rule_name}) in {rel}")
+                        break
 
+    # Emit clean summary when zero fallback rules matched across all scanned directories.
     if hit_count == 0:
-        print("[YARA] Python fallback mirror clean: 0 rule hits in site/")
+        print(f"[YARA] Python fallback mirror clean: 0 rule hits in {target_labels}")
 
 
 def main() -> int:
@@ -562,11 +688,12 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     errors: list[str] = []
 
-    # Execute all deterministic security, SRI, secret-hygiene, and YARA gates in order.
+    # Execute all deterministic security, TypeScript, SRI, secret-hygiene, and YARA gates in order.
     check_required_security_files(repo_root, errors)
     check_site_hygiene_and_relay(repo_root, errors)
     check_index_html_security(repo_root, errors)
     check_app_js_sinks(repo_root, errors)
+    check_typescript_sources(repo_root, errors)
     check_sri_integrity(repo_root, errors)
     check_repo_secrets(repo_root, errors)
     run_yara_scan(repo_root, errors)

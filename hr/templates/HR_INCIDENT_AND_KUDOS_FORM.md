@@ -1,8 +1,8 @@
-# Team Kiiplo — HR Incident Report & Volunteer Kudos Form
+# Team Kiiplo: HR Incident Report & Volunteer Kudos Form
 
 **Form ID:** `TK-FORM-003`  
 **Confidential Routing Destination:** `Email: TBD` · `Phone: TBD`  
-**Public Kudos Option:** `GitHub Issue Template: hr-inquiry.yml` (Kudos only — never post confidential incidents publicly)
+**Public Kudos Option:** `GitHub Issue Template: hr-inquiry.yml` (Kudos only; never post confidential incidents publicly)
 
 ---
 
@@ -10,15 +10,15 @@
 
 Select one:
 
-- [ ] **Kiiplo Kudos Nomination** — Celebrate a volunteer for kindness, creativity, or an unforgettable Kiiplo discovery!
-- [ ] **Confidential HR / Code of Conduct Report** — Report a concern, conflict, gatekeeping, or safety issue privately.
+- [ ] **Kiiplo Kudos Nomination:** Celebrate a volunteer for kindness, creativity, or an unforgettable Kiiplo discovery!
+- [ ] **Confidential HR / Code of Conduct Report:** Report a concern, conflict, gatekeeping, or safety issue privately.
 
 ---
 
 ## 2. Submitter Information
 
 - **Your Display Name or Handle:** `[Enter name/handle, or write "Anonymous" for confidential reports]`
-- **Preferred Follow-Up Channel (Optional):** `[Leave blank if anonymous, or enter preferred handle — TBD]`
+- **Preferred Follow-Up Channel (Optional):** `[Leave blank if anonymous, or enter preferred handle (TBD)]`
 - **Date:** `[YYYY-MM-DD]`
 
 ---
@@ -32,7 +32,7 @@ Select one:
 
 ## 4. Details
 
-### Option A — For Kiiplo Kudos Nominations
+### Option A: For Kiiplo Kudos Nominations
 *Tell us what this volunteer did that sparked joy, unity, or brilliance:*
 
 > `[Share the story here!]`
@@ -41,7 +41,7 @@ Select one:
   - [ ] Yes, celebrate them loudly!
   - [ ] Please share privately with the nominee only.
 
-### Option B — For Confidential HR / Code of Conduct Reports
+### Option B: For Confidential HR / Code of Conduct Reports
 *Please describe what happened, when it occurred, and how we can best support you:*
 
 > `[Describe the concern clearly and factually]`
@@ -58,7 +58,7 @@ Select one:
 
 ---
 
-## HR Internal Tracking (Leave Blank — For Volunteer Services Leadership)
+## HR Internal Tracking (Leave Blank, For Volunteer Services Leadership)
 
 - **Case / Kudos ID:** `TBD`
 - **Reviewed By:** `TBD`

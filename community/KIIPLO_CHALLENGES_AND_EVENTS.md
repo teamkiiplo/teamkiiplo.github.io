@@ -1,12 +1,12 @@
 <!--
 PROGRAM / FILE: community/KIIPLO_CHALLENGES_AND_EVENTS.md
-PROGRAMMER:     Community Unity & Inspiration Steward — Team Kiiplo Volunteer Services & HR Division
+PROGRAMMER:     Community Unity & Inspiration Steward, Team Kiiplo Volunteer Services & HR Division
 LAST MODIFIED:  2026-12-08
 PURPOSE:        Playful, structured playbook of free community unity challenges and creative
                 events hosted by Team Kiiplo Volunteer Services & HR Division.
 -->
 
-# Team Kiiplo — Community Challenges & Events Playbook
+# Team Kiiplo: Community Challenges & Events Playbook
 
 > **"One tool, indefinite use!"**
 >
@@ -18,7 +18,7 @@ PURPOSE:        Playful, structured playbook of free community unity challenges 
 
 Before jumping into any event, every participant agrees to three simple standards:
 
-1. **Honor the Golden Rule of Kiiplo:** A Kiiplo is a Kiiplo. Never try to define what it *is* — only celebrate what it *can do*.
+1. **Honor the Golden Rule of Kiiplo:** A Kiiplo is a Kiiplo. Never try to define what it *is*; only celebrate what it *can do*.
 2. **Safety & Kindness First:** All Kiiplo discoveries and community acts must be safe, legal, respectful, and welcoming to people of all ages and backgrounds.
 3. **Zero Cost, Maximum Heart:** No tickets, no paywalls, and no gatekeeping. You do not even need to own a Kiiplo yet to cheer others on, nominate a volunteer, or brainstorm indefinite uses.
 
@@ -26,13 +26,13 @@ Before jumping into any event, every participant agrees to three simple standard
 
 ## Event 1: Indefinite Use Friday (Weekly Creative Sprint)
 
-- **Cadence:** Every Friday (asynchronous — join in any time zone)
+- **Cadence:** Every Friday (asynchronous; join in any time zone)
 - **Duration:** 5 minutes to 1 hour (your pace)
 - **Theme:** Discover one brand-new, unexpected, safe thing a Kiiplo can do before the weekend begins.
 
 ### How to Participate
 1. Look around your home, kitchen, studio, garden, or desk.
-2. Find a delightfully practical — or gloriously absurd — task your Kiiplo can accomplish.
+2. Find a delightfully practical (or gloriously absurd) task your Kiiplo can accomplish.
 3. Share a short note, photo, or sketch describing **what it did** (never what it *is*) using `#kiiplo` and `#kiiplohacker`, or log it via our official Discovery Report template (`hr/templates/KIIPLO_DISCOVERY_REPORT.md`).
 4. Leave an encouraging comment on at least **two** other people's discoveries.
 
@@ -51,12 +51,12 @@ Before jumping into any event, every participant agrees to three simple standard
 - **Theme:** Pair playful Kiiplo spirit with real-world love for your neighbors, coworkers, friends, or strangers.
 
 ### How to Participate
-1. Choose one genuine act of kindness — big or small. Examples:
+1. Choose one genuine act of kindness, big or small. Examples:
    - Leave a warm, handwritten thank-you note for a delivery driver, barista, or neighbor.
    - Help someone carry groceries, troubleshoot a frustrating tech snag, or organize a shared space.
    - Check in on a friend who has been quiet lately and remind them they matter.
    - Share a Kiiplo capability tip that makes someone's day a little easier or makes them laugh out loud.
-2. Optional: Report your act in the community thread (no bragging required — focus on inspiring the next person!).
+2. Optional: Report your act in the community thread (no bragging required; focus on inspiring the next person!).
 3. Tag a fellow volunteer or friend to pass the kindness baton forward.
 
 ### Why HR Tracks This (With Deadpan Pride)
@@ -68,7 +68,7 @@ Our Volunteer Services ledger treats every quiet act of kindness as a **Tier-1 C
 
 - **Cadence:** Last Saturday of every month
 - **Format:** Open gallery thread / livestream / community roundup (exact hosting channel: `TBD`)
-- **Theme:** A joyful, judgment-free talent show celebrating the **Kiiplo community** and Kiiplo capabilities from around the globe — inspired by **Prof. Eaplo**'s founding motto, *"One tool, indefinite use!"*
+- **Theme:** A joyful, judgment-free talent show celebrating the **Kiiplo community** and Kiiplo capabilities from around the globe, inspired by **Prof. Eaplo**'s founding motto, *"One tool, indefinite use!"*
 
 ### Showcase Categories
 | Category | What We Celebrate |
@@ -77,10 +77,10 @@ Our Volunteer Services ledger treats every quiet act of kindness as a **Tier-1 C
 | **Most Hilariously Deadpan** | Presented with complete corporate seriousness and immaculate comedic timing. |
 | **Best Team-Up** | Two or more community members collaborating on a shared Kiiplo discovery. |
 | **Rookie Discovery of the Month** | Celebrating a first-time contributor stepping up and sharing their spark. |
-| **Pure Joy Award** | Not necessarily practical — just guaranteed to make people smile. |
+| **Pure Joy Award** | Not necessarily practical, just guaranteed to make people smile. |
 
 ### How to Submit
-- Prepare a short title, a 1–3 sentence description of **what your Kiiplo did**, and an optional photo or diagram.
+- Prepare a short title, a 1 to 3 sentence description of **what your Kiiplo did**, and an optional photo or diagram.
 - Submit via our GitHub Issues Discovery Form (Repository URL: `TBD`) or community showcase thread (`TBD`).
 - Every participant receives an official, deeply prestigious **Volunteer Services Commendation** (and eternal bragging rights in the showcase archive).
 
@@ -92,7 +92,7 @@ Our Volunteer Services ledger treats every quiet act of kindness as a **Tier-1 C
 - **Theme:** Slow down, celebrate the humans behind Team Kiiplo, and make sure nobody's kindness goes unnoticed.
 
 ### How to Participate
-1. Pick at least one person in the community — a quiet helper, a welcoming greeter, a creative contributor, or someone who simply showed up with good energy.
+1. Pick at least one person in the community: a quiet helper, a welcoming greeter, a creative contributor, or someone who simply showed up with good energy.
 2. Post a short **"Official HR Kudos"** note (or submit `hr/templates/HR_INCIDENT_AND_KUDOS_FORM.md`) naming one specific thing they did that made the community warmer.
 3. Optional: Award them a playful honorary title for the month (e.g., *Chief Morale Officer*, *Senior Indefinite-Use Archivist*, *Ambassador of Good Vibes*).
 
@@ -105,7 +105,7 @@ Our Volunteer Services ledger treats every quiet act of kindness as a **Tier-1 C
 ## Event 5: The Great Kiiplo Mystery Box Brainstorm (Quarterly Creative Jam)
 
 - **Cadence:** Once per quarter (Spring, Summer, Fall, Winter)
-- **Theme:** Collaborative imagination sprint where HR drops three ordinary everyday scenarios — and the community invents the most creative, helpful Kiiplo capabilities for each one.
+- **Theme:** Collaborative imagination sprint where HR drops three ordinary everyday scenarios, and the community invents the most creative, helpful Kiiplo capabilities for each one.
 
 ### Example Quarterly Scenarios
 1. *Scenario A:* You are hosting a neighborhood potluck and three small things go sideways at once. What can your Kiiplo do to save the evening?
@@ -122,7 +122,7 @@ All winning and crowd-favorite entries are compiled into the **Quarterly Indefin
 Want to host a local or online Kiiplo unity gathering with friends, coworkers, or neighbors? You have full HR authorization!
 
 - [ ] **Pick a simple, free format** (coffee table brainstorm, Discord thread, lunch-break showcase, or kindness challenge).
-- [ ] **State the Golden Rule upfront:** *"A Kiiplo is a Kiiplo — today we're only talking about what it can do!"*
+- [ ] **State the Golden Rule upfront:** *"A Kiiplo is a Kiiplo. Today we're only talking about what it can do!"*
 - [ ] **Keep it accessible and welcoming:** Clear text, zero entry fees, and room for introverts and extroverts alike.
 - [ ] **Capture the joy:** Ask permission before sharing anyone's photo or quote.
 - [ ] **Send a quick recap to Volunteer Services:** Contact channel `TBD` (or tag `#kiiplo` / `#kiiplotool` / `#kiiplohacker`, `@kiiplo.eaplo` on Instagram, and check out **Kiiplo by Eaplo** on YouTube: `https://www.youtube.com/@kiiplobyeaplo`).
@@ -134,7 +134,7 @@ Want to host a local or online Kiiplo unity gathering with friends, coworkers, o
 | Role / Channel | Contact / URL |
 | :--- | :--- |
 | **Founder & CEO** | **Prof. Eaplo** (`eaplo.engineering`, East London, UK) |
-| **Official YouTube Channel** | **Kiiplo by Eaplo** — `https://www.youtube.com/@kiiplobyeaplo` |
+| **Official YouTube Channel** | **Kiiplo by Eaplo** (`https://www.youtube.com/@kiiplobyeaplo`) |
 | **Instagram Reference** | `@kiiplo.eaplo` |
 | **Official Hashtags** | `#kiiplo` `#kiiplotool` `#kiiplohacker` |
 | **Events & Community Unity Desk** | `TBD` |

@@ -1,5 +1,6 @@
-# Automated Repository Validation Workflow for Team Kiiplo
-# Runs scripts/validate_repo.py on every push and pull request.
+# Automated Repository Validation & TypeScript Security CI Workflow for Team Kiiplo
+# Runs TypeScript typecheck/build, SHA-384 SRI parity, repository validation,
+# security/CSP/YARA audit, and DNS security self-test on every push and pull request.
 
 name: Validate Team Kiiplo Repository
 
@@ -17,19 +18,39 @@ permissions:
 
 jobs:
   validate:
-    name: Run Repository Integrity & Golden Rule Checks
+    name: TypeScript Build, Repository Integrity & Security Gates
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: TypeScript strict typecheck (tsc --noEmit)
+        run: npm run typecheck
+
+      - name: Build TypeScript frontend to site/app.js
+        run: npm run build
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      - name: Verify SHA-384 SRI integrity manifest
+        run: python3 scripts/generate_integrity_manifest.py --check
+
       - name: Run repository validator
         run: python3 scripts/validate_repo.py
 
-      - name: Run security, CSP, and YARA audit
+      - name: Run security, CSP, TypeScript, and YARA audit
         run: python3 scripts/security_audit.py
+
+      - name: Run DNS security verifier self-test
+        run: python3 scripts/dns_security_check.py --self-test

@@ -1,4 +1,4 @@
-# Team Kiiplo — Official HR Policies & Volunteer Benefits
+# Team Kiiplo: Official HR Policies & Volunteer Benefits
 
 **Document ID:** `TK-HR-005`  
 **Effective Date:** Ongoing  
@@ -10,13 +10,13 @@
 
 Team Kiiplo is an unpaid, community-powered volunteer organization. While our monetary payroll is proudly `$0.00`, our benefits package is unmatched in morale.
 
-### PTO — Paid Time Observing Kiiplos
+### PTO: Paid Time Observing Kiiplos
 - **Allowance:** Unlimited.
 - **Compensation Rate:** 100% unpaid volunteer pride, payable immediately in warm fuzzy feelings.
-- **Approval Process:** Pre-approved automatically. No forms, no manager sign-off, and no guilt. Take time off whenever life calls—or whenever you simply need a quiet afternoon to admire what a Kiiplo can do.
+- **Approval Process:** Pre-approved automatically. No forms, no manager sign-off, and no guilt. Take time off whenever life calls, or whenever you simply need a quiet afternoon to admire what a Kiiplo can do.
 
 ### Kiiplo Appreciation Days
-- Every day you discover a new use for a Kiiplo—or cheer on someone else's discovery—is an official **Kiiplo Appreciation Day**.
+- Every day you discover a new use for a Kiiplo (or cheer on someone else's discovery) is an official **Kiiplo Appreciation Day**.
 - Volunteers are encouraged to celebrate with pizza (opened using a Kiiplo, naturally), hydration, and a well-deserved stretch break.
 
 ### Honorary Titles & Archive Credit
@@ -68,7 +68,7 @@ Even the kindest communities occasionally hit a bump. Our resolution pathway pri
 If a small misunderstanding occurs and you feel comfortable, a warm, low-stakes note often clears things up in minutes.
 
 ### Step 2: Confidential HR Review
-If you prefer not to address it directly—or if the issue involves harassment, gatekeeping, or a Code of Conduct breach—submit [templates/HR_INCIDENT_AND_KUDOS_FORM.md](./templates/HR_INCIDENT_AND_KUDOS_FORM.md) or contact HR directly (`Email: TBD` · `Phone: TBD`).
+If you prefer not to address it directly, or if the issue involves harassment, gatekeeping, or a Code of Conduct breach, submit [templates/HR_INCIDENT_AND_KUDOS_FORM.md](./templates/HR_INCIDENT_AND_KUDOS_FORM.md) or contact HR directly (`Email: TBD` · `Phone: TBD`).
 
 ### Step 3: Fair & Timely Resolution
 - Volunteer Services & HR Leadership reviews every report privately and respectfully.

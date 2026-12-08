@@ -1,579 +1,296 @@
-<!--
-PROGRAM / FILE: site/index.html
-PROGRAMMER:     Senior Frontend Web Engineer — Team Kiiplo Volunteer Services & HR Division
-LAST MODIFIED:  2026-12-08
-PURPOSE:        Accessible, high-contrast, low-eye-strain static GitHub Pages front door
-                for Team Kiiplo Volunteer Services & Human Resources. Honors CEO Prof. Eaplo
-                (eaplo.engineering) and the global Kiiplo community. Features strict CSP
-                security headers, zero inline scripts, Hero Banner, Golden Rule callout,
-                interactive Kiiplo Capabilities Gallery with native <dialog> lightbox and
-                field-footage links, Discovery Composer, HR Division Hub, Zero-PII-On-Site
-                Contact Intake form, and Social Channels Hub.
--->
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Team Kiiplo — Volunteer Services & Human Resources Division honoring CEO Prof. Eaplo (eaplo.engineering). One tool, indefinite use! Explore what a Kiiplo can do and share your discovery.">
-  <meta name="color-scheme" content="dark light">
-  <title>Team Kiiplo — Volunteer Services &amp; HR | One tool, indefinite use!</title>
-  <link rel="stylesheet" href="./styles.css" integrity="sha384-fopDdD+oymUnj6sAqbaOvISUpv9wZmWPN3BYNgbkg500+rsTA97v3uzc8ED8Ddca">
+  <meta name="description" content="Team Kiiplo Volunteer Studio: one tool, indefinite use! Explore real @kiiplobyeaplo field footage, share a Kiiplo use, visit the HR Desk, and connect with official channels.">
+  <title>Team Kiiplo | One Tool, Indefinite Use!</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css" integrity="sha384-/AvJdAmeJz7J4zR2gWsLvQXR2GiuVjuwTTZc3FBjpoC+GR8VpTyOeQ4P3p1UskQW">
+  <script src="./security.js" defer></script>
+  <script src="./app.js" integrity="sha384-ahXEM0z1yr2hTcbB6pDJo8xccUFhGNlG0x2iwB3oq2pV4+kLsLSa90ISQ00RIt6O" defer></script>
 </head>
 <body>
-  <!-- Skip link allows keyboard and screen-reader users to jump straight to main content -->
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#studio-main">Skip to studio content</a>
 
-  <!-- Primary Site Header & Navigation Landmark -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Team Kiiplo Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="32" height="32" rx="9" stroke="currentColor" stroke-width="2.5" />
-            <path d="M12 10V26M12 18L22 10M15.5 15.2L24 26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">Team Kiiplo</span>
-          <span class="brand-sub">Volunteer Services &amp; HR</span>
-        </span>
-      </a>
+  <!-- Sticky Tactile Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-cluster">
+        <a class="brand-mark" href="#gallery" data-jump-tab="gallery" aria-label="Team Kiiplo home">
+          <span class="brand-block" aria-hidden="true">K</span>
+          <span class="brand-word">KIIPLO</span>
+        </a>
+        <span class="sticker-badge" title="Handmade in London by Prof. Eaplo">HANDMADE IN LONDON · £4.95</span>
+      </div>
 
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="#gallery">Capabilities</a></li>
-          <li><a class="nav-link" href="#submit-use">Share a Use</a></li>
-          <li><a class="nav-link" href="#hr-division">HR Division</a></li>
-          <li><a class="nav-link" href="#contact-hub">Contact &amp; Socials</a></li>
-        </ul>
+      <button id="nav-back-btn" class="chunky-btn chunky-btn-ghost nav-back-btn" type="button" aria-label="Go back to previous tab" hidden>← Back</button>
+
+      <nav class="studio-tabs" role="tablist" aria-label="Team Kiiplo Studio Sections">
+        <button id="tab-gallery" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-gallery" data-tab-target="gallery">Gallery</button>
+        <button id="tab-share" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-share" data-tab-target="share" tabindex="-1">Share a Use</button>
+        <button id="tab-hr" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-hr" data-tab-target="hr" tabindex="-1">HR Desk</button>
+        <button id="tab-join" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-join" data-tab-target="join" tabindex="-1">Join &amp; Links</button>
       </nav>
 
-      <div class="header-actions">
-        <button
-          type="button"
-          id="theme-toggle"
-          class="btn btn-ghost theme-toggle"
-          aria-pressed="false"
-          aria-label="Switch to high-contrast light theme"
-        >
-          <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
-          <span class="theme-label" id="theme-label">Light Mode</span>
-        </button>
-      </div>
+      <button id="theme-toggle" class="chunky-btn chunky-btn-ghost theme-btn" type="button" aria-pressed="false">☀ Warm Paper</button>
     </div>
   </header>
 
-  <!-- Main Content Landmark -->
-  <main id="main-content" tabindex="-1">
-    <!-- Runtime Data Fallback Notice (hidden unless offline/fallback data is active) -->
-    <div class="container">
-      <div id="data-notice" class="status-banner" role="status" aria-live="polite" hidden></div>
-    </div>
-
-    <!-- SECTION 1: Hero Banner & The Golden Rule -->
-    <section class="hero-section" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow-pill">Honoring CEO Prof. Eaplo (eaplo.engineering) &bull; Global Kiiplo Community</p>
-          <h1 id="hero-heading" class="hero-title">Team Kiiplo — Volunteer Services &amp; HR</h1>
-          <p class="hero-slogan" id="hero-slogan">&ldquo;One tool, indefinite use!&rdquo;</p>
-          <p class="hero-lead">
-            Welcome to the volunteer operations portal celebrating the vision of
-            <strong>CEO Prof. Eaplo</strong> (<code>eaplo.engineering</code>, East London, UK) and
-            the global Kiiplo community&mdash;documenting the remarkable, practical, and unexpected
-            things a Kiiplo can do with clarity, kindness, and creativity.
-          </p>
-
-          <!-- The Golden Rule of Kiiplo Callout -->
-          <aside class="golden-rule-card" aria-labelledby="golden-rule-heading">
-            <h2 id="golden-rule-heading" class="golden-rule-title">
-              <span class="rule-badge">HR Invariant</span>
-              The Golden Rule of Kiiplo
-            </h2>
-            <p class="golden-rule-text" id="golden-rule-text">
-              &ldquo;A Kiiplo is a Kiiplo. We never say what it is &mdash; only what it can do,
-              and we want to hear what YOU can do with it.&rdquo;
-            </p>
-          </aside>
-
-          <!-- Primary Hero Calls to Action -->
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#gallery">Explore Capabilities</a>
-            <a class="btn btn-secondary" href="#submit-use">Submit Your Kiiplo Use</a>
-            <a class="btn btn-outline" href="#hr-division">HR Division</a>
-          </div>
-        </div>
-
-        <!-- Quick Facts Panel -->
-        <aside class="hero-panel" aria-label="Division Overview">
-          <h2 class="panel-heading">Division Snapshot</h2>
-          <dl class="stat-list">
-            <div class="stat-item">
-              <dt>CEO &amp; Creator</dt>
-              <dd id="stat-ceo">Prof. Eaplo (eaplo.engineering)</dd>
-            </div>
-            <div class="stat-item">
-              <dt>Documented Uses</dt>
-              <dd id="stat-gallery-count">12+</dd>
-            </div>
-            <div class="stat-item">
-              <dt>HR Policies &amp; Forms</dt>
-              <dd id="stat-hr-count">10</dd>
-            </div>
-            <div class="stat-item">
-              <dt>Creator Origin</dt>
-              <dd id="stat-origin">Prof. Eaplo / eaplo.engineering (East London, UK)</dd>
-            </div>
-          </dl>
-          <p class="panel-footnote">
-            Zero tracking. Zero PII stored on site. High-contrast low-eye-strain layout built for comfortable reading.
-          </p>
-        </aside>
+  <main id="studio-main" class="studio-shell">
+    <!-- Compact Playful Hero (< 35% viewport height) -->
+    <section class="hero-strip" aria-label="Kiiplo Golden Rule and Random Use Ticker">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">CEO PROF. EAPLO · EAST LONDON, UK · VOLUNTEER STUDIO</p>
+        <h1 class="hero-title">One tool, <span class="accent-yellow">indefinite use!</span></h1>
+        <p class="hero-sub">A Kiiplo is a Kiiplo. We never say what it is, only what it can do. You can't just own it; you have to deserve it!</p>
       </div>
-    </section>
 
-    <!-- SECTION 2: Kiiplo Gallery & Capabilities -->
-    <section class="content-section" id="gallery" aria-labelledby="gallery-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Real Field Footage &amp; Editorial Archive</p>
-          <h2 id="gallery-heading" class="section-title">Kiiplo Gallery &amp; Capabilities</h2>
-          <p class="section-intro">
-            Explore real <code>@kiiplobyeaplo</code> field footage from CEO Prof. Eaplo alongside
-            Volunteer Services editorial observations. Filter by category, search by keyword, and
-            select any card to inspect full details.
-          </p>
+      <div class="ticker-box" aria-live="polite">
+        <div class="ticker-top">
+          <button id="random-use-btn" class="chunky-btn chunky-btn-yellow" type="button">🎲 Random Kiiplo Use</button>
+          <span id="ticker-tag" class="ticker-tag">@kiiplobyeaplo</span>
         </div>
-
-        <!-- Filter Pills + Live Search Toolbar -->
-        <div class="gallery-controls" aria-label="Filter Kiiplo capabilities">
-          <div class="filter-pills" id="category-filters" role="group" aria-label="Filter by category">
-            <!-- Populated dynamically by site/app.js -->
-          </div>
-
-          <div class="search-field">
-            <label for="gallery-search" class="sr-only">Search Kiiplo capabilities</label>
-            <input
-              type="search"
-              id="gallery-search"
-              class="text-input search-input"
-              placeholder="Search capabilities (e.g., cheese, fries, pizza, desk)..."
-              autocomplete="off"
-            >
-          </div>
-        </div>
-
-        <!-- Live Region for Filter/Search Result Count -->
-        <p id="gallery-status" class="gallery-status" aria-live="polite"></p>
-
-        <!-- Responsive Capabilities Card Grid -->
-        <div id="gallery-grid" class="card-grid gallery-grid">
-          <!-- Populated dynamically by site/app.js -->
+        <div id="ticker-readout" class="ticker-readout">
+          <strong id="ticker-label" class="ticker-label">Soft Cheese Protocol</strong>
+          <span id="ticker-note" class="ticker-note">Glides through delicate cheese boards with effortless East London composure.</span>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: Interactive "Tell Us What You Can Do With Your Kiiplo" Composer -->
-    <section class="content-section section-alt" id="submit-use" aria-labelledby="composer-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Community Intake</p>
-          <h2 id="composer-heading" class="section-title">Tell Us What You Can Do With Your Kiiplo</h2>
-          <p class="section-intro">
-            Discovered a new workflow, kitchen triumph, or desk ritual? Log it below to generate a
-            formatted Markdown Discovery Report, preview your card live, and copy it in one click.
-          </p>
+    <!-- TAB 1: GALLERY (Default Active Tab) -->
+    <section id="panel-gallery" class="studio-panel is-visible" role="tabpanel" aria-labelledby="tab-gallery" data-tab-panel="gallery">
+      <div class="toolbar-row">
+        <div id="gallery-filters" class="pill-bar" role="group" aria-label="Filter Kiiplo gallery by category"></div>
+        <div class="search-cluster">
+          <label class="sr-only" for="gallery-search">Search Kiiplo uses</label>
+          <input id="gallery-search" class="studio-input search-input" type="search" placeholder="Search uses (pizza, trolley, desk)..." autocomplete="off">
+          <span id="gallery-count" class="count-chip" aria-live="polite">12 uses</span>
         </div>
+      </div>
 
-        <div class="composer-layout">
-          <!-- Discovery Form -->
-          <form id="discovery-form" class="surface-card discovery-form" novalidate>
-            <div class="form-group">
-              <label for="discovery-title" class="form-label">
-                Capability Title <span class="required-mark" aria-hidden="true">*</span>
-              </label>
-              <input
-                type="text"
-                id="discovery-title"
-                name="title"
-                class="text-input"
-                placeholder="e.g., Precision Sourdough Proofing Sentinel"
-                maxlength="100"
-                required
-              >
+      <div id="gallery-grid" class="bento-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- TAB 2: SHARE A USE -->
+    <section id="panel-share" class="studio-panel" role="tabpanel" aria-labelledby="tab-share" data-tab-panel="share" hidden>
+      <div class="two-col-studio">
+        <form id="share-use-form" class="studio-card" novalidate>
+          <div class="card-head">
+            <h2 class="card-title">What Did Your Kiiplo Do?</h2>
+            <span class="mini-tag tag-mint">GOLDEN RULE CHECK</span>
+          </div>
+          <p class="card-intro">Log a verified field capability. Remember: describe what it can do, never what it is.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="share-title">Use Title</label>
+            <input id="share-title" class="studio-input" type="text" maxlength="80" placeholder="e.g., Midnight Toast Rescue Protocol" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="share-category">Category</label>
+              <select id="share-category" class="studio-input">
+                <option value="Everyday">Everyday</option>
+                <option value="Culinary">Culinary</option>
+                <option value="Creative">Creative</option>
+                <option value="Office &amp; HR">Office &amp; HR</option>
+                <option value="Community">Community</option>
+              </select>
             </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="discovery-category" class="form-label">
-                  Category <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-                <select id="discovery-category" name="category" class="text-input select-input" required>
-                  <option value="Culinary">Culinary</option>
-                  <option value="Office & HR">Office &amp; HR</option>
-                  <option value="Creative">Creative</option>
-                  <option value="Everyday">Everyday</option>
-                  <option value="Community">Community</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="discovery-author" class="form-label">
-                  Your Name or Handle <span class="optional-tag">(Optional)</span>
-                </label>
-                <input
-                  type="text"
-                  id="discovery-author"
-                  name="author"
-                  class="text-input"
-                  placeholder="e.g., Volunteer #404 or @yourhandle"
-                  maxlength="60"
-                >
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="discovery-action" class="form-label">
-                What Your Kiiplo Did <span class="required-mark" aria-hidden="true">*</span>
-              </label>
-              <textarea
-                id="discovery-action"
-                name="action"
-                class="text-input textarea-input"
-                rows="4"
-                placeholder="Describe what your Kiiplo accomplished, the setting, and the result..."
-                maxlength="600"
-                required
-              ></textarea>
-              <p class="field-hint">
-                Remember the Golden Rule: describe what it <strong>did</strong>, never attempt to define what a Kiiplo <em>is</em>.
-              </p>
-            </div>
-
-            <div class="form-group checkbox-group">
-              <input
-                type="checkbox"
-                id="golden-rule-confirm"
-                name="goldenRuleConfirm"
-                class="checkbox-input"
-                required
-              >
-              <label for="golden-rule-confirm" class="checkbox-label">
-                I confirm this report documents what a Kiiplo <strong>can do</strong> and honors the
-                Golden Rule (&ldquo;A Kiiplo is a Kiiplo&rdquo;).
-              </label>
-            </div>
-
-            <!-- Accessible Validation & Golden Rule Feedback Region -->
-            <div id="composer-feedback" class="composer-feedback" role="status" aria-live="polite" hidden></div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Generate Discovery Report</button>
-              <button type="reset" class="btn btn-ghost" id="composer-reset">Clear Form</button>
-            </div>
-          </form>
-
-          <!-- Generated Markdown Report & Submission Pathway Output -->
-          <div class="surface-card report-output-card" id="report-output-card" aria-live="polite">
-            <div class="report-output-header">
-              <h3 class="card-heading">Formatted Discovery Report</h3>
-              <button type="button" id="copy-report-btn" class="btn btn-secondary btn-sm" disabled>
-                Copy Markdown Report
-              </button>
-            </div>
-
-            <p class="report-placeholder" id="report-placeholder">
-              Complete the form to generate a clean, HR-compliant Markdown Discovery Report ready
-              for 1-click copy or GitHub Issue submission.
-            </p>
-
-            <pre id="report-markdown" class="code-output" hidden></pre>
-
-            <div id="submission-pathway" class="submission-pathway" hidden>
-              <h4 class="pathway-heading">Submission Pathway</h4>
-              <p id="pathway-note" class="pathway-note"></p>
-              <div class="pathway-actions" id="pathway-actions"></div>
+            <div class="field-group">
+              <label class="field-label" for="share-handle">Your Name or Handle</label>
+              <input id="share-handle" class="studio-input" type="text" maxlength="50" placeholder="e.g., @volunteer42" autocomplete="off">
             </div>
           </div>
-        </div>
 
-        <!-- Live Session Community Discoveries Preview Tray -->
-        <div id="session-discoveries-wrap" class="session-discoveries" hidden>
-          <div class="subsection-header">
-            <h3 class="subsection-title">Your Session Community Discoveries</h3>
-            <p class="subsection-note">
-              Previewed locally in your browser session. Copy the Markdown above to submit permanently.
-            </p>
+          <div class="field-group">
+            <label class="field-label" for="share-action">What Your Kiiplo Accomplished</label>
+            <textarea id="share-action" class="studio-input studio-textarea" rows="4" maxlength="420" placeholder="Describe the exact scenario, move, or breakthrough..."></textarea>
           </div>
-          <div id="session-discoveries-grid" class="card-grid gallery-grid"></div>
+
+          <p id="golden-rule-warning" class="rule-alert" role="alert" hidden></p>
+
+          <div class="btn-row">
+            <button id="share-reset-btn" class="chunky-btn chunky-btn-ghost" type="button">Reset Draft</button>
+          </div>
+        </form>
+
+        <div class="studio-card preview-card">
+          <div class="card-head">
+            <h2 class="card-title">Live Markdown Card</h2>
+            <span class="mini-tag tag-yellow">READY TO PASTE</span>
+          </div>
+          <p class="card-intro">Copy this formatted report and drop it straight into a GitHub Issue or PR.</p>
+          <pre id="share-markdown-preview" class="markdown-box"></pre>
+          <div class="btn-row">
+            <button id="share-copy-btn" class="chunky-btn chunky-btn-yellow" type="button">Copy Markdown Card</button>
+            <a class="chunky-btn chunky-btn-mint" href="https://github.com/teamkiiplo/teamkiiplo.github.io/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issues ↗</a>
+          </div>
+          <p id="share-status" class="form-status" aria-live="polite"></p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: Volunteer Services & HR Division Hub -->
-    <section class="content-section" id="hr-division" aria-labelledby="hr-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Governance &amp; Onboarding</p>
-          <h2 id="hr-heading" class="section-title">Volunteer Services &amp; HR Division</h2>
-          <p class="section-intro">
-            Every Team Kiiplo volunteer policy, handbook, code of conduct, and intake template&mdash;maintained
-            with deadpan corporate clarity and genuine community warmth.
-          </p>
+    <!-- TAB 3: HR DESK -->
+    <section id="panel-hr" class="studio-panel" role="tabpanel" aria-labelledby="tab-hr" data-tab-panel="hr" hidden>
+      <div class="two-col-studio hr-layout">
+        <div class="studio-card">
+          <div class="card-head">
+            <h2 class="card-title">Official HR Quick Answers</h2>
+            <span class="mini-tag tag-coral">DEADPAN DESK</span>
+          </div>
+          <p class="card-intro">Click any question for the official Volunteer Services ruling.</p>
+          <div id="hr-qa-list" class="qa-list"></div>
         </div>
 
-        <div id="hr-grid" class="card-grid hr-grid">
-          <!-- Populated dynamically by site/app.js -->
+        <div class="studio-card">
+          <div class="card-head">
+            <h2 class="card-title">HR Document Directory (10 Files)</h2>
+            <span class="mini-tag tag-mint">GITHUB LIVE</span>
+          </div>
+          <p class="card-intro">Every charter, handbook, policy, and fillable template in one compact grid.</p>
+          <div id="hr-doc-pills" class="hr-doc-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: Contact Pathway, Zero-PII Intake & Social Channels Hub -->
-    <section class="content-section section-alt" id="contact-hub" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Zero-PII-At-Rest Architecture &amp; Verified Channels</p>
-          <h2 id="contact-heading" class="section-title">Contact Pathway &amp; Social Channels Hub</h2>
-          <p class="section-intro">
-            Team Kiiplo enforces strict privacy and contact hygiene: verified channels from CEO
-            Prof. Eaplo are clearly badged, and pending Volunteer Services slots remain transparently
-            marked <strong>TBD</strong> until confirmed.
-          </p>
-        </div>
+    <!-- TAB 4: JOIN & LINKS -->
+    <section id="panel-join" class="studio-panel" role="tabpanel" aria-labelledby="tab-join" data-tab-panel="join" hidden>
+      <div class="two-col-studio">
+        <form id="contact-intake-form" class="studio-card" novalidate>
+          <div class="card-head">
+            <h2 class="card-title">Volunteer Contact Intake</h2>
+            <span class="mini-tag tag-mint">ZERO PII AT REST</span>
+          </div>
+          <p class="card-intro">Held strictly in browser RAM only. Never saved to localStorage, sessionStorage, or cookies. Endpoint status: <strong>TBD</strong>.</p>
 
-        <!-- Zero-PII-On-Site Volunteer Contact Intake Form -->
-        <div class="hub-block">
-          <h3 class="subsection-title">Leave Your Email &amp; Phone (Zero-PII-On-Site Intake)</h3>
-
-          <div class="security-guarantee-banner" role="note" aria-label="Zero-PII security guarantee">
-            <span class="pill pill-reference">Zero-PII-At-Rest Guarantee</span>
-            <p class="security-guarantee-text">
-              <strong>Your email and phone number NEVER live on this website, GitHub, cookies, or localStorage.</strong>
-              When the private TLS 1.3 intake endpoint is configured, submissions transmit directly off-site.
-              While the endpoint is <code>TBD</code>, this form creates a memory-only private message draft
-              with an instant <strong>Clear Now</strong> memory-wipe button.
-            </p>
+          <!-- Hidden honeypot field to catch automated spam bots silently -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="company-website">Company Website</label>
+            <input id="company-website" name="company_website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
-          <div class="composer-layout intake-layout">
-            <form id="contact-intake-form" class="surface-card intake-form" autocomplete="off" novalidate>
-              <!-- Visually hidden anti-spam honeypot field (never filled by human visitors) -->
-              <div class="hp-field" aria-hidden="true">
-                <label for="intake-website">Leave this field blank</label>
-                <input type="text" id="intake-website" name="website" tabindex="-1" autocomplete="off">
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="intake-name" class="form-label">
-                    Name or Handle <span class="required-mark" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="intake-name"
-                    name="name"
-                    class="text-input"
-                    placeholder="e.g., Alex Rivera or @handle"
-                    maxlength="80"
-                    required
-                  >
-                </div>
-
-                <div class="form-group">
-                  <label for="intake-interest" class="form-label">
-                    Volunteer Interest <span class="required-mark" aria-hidden="true">*</span>
-                  </label>
-                  <select id="intake-interest" name="interest" class="text-input select-input" required>
-                    <option value="Volunteer Onboarding">Volunteer Onboarding</option>
-                    <option value="HR & Community Welcoming">HR &amp; Community Welcoming</option>
-                    <option value="Kiiplo Field Archiving">Kiiplo Field Archiving</option>
-                    <option value="Partnerships & Community Events">Partnerships &amp; Community Events</option>
-                    <option value="General Inquiry">General Inquiry</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="intake-email" class="form-label">
-                    Email Address <span class="required-mark" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    id="intake-email"
-                    name="email"
-                    class="text-input"
-                    placeholder="Your preferred contact email"
-                    maxlength="120"
-                    required
-                  >
-                </div>
-
-                <div class="form-group">
-                  <label for="intake-phone" class="form-label">
-                    Phone Number <span class="optional-tag">(Optional)</span>
-                  </label>
-                  <input
-                    type="tel"
-                    id="intake-phone"
-                    name="phone"
-                    class="text-input"
-                    placeholder="Optional callback number"
-                    maxlength="30"
-                  >
-                </div>
-              </div>
-
-              <div id="intake-feedback" class="composer-feedback" role="status" aria-live="polite" hidden></div>
-
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary" id="intake-submit-btn">
-                  Prepare Private Intake
-                </button>
-                <button type="button" class="btn btn-outline" id="intake-clear-btn">
-                  Clear Now (Wipe Memory)
-                </button>
-              </div>
-            </form>
-
-            <!-- Memory-Only Intake Draft & Endpoint Status Panel -->
-            <div class="surface-card intake-output-card" aria-live="polite">
-              <div class="report-output-header">
-                <h4 class="card-heading">Private Intake Status</h4>
-                <span id="intake-endpoint-pill" class="pill pill-tbd">Endpoint: TBD</span>
-              </div>
-
-              <p id="intake-placeholder" class="report-placeholder">
-                Submit the form to route via the configured TLS 1.3 private intake endpoint, or
-                generate a memory-only private message draft when the endpoint is still TBD.
-              </p>
-
-              <pre id="intake-draft-output" class="code-output" hidden></pre>
-
-              <div id="intake-draft-actions" class="form-actions" hidden>
-                <button type="button" id="copy-intake-btn" class="btn btn-secondary btn-sm">
-                  Copy Private Draft
-                </button>
-                <button type="button" id="wipe-intake-btn" class="btn btn-outline btn-sm">
-                  Clear Now
-                </button>
-              </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="intake-name">Name or Handle</label>
+              <input id="intake-name" class="studio-input" type="text" maxlength="80" required placeholder="Your name" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="intake-interest">Interest</label>
+              <select id="intake-interest" class="studio-input">
+                <option value="Volunteer Services &amp; HR">Volunteer Services &amp; HR</option>
+                <option value="Field Capability Archivist">Field Capability Archivist</option>
+                <option value="Community Welcomer">Community Welcomer</option>
+                <option value="Press or Partnership">Press or Partnership</option>
+              </select>
             </div>
           </div>
-        </div>
 
-        <!-- Official Contact Slots -->
-        <div class="hub-block">
-          <h3 class="subsection-title">Official Volunteer Services Contact Slots</h3>
-          <div id="contacts-grid" class="card-grid contacts-grid">
-            <!-- Populated dynamically by site/app.js -->
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="intake-email">Email</label>
+              <input id="intake-email" class="studio-input" type="email" maxlength="120" required placeholder="Your preferred contact email" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="intake-phone">Phone (Optional)</label>
+              <input id="intake-phone" class="studio-input" type="tel" maxlength="40" placeholder="Optional" autocomplete="off">
+            </div>
           </div>
-        </div>
 
-        <!-- Social Media Channels -->
-        <div class="hub-block">
-          <h3 class="subsection-title">Social Media &amp; Community Channels</h3>
-          <div id="socials-grid" class="card-grid socials-grid">
-            <!-- Populated dynamically by site/app.js -->
+          <div class="field-group">
+            <label class="field-label" for="intake-note">Short Note (Optional)</label>
+            <textarea id="intake-note" class="studio-input studio-textarea" rows="3" maxlength="300" placeholder="Tell HR how you'd like to help..."></textarea>
           </div>
+
+          <div class="btn-row">
+            <button class="chunky-btn chunky-btn-yellow" type="submit">Validate &amp; Preview Intake</button>
+            <button id="intake-clear-btn" class="chunky-btn chunky-btn-coral" type="button">Clear Now (Wipe RAM)</button>
+          </div>
+          <p id="intake-status" class="form-status" aria-live="polite"></p>
+        </form>
+
+        <div class="studio-card">
+          <div class="card-head">
+            <h2 class="card-title">Official Channels</h2>
+            <span class="mini-tag tag-yellow">VERIFIED LINKS</span>
+          </div>
+          <p class="card-intro">Follow Prof. Eaplo and the global Kiiplo community across official channels.</p>
+
+          <div id="channels-live" class="channel-grid"></div>
+
+          <h3 class="sub-heading">Upcoming Channels</h3>
+          <div id="channels-tbd" class="channel-grid channel-grid-compact"></div>
+
+          <h3 class="sub-heading">HR Contact Slots</h3>
+          <div id="hr-contacts-tbd" class="tbd-slot-row"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Site Footer Landmark -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <p class="footer-title">Team Kiiplo — Volunteer Services &amp; HR Division</p>
-        <p class="footer-rule">
-          &ldquo;One tool, indefinite use!&rdquo; &bull; Honoring CEO Prof. Eaplo &amp; the Global Kiiplo Community.
-        </p>
-        <p class="footer-meta">
-          Creator origin: <span id="footer-origin">Prof. Eaplo / eaplo.engineering (East London, UK)</span> &bull;
-          Catalog updated: <span id="footer-updated">2026-12-07</span>
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <p class="hashtag-row" aria-label="Community hashtags">
-          <span class="hashtag-pill">#kiiplo</span>
-          <span class="hashtag-pill">#kiiplotool</span>
-          <span class="hashtag-pill">#kiiplohacker</span>
-        </p>
-        <a class="btn btn-ghost btn-sm" href="#top">Back to Top &uarr;</a>
-      </div>
-    </div>
+  <!-- Compact Footer -->
+  <footer class="studio-footer">
+    <span>Team Kiiplo Volunteer Studio · Honoring CEO Prof. Eaplo (London, UK)</span>
+    <span>Strict CSP · Zero PII at Rest · <button id="privacy-open-btn" class="chunky-btn chunky-btn-ghost footer-privacy-btn" type="button">Cookies &amp; Privacy</button> · <a href="https://github.com/teamkiiplo/teamkiiplo.github.io" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></span>
   </footer>
 
-  <!--
-    Native <dialog> Lightbox Modal (Modern Web Guidance compliant):
-    - Opened via modal.showModal() so browser provides native top-layer, inert background, and Esc
-    - Uses level-1 heading for modal title per WCAG/MWG dialog scope guidance
-    - Supports backdrop light-dismiss (closedby="any" + JS pointer fallback) and returnValue reset
-  -->
+  <!-- Native HTML <dialog> Cookies & Privacy Disclosure -->
+  <dialog id="privacy-modal" class="kiiplo-modal" aria-labelledby="privacy-modal-title" closedby="any">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <p class="modal-meta">TRANSPARENT PRIVACY · ZERO TRACKERS</p>
+          <h2 id="privacy-modal-title" class="modal-title">Cookies &amp; Privacy</h2>
+        </div>
+        <button id="privacy-close-btn" class="chunky-btn chunky-btn-ghost modal-close" type="button" aria-label="Close privacy dialog">✕ Close</button>
+      </div>
+
+      <div class="modal-copy">
+        <p class="modal-desc"><strong>Team Kiiplo: 0 cookies, 0 trackers.</strong> We set zero cookies, zero analytics, zero ad trackers, and zero third-party scripts.</p>
+        <p class="modal-desc"><strong>Local Storage (UI Only):</strong> Your browser optionally stores only <code>kiiplo-theme</code> (Dark or Warm Paper mode) and <code>kiiplo-tab</code> (your last open tab). No personal info is ever saved.</p>
+        <p class="modal-desc"><strong>GitHub Pages Host Logs:</strong> Because this free site is hosted on GitHub Pages (<code>github.io</code>), GitHub automatically logs standard technical request data (IP address, browser user-agent, timestamp) under GitHub's Privacy Statement, which we cannot disable.</p>
+        <p class="modal-desc"><strong>External Links:</strong> Clicking links to Instagram (<code>@kiiplo.eaplo</code>), TikTok (<code>@kiiplo.eaplo</code>), YouTube (<code>@kiiplobyeaplo</code>), Threads (<code>@kiiplo.eaplo</code>), or GitHub leaves our site; those platforms set their own cookies under their own policies.</p>
+
+        <div class="btn-row">
+          <button id="reset-prefs-btn" class="chunky-btn chunky-btn-coral" type="button">Reset Local Preferences</button>
+          <a class="chunky-btn chunky-btn-yellow" href="https://github.com/teamkiiplo/teamkiiplo.github.io/blob/main/docs/PRIVACY_AND_COOKIES.md" target="_blank" rel="noopener noreferrer">Read Full Policy ↗</a>
+        </div>
+        <p id="privacy-status" class="form-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native HTML <dialog> Gallery Inspector -->
   <dialog id="kiiplo-modal" class="kiiplo-modal" aria-labelledby="modal-title" closedby="any">
-    <div class="modal-surface">
-      <header class="modal-header">
-        <div class="modal-badges" id="modal-badges"></div>
-        <form method="dialog">
-          <button
-            type="submit"
-            value="close"
-            class="btn btn-ghost modal-close-btn"
-            aria-label="Close capability details"
-            autofocus
-          >
-            Close &times;
-          </button>
-        </form>
-      </header>
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <p id="modal-meta" class="modal-meta"></p>
+          <h2 id="modal-title" class="modal-title"></h2>
+        </div>
+        <button id="modal-close-btn" class="chunky-btn chunky-btn-ghost modal-close" type="button" aria-label="Close inspector">✕ Close</button>
+      </div>
 
       <div class="modal-body">
         <div class="modal-media">
-          <img id="modal-image" src="" alt="" class="modal-img">
+          <img id="modal-img" class="modal-img" src="./assets/kiiplo-06-your-discovery-here.svg" alt="">
         </div>
-
-        <div class="modal-details">
-          <h1 id="modal-title" class="modal-title">Capability Details</h1>
-          <p class="modal-verified" id="modal-verified"></p>
-
-          <div class="modal-section">
-            <h2 class="modal-subheading">What It Can Do</h2>
-            <p id="modal-what-it-does" class="modal-copy"></p>
-          </div>
-
+        <div class="modal-copy">
+          <p id="modal-desc" class="modal-desc"></p>
           <div class="modal-prompt-box">
-            <h2 class="modal-subheading">Community Challenge</h2>
-            <p id="modal-community-prompt" class="modal-copy"></p>
+            <span class="mini-tag tag-yellow">YOUR TURN</span>
+            <p id="modal-prompt" class="modal-prompt"></p>
           </div>
-
-          <div class="modal-footer-actions">
-            <a
-              id="modal-source-link"
-              class="btn btn-secondary"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              hidden
-            >
-              Watch Original Field Footage
-            </a>
-            <button type="button" id="modal-try-variation" class="btn btn-primary">
-              Log Your Own Variation
-            </button>
-            <form method="dialog">
-              <button type="submit" value="done" class="btn btn-outline">Done</button>
-            </form>
+          <div class="btn-row">
+            <a id="modal-short-link" class="chunky-btn chunky-btn-yellow" href="https://www.youtube.com/@kiiplobyeaplo" target="_blank" rel="noopener noreferrer" hidden>Watch Original Short ↗</a>
+            <button id="modal-share-btn" class="chunky-btn chunky-btn-mint" type="button">Share Your Own Use</button>
           </div>
         </div>
       </div>
     </div>
   </dialog>
-
-  <script src="./app.js" integrity="sha384-EaAgvfiVHDgaTU4RYolwND/FyAwzHCizS2hE83c4/8/ipopAJLT7Rq2u3OVQUzwR" defer></script>
 </body>
 </html>

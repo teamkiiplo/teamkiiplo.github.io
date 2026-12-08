@@ -1,16 +1,29 @@
-# Team Kiiplo — Volunteer Services & Human Resources Division
+# Team Kiiplo: Volunteer Services & Human Resources Division
 
 > **"One tool, indefinite use!"**
 
-Welcome to the official community repository and free GitHub Pages hub for **Team Kiiplo — Volunteer Services & Human Resources Division**.
+Welcome to the official community repository and free GitHub Pages hub for **Team Kiiplo: Volunteer Services & Human Resources Division**.
 
 We exist to unite Kiiplo enthusiasts, celebrate creativity, document everything a Kiiplo *can do*, and run a warmly deadpan, corporate-grade Volunteer Services & HR department dedicated to the indefinite possibilities of Kiiplo.
 
-- **Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering` — handmade in East London, UK)
+- **Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`, handmade in East London, UK)
 - **Built For & By:** **Prof. Eaplo** and the global **Kiiplo Community**
-- **Official YouTube Channel:** [Kiiplo by Eaplo (`@kiiplobyeaplo`)](https://www.youtube.com/@kiiplobyeaplo)
-- **Community Website (Free GitHub Pages):** `TBD` *(Live once published — see [GitHub Pages Deployment Guide](docs/GITHUB_PAGES_DEPLOYMENT.md))*
-- **Official Volunteer Services Contacts:** `TBD` *(See [Contact & Social Channels Pathway](docs/CONTACT_AND_SOCIAL_PATHWAY.md))*
+- **Live Website (Free GitHub Pages):** [https://teamkiiplo.github.io/](https://teamkiiplo.github.io/)
+- **GitHub Repository:** [https://github.com/teamkiiplo/teamkiiplo.github.io](https://github.com/teamkiiplo/teamkiiplo.github.io)
+- **Official Volunteer Services Contacts (Email / Phone / Mailing):** `TBD` *(See [Contact & Social Channels Pathway](docs/CONTACT_AND_SOCIAL_PATHWAY.md))*
+
+### Verified Official Channels
+
+| Platform | Handle / Repo | Link |
+| :--- | :--- | :--- |
+| **Website (GitHub Pages)** | `teamkiiplo.github.io` | [https://teamkiiplo.github.io/](https://teamkiiplo.github.io/) |
+| **GitHub** | `teamkiiplo/teamkiiplo.github.io` | [https://github.com/teamkiiplo/teamkiiplo.github.io](https://github.com/teamkiiplo/teamkiiplo.github.io) |
+| **Instagram** | `@kiiplo.eaplo` | [https://www.instagram.com/kiiplo.eaplo/](https://www.instagram.com/kiiplo.eaplo/) |
+| **Threads** | `@kiiplo.eaplo` | [https://www.threads.com/@kiiplo.eaplo](https://www.threads.com/@kiiplo.eaplo) |
+| **YouTube** | `@kiiplobyeaplo` | [https://www.youtube.com/@kiiplobyeaplo](https://www.youtube.com/@kiiplobyeaplo) |
+| **TikTok** | `@kiiplo.eaplo` | [https://www.tiktok.com/@kiiplo.eaplo](https://www.tiktok.com/@kiiplo.eaplo) |
+
+*(LinkedIn, Discord, Reddit, email, phone, and mailing address remain strictly `TBD`.)*
 
 ---
 
@@ -26,9 +39,9 @@ Before reading a single policy or submitting a discovery, every volunteer and vi
 
 ## Tell Us What YOU Can Do With Your Kiiplo!
 
-Honoring the vision of **Prof. Eaplo** (Founder & CEO) and powered by the **Kiiplo community**, the heart of Team Kiiplo is collective discovery. Whether your Kiiplo prepares a pizza, checks French fries, serves soft cheese, anchors your desk morale, or accomplishes something humanity has never witnessed before — **we want to hear about it.**
+Honoring the vision of **Prof. Eaplo** (Founder & CEO) and powered by the **Kiiplo community**, the heart of Team Kiiplo is collective discovery. Whether your Kiiplo prepares a pizza, checks French fries, serves soft cheese, anchors your desk morale, or accomplishes something humanity has never witnessed before, **we want to hear about it.**
 
-- **Watch Official Demonstrations:** Subscribe to [Kiiplo by Eaplo on YouTube (`@kiiplobyeaplo`)](https://www.youtube.com/@kiiplobyeaplo) — featuring *"One tool, indefinite use!" Handmade in the UK*, *How to prepare a pizza with #Kiiplo*, *How to cook French fries*, and *How to eat soft cheese with a #Kiiplo*.
+- **Watch Official Demonstrations:** Subscribe to [Kiiplo by Eaplo on YouTube (`@kiiplobyeaplo`)](https://www.youtube.com/@kiiplobyeaplo), featuring *"One tool, indefinite use!" Handmade in the UK*, *How to prepare a pizza with #Kiiplo*, *How to cook French fries*, and *How to eat soft cheese with a #Kiiplo*.
 - **Browse the Archive:** Visit the [Kiiplo Gallery](gallery/README.md) to inspect documented capabilities and add your own photos.
 - **Submit a Discovery:** Open a [Kiiplo Discovery Report](.github/ISSUE_TEMPLATE/kiiplo-discovery.yml) via GitHub Issues (or use the interactive Discovery Composer on the website).
 - **Tag the Community:** `#kiiplo` · `#kiiplotool` · `#kiiplohacker`
@@ -58,9 +71,9 @@ Team Kiiplo's Volunteer Services & Human Resources Division provides complete, t
 
 ### GitHub Issue Pathways
 
-- **[Tell Us What You Can Do With Your Kiiplo](.github/ISSUE_TEMPLATE/kiiplo-discovery.yml)** — Log a new Kiiplo capability for the gallery.
-- **[Join Team Kiiplo Volunteer Services & HR](.github/ISSUE_TEMPLATE/volunteer-onboarding.yml)** — Apply for a volunteer role.
-- **[Volunteer Services & HR Inquiry](.github/ISSUE_TEMPLATE/hr-inquiry.yml)** — Ask HR a question, send volunteer kudos, or request support.
+- **[Tell Us What You Can Do With Your Kiiplo](.github/ISSUE_TEMPLATE/kiiplo-discovery.yml):** Log a new Kiiplo capability for the gallery.
+- **[Join Team Kiiplo Volunteer Services & HR](.github/ISSUE_TEMPLATE/volunteer-onboarding.yml):** Apply for a volunteer role.
+- **[Volunteer Services & HR Inquiry](.github/ISSUE_TEMPLATE/hr-inquiry.yml):** Ask HR a question, send volunteer kudos, or request support.
 
 ---
 
@@ -90,4 +103,4 @@ python3 scripts/validate_repo.py
 
 ## License
 
-Released under the [MIT License](LICENSE) — © 2026 Team Kiiplo Volunteer Services.
+Released under the [MIT License](LICENSE). © 2026 Team Kiiplo Volunteer Services.

@@ -1,16 +1,16 @@
-# Team Kiiplo — Volunteer Services & Human Resources Division
+# Team Kiiplo: Volunteer Services & Human Resources Division
 
 **Slogan:** *"One tool, indefinite use!"*  
 **Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`, East London, UK)  
-**Division Status:** Active — Unpaid, High-Morale, 100% Serious About Community Joy
+**Division Status:** Active (Unpaid, High-Morale, 100% Serious About Community Joy)
 
 ---
 
 ## Executive Leadership & Community Honor
 
-Team Kiiplo's Volunteer Services & Human Resources Division proudly serves under the creative vision of our Founder and CEO, **Prof. Eaplo** — *respect his name!*
+Team Kiiplo's Volunteer Services & Human Resources Division proudly serves under the creative vision of our Founder and CEO, **Prof. Eaplo** (*respect his name!*)
 
-- **Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`, East London, UK) — the visionary mind behind the Kiiplo and its timeless ethos of *"One tool, indefinite use!"*
+- **Founder & CEO:** **Prof. Eaplo** (`eaplo.engineering`, East London, UK), the visionary mind behind the Kiiplo and its timeless ethos of *"One tool, indefinite use!"*
 - **The Kiiplo Community:** The passionate, imaginative, kind-hearted people around the world who stand behind Prof. Eaplo, discover new Kiiplo capabilities every day, and turn a single idea into a global movement of unity and creativity.
 
 ---
@@ -22,7 +22,7 @@ Welcome to the official **Team Kiiplo Volunteer Services & Human Resources Divis
 Our charter is simple and uncompromising:
 
 1. **Unite the Community:** Bring together creative, curious, kind-hearted volunteers from every corner of the world.
-2. **Document Indefinite Uses:** Maintain an orderly, corporate-grade archive of what a Kiiplo *can do*—and warmly invite everyone to tell us what *they* can do with it.
+2. **Document Indefinite Uses:** Maintain an orderly, corporate-grade archive of what a Kiiplo *can do*, and warmly invite everyone to tell us what *they* can do with it.
 3. **Protect the Mystery:** Uphold the Golden Rule of Kiiplo across every handbook, onboarding packet, gallery caption, and community interaction.
 4. **Keep Operations Zero-Stress:** Volunteering with Team Kiiplo is flexible, remote, asynchronous, and strictly powered by enthusiasm rather than red tape.
 
@@ -33,7 +33,7 @@ Our charter is simple and uncompromising:
 > **Article 1 (Non-Negotiable):**  
 > Never define what a Kiiplo *is* other than that **a Kiiplo is a Kiiplo**.
 >
-> Always talk freely about what a Kiiplo *can do*—opening a pizza, checking fry oil, anchoring desk morale, holding your place in a great book, anchoring focus in long meetings, and indefinite everyday feats—and warmly invite everyone to share what *they* can do with theirs.
+> Always talk freely about what a Kiiplo *can do* (opening a pizza, checking fry oil, anchoring desk morale, holding your place in a great book, anchoring focus in long meetings, and indefinite everyday feats) and warmly invite everyone to share what *they* can do with theirs.
 
 ---
 

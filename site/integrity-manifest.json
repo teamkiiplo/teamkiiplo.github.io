@@ -2,8 +2,8 @@
   "algorithm": "sha384",
   "files": {
     "app.js": {
-      "bytes": 68752,
-      "integrity": "sha384-EaAgvfiVHDgaTU4RYolwND/FyAwzHCizS2hE83c4/8/ipopAJLT7Rq2u3OVQUzwR"
+      "bytes": 54474,
+      "integrity": "sha384-ahXEM0z1yr2hTcbB6pDJo8xccUFhGNlG0x2iwB3oq2pV4+kLsLSa90ISQ00RIt6O"
     },
     "assets/kiiplo-01-pizza-protocol.svg": {
       "bytes": 5304,
@@ -54,12 +54,12 @@
       "integrity": "sha384-yK2tG7YEGEVL5EMtDMihBjGWjNKFauu61wBpJMsVDBVFn0bOb/v64hdxyP/RRPjm"
     },
     "data/kiiplo_catalog.json": {
-      "bytes": 17462,
-      "integrity": "sha384-ERhSP+hmRHV7mSRrOK/+9xape+4vuwG7A/N/E8vNaxnYO/Ya8BQz9S/u783peawC"
+      "bytes": 15195,
+      "integrity": "sha384-d1hWOexeCwGq+8Vw8PdI9QbgEvyVpb3TudL5dGFRRKZTsxkXVINZvmIUZJrFbo72"
     },
     "styles.css": {
-      "bytes": 44276,
-      "integrity": "sha384-fopDdD+oymUnj6sAqbaOvISUpv9wZmWPN3BYNgbkg500+rsTA97v3uzc8ED8Ddca"
+      "bytes": 44162,
+      "integrity": "sha384-/AvJdAmeJz7J4zR2gWsLvQXR2GiuVjuwTTZc3FBjpoC+GR8VpTyOeQ4P3p1UskQW"
     }
   },
   "schema": "team-kiiplo-sri-manifest/v1"

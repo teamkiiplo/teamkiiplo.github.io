@@ -2,12 +2,14 @@
 """
 PROGRAM / FILE: scripts/validate_repo.py
 PROGRAMMER:     Magi 2 (antigravity, archbox) — Team Kiiplo Volunteer Services & HR Division
-LAST MODIFIED:  2026-12-07
+LAST MODIFIED:  2026-12-08
 PURPOSE:        Deterministic repository verification gate for Team Kiiplo.
-                Validates required file structure, catalog JSON schema and cross-references,
-                gallery/site asset parity, strict TBD contact hygiene (zero hallucinated
-                emails or phone numbers), Golden Rule compliance, and Rule 16 code
-                documentation density (>= 25% comment/docstring ratio).
+                Validates required file structure, site/favicon.svg integrity,
+                catalog JSON schema and cross-references, gallery/site asset parity,
+                strict TBD contact hygiene (zero hallucinated emails or phone numbers),
+                Golden Rule compliance, and Rule 16 code documentation density
+                (>= 25% comment/docstring ratio across scripts/*.py, site/styles.css,
+                and src/*.ts or fallback site/app.js).
 
 INVARIANTS:
   - Runs offline using Python standard library only (zero third-party dependencies).
@@ -72,12 +74,31 @@ def check_required_files(repo_root: Path, errors: list[str]) -> None:
         repo_root: Root path of the `team-kiiplo` repository.
         errors: Mutable list to append diagnostic failure messages into.
     """
+    # Confirm every required baseline repository file is present and non-empty.
     for rel_path in REQUIRED_FILES:
         full_path = repo_root / rel_path
         if not full_path.is_file():
             errors.append(f"Missing required file: {rel_path}")
         elif full_path.stat().st_size == 0:
             errors.append(f"Required file is empty: {rel_path}")
+
+    # Verify site/favicon.svg when present in site/ or referenced by site/index.html.
+    favicon_path = repo_root / "site" / "favicon.svg"
+    index_path = repo_root / "site" / "index.html"
+    index_references_favicon = (
+        index_path.is_file()
+        and "favicon.svg" in index_path.read_text(encoding="utf-8", errors="replace")
+    )
+    if favicon_path.is_file():
+        svg_text = favicon_path.read_text(encoding="utf-8", errors="replace").strip()
+        if not svg_text:
+            errors.append("site/favicon.svg exists but is empty")
+        elif "<svg" not in svg_text.lower():
+            errors.append("site/favicon.svg does not contain a valid <svg> root element")
+        else:
+            print("[SITE] Verified site/favicon.svg")
+    elif index_references_favicon:
+        errors.append("site/index.html references favicon.svg, but site/favicon.svg is missing")
 
 
 def check_catalog_and_assets(repo_root: Path, errors: list[str]) -> None:
@@ -147,10 +168,13 @@ def check_contact_hygiene(repo_root: Path, errors: list[str]) -> None:
         repo_root: Root path of the `team-kiiplo` repository.
         errors: Mutable list to append diagnostic failure messages into.
     """
-    # Scan human-facing text, markdown, JSON, HTML, and JS files (excluding .git).
-    scan_suffixes = {".md", ".json", ".html", ".js", ".yml", ".yaml"}
+    # Scan human-facing text, markdown, JSON, HTML, JS, TS, and YAML files (skipping .git/node_modules).
+    scan_suffixes = {".md", ".json", ".html", ".js", ".ts", ".yml", ".yaml"}
     for path in sorted(repo_root.rglob("*")):
-        if ".git" in path.parts or not path.is_file():
+        if ".git" in path.parts or "node_modules" in path.parts or not path.is_file():
+            continue
+        # Skip npm lockfile metadata which may contain third-party package registry URLs/fields.
+        if path.name == "package-lock.json":
             continue
         if path.suffix.lower() not in scan_suffixes:
             continue
@@ -245,16 +269,26 @@ def compute_c_style_comment_ratio(source: str) -> float:
 def check_code_documentation_standard(repo_root: Path, errors: list[str]) -> None:
     """Verify Rule 16 mandatory file headers and >= 25% comment density on code files.
 
+    Checks all `scripts/*.py` files, `site/styles.css`, and `src/*.ts` files whenever
+    `src/` exists with TypeScript modules (falling back to `site/app.js` only when
+    `src/` is absent, because `tsc` output may strip or normalize comments).
+
     Args:
         repo_root: Root path of the `team-kiiplo` repository.
         errors: Mutable list to append diagnostic failure messages into.
     """
-    code_targets = [
-        repo_root / "scripts" / "sync_site_assets.py",
-        repo_root / "scripts" / "validate_repo.py",
-        repo_root / "site" / "styles.css",
-        repo_root / "site" / "app.js",
-    ]
+    # Collect all Python automation scripts and the main stylesheet for Rule 16 checks.
+    code_targets: list[Path] = sorted((repo_root / "scripts").glob("*.py"))
+    code_targets.append(repo_root / "site" / "styles.css")
+
+    # Prefer TypeScript source modules (src/*.ts) when present; fallback to site/app.js otherwise.
+    src_dir = repo_root / "src"
+    ts_targets = sorted(src_dir.rglob("*.ts")) if src_dir.is_dir() else []
+    if ts_targets:
+        code_targets.extend(ts_targets)
+    else:
+        code_targets.append(repo_root / "site" / "app.js")
+
     for path in code_targets:
         if not path.is_file():
             continue
@@ -280,6 +314,42 @@ def check_code_documentation_standard(repo_root: Path, errors: list[str]) -> Non
             errors.append(f"Comment density below 25% in {rel}: {pct:.1f}%")
 
 
+def check_zero_em_dashes(repo_root: Path, errors: list[str]) -> None:
+    """Enforce zero em-dashes or en-dashes across public site, HR, and community copy.
+
+    Args:
+        repo_root: Root path of the `team-kiiplo` repository.
+        errors: Mutable list to append diagnostic failure messages into.
+    """
+    # Check all public-facing site, TypeScript, catalog, HR, community, and README files.
+    target_globs = [
+        "README.md",
+        "data/kiiplo_catalog.json",
+        "docs/CONTACT_AND_SOCIAL_PATHWAY.md",
+        "hr/**/*.md",
+        "community/**/*.md",
+        "site/index.html",
+        "site/styles.css",
+        "src/**/*.ts",
+    ]
+    forbidden_tokens = ("\u2014", "\u2013", "&mdash;", "&#8212;", "&ndash;", "&#8211;")
+    checked_count = 0
+
+    for pattern in target_globs:
+        for path in sorted(repo_root.glob(pattern)):
+            if not path.is_file():
+                continue
+            checked_count += 1
+            rel = path.relative_to(repo_root)
+            text = path.read_text(encoding="utf-8", errors="replace")
+            for token in forbidden_tokens:
+                if token in text:
+                    errors.append(f"Disallowed em/en-dash ({token!r}) found in {rel}")
+                    break
+
+    print(f"[TONE] Verified zero em/en-dashes across {checked_count} public file(s)")
+
+
 def main() -> int:
     """Run all Team Kiiplo repository verification gates.
 
@@ -293,6 +363,7 @@ def main() -> int:
     check_catalog_and_assets(repo_root, errors)
     check_contact_hygiene(repo_root, errors)
     check_code_documentation_standard(repo_root, errors)
+    check_zero_em_dashes(repo_root, errors)
 
     if errors:
         print(f"\n[FAIL] Validation failed with {len(errors)} issue(s):", file=sys.stderr)
