@@ -8,7 +8,7 @@
   <meta name="description" content="Team Kiiplo Volunteer Services and HR for the Kiiplo community, honoring CEO Prof. Eaplo (London, UK). One tool, indefinite use.">
   <title>Team Kiiplo | One tool, indefinite use.</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css" integrity="sha384-G+nH2We3rqac08V8IP5wS9e0DgjtkHzwPnzmuPpZBDr73DK200ei0ErbKKg69gjv">
+  <link rel="stylesheet" href="./styles.css" integrity="sha384-JJ/wfFP5kWCAj8BIibUSOI1XsUmPNh6rHiDIN7/gHycuoimRmKiFkxrUI8YWvoAa">
   <script src="./security.js" defer></script>
   <script src="./app.js" integrity="sha384-nyjDck7pbz7Av6YgZ1oryp7PM2lqTUBLU4v3kG15IJwh48UwO/SjnlJN4xPBrZKM" defer></script>
 </head>
@@ -18,10 +18,7 @@
   <!-- Minimal, Spacious Top Navigation -->
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-left">
-        <a class="brand-name" href="#gallery" data-jump-tab="gallery">Team Kiiplo</a>
-        <button id="nav-back-btn" class="ghost-btn back-btn" type="button" aria-label="Go back to previous tab" hidden>← Back</button>
-      </div>
+      <a class="brand-name" href="#gallery" data-jump-tab="gallery">Team Kiiplo</a>
 
       <nav class="site-tabs" role="tablist" aria-label="Team Kiiplo Sections">
         <button id="tab-gallery" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-gallery" data-tab-target="gallery">Photos</button>
@@ -35,19 +32,58 @@
   </header>
 
   <main id="main-content" class="page-shell">
-    <!-- Calm, Friendly Hero -->
+    <!-- Warm Editorial Hero Band -->
     <section class="hero" aria-label="Welcome to Team Kiiplo">
       <h1 class="hero-title">One tool, indefinite use.</h1>
       <p class="hero-sub">Volunteer Services &amp; HR for the Kiiplo community, honoring CEO <strong>Prof. Eaplo</strong> (London, UK). We never say what a Kiiplo is, only what it can do.</p>
+      <p class="hero-note">Built by volunteers who believe quirky ideas spark unity, creativity, and kindness.</p>
       <div class="hero-surprise">
         <button id="random-use-btn" class="accent-btn" type="button">Surprise Me</button>
         <p id="ticker-readout" class="surprise-line" aria-live="polite"></p>
       </div>
     </section>
 
-    <!-- TAB 1: PHOTOS (6 Real Kiiplo Photos from Prof. Eaplo) -->
+    <button id="nav-back-btn" class="ghost-btn back-btn" type="button" aria-label="Go back to previous tab" hidden>← Back</button>
+
+    <!-- TAB 1: PHOTOS (6 Real Kiiplo Photos + Community Voices + Volunteer Values) -->
     <section id="panel-gallery" class="tab-panel is-visible" role="tabpanel" aria-labelledby="tab-gallery" data-tab-panel="gallery">
       <div id="gallery-grid" class="photo-grid" aria-live="polite"></div>
+
+      <section class="editorial-section" aria-labelledby="voices-heading">
+        <h2 id="voices-heading" class="section-heading">Community Voices</h2>
+        <div class="voices-grid">
+          <figure class="voice-card">
+            <blockquote class="voice-quote">"A few days ago it could only do 400 things. Now you claim 500? What did I miss?"</blockquote>
+            <figcaption class="voice-cite">Community comment on @kiiplo.eaplo</figcaption>
+          </figure>
+          <figure class="voice-card">
+            <blockquote class="voice-quote">"Can a toothpick keep my dirty spoon off the counter? And then I understood."</blockquote>
+            <figcaption class="voice-cite">Community comment on @kiiplo.eaplo</figcaption>
+          </figure>
+          <figure class="voice-card">
+            <blockquote class="voice-quote">"Its only limitation is your imagination. You can't just own it, you have to deserve it."</blockquote>
+            <figcaption class="voice-cite">Prof. Eaplo, London, UK</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="editorial-section" aria-labelledby="values-heading">
+        <h2 id="values-heading" class="section-heading">Why Team Kiiplo Volunteers</h2>
+        <div class="values-grid">
+          <div class="value-item">
+            <h3 class="value-title">Unity</h3>
+            <p class="value-note">Bringing people together through joyful curiosity.</p>
+          </div>
+          <div class="value-item">
+            <h3 class="value-title">Creativity</h3>
+            <p class="value-note">Celebrating every unexpected new use.</p>
+          </div>
+          <div class="value-item">
+            <h3 class="value-title">Kindness</h3>
+            <p class="value-note">Welcoming volunteer services with zero gatekeeping.</p>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- TAB 2: SHARE A USE (Single Cozy Centered Form) -->

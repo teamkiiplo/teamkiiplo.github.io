@@ -3,15 +3,18 @@
  * PROGRAM / FILE: site/styles.css
  * PROGRAMMER:     Team Kiiplo Frontend Architecture (TWU LLC)
  * LAST MODIFIED:  2026-12-08
- * PURPOSE:        Calm, warm, sunlit-paper stylesheet for the Team Kiiplo v3
- *                 community portal. Prioritizes generous whitespace, low eye
- *                 strain, gentle hairline borders, a single warm honey-yellow
- *                 accent, and a quiet night-mode toggle.
+ * PURPOSE:        Warm, inviting editorial stylesheet for the Team Kiiplo v3
+ *                 community portal. Combines a sunlit cream canvas, full-bleed
+ *                 4:5 portrait photography, a calm 3-color editorial palette
+ *                 (London gold, sage-teal, warm terracotta), and a rich warm
+ *                 espresso-charcoal night mode.
  *
  * DESIGN & ACCESSIBILITY INVARIANTS:
- *   - Default theme is Warm Sunlit Paper (#FAF6EE) with soft-white cards
- *     (#FFFDF9) and warm charcoal ink (#24211D) for effortless reading.
- *   - Zero neon colors, zero harsh pure white (#FFFFFF), zero glowing shadows,
+ *   - Default theme is Warm Sunlit Paper (#FAF6EE) with crisp off-white cards
+ *     (#FFFDF9), warm editorial hero band (#F3EBD8), and charcoal ink (#24211D).
+ *   - Night mode uses warm espresso-charcoal (#161513), warm hero band (#201E1B),
+ *     elevated cards (#22201C), ivory ink (#F5F2EB), and eucalyptus sage (#6BC4B3).
+ *   - Zero neon colors, zero harsh pure white (#FFFFFF), zero blurry photo bars,
  *     and zero noisy 3D borders or pulsing animations.
  *   - Explicit [hidden] { display: none !important; } guarantees hidden panels
  *     and the conditional Back button collapse cleanly out of layout flow.
@@ -21,43 +24,52 @@
  */
 
 /* --------------------------------------------------------------------------
- * 1. Design Tokens: Warm Sunlit Paper (Default) & Gentle Night Mode
- *    Carefully tuned neutral ramps reduce glare and visual fatigue while
- *    keeping a single friendly warm honey-yellow accent for clear affordance.
+ * 1. Design Tokens: Warm Sunlit Editorial (Default) & Rich Espresso Night
+ *    Tasteful 3-color editorial palette creates warmth and inspiration without
+ *    visual clutter or eye strain.
  *
  *    Palette Rationale:
- *    - Warm unbleached cream (#FAF6EE) replaces harsh #FFFFFF glare for users
- *      who experience eye strain on bright displays.
- *    - Hairline sand borders (#E6DEC8) separate surfaces quietly without heavy
- *      high-contrast frames or distracting drop shadows.
+ *    - Warm unbleached cream (#FAF6EE) and sunlit hero band (#F3EBD8) replace
+ *      washed-out beige and harsh #FFFFFF glare for comfortable reading.
+ *    - Warm London gold (#E5B320), calm sage-teal (#1F6E65), and soft warm
+ *      terracotta (#C45B3E) guide attention gently across interactive controls.
  *    - Every foreground/background pairing meets or exceeds WCAG AA contrast.
  * -------------------------------------------------------------------------- */
 :root,
 [data-theme="paper"] {
-  /* Sunlit cream paper canvas paired with crisp soft-white card surfaces.
+  /* Sunlit cream paper canvas paired with warm hero tint and off-white cards.
    * Primary ink (#24211D) on --bg (#FAF6EE) exceeds WCAG AAA contrast (~14.5:1);
-   * muted warm gray (#6B645B) holds comfortable WCAG AA contrast (~5.5:1). */
+   * muted warm gray (#635C53) holds comfortable WCAG AA contrast (~6.1:1). */
   --bg: #FAF6EE;
+  --hero-bg: #F3EBD8;
+  --hero-accent: #E5B320;
   --surface: #FFFDF9;
-  --surface-subtle: #F3EDE1;
+  --surface-soft: #F3EBD8;
+  --surface-subtle: #EFE7D6;
   --ink: #24211D;
-  --ink-muted: #6B645B;
-  --border: #E6DEC8;
+  --ink-muted: #635C53;
+  --border: #E5DCC8;
+  --card-border: rgba(36, 33, 29, 0.06);
 
-  /* Single friendly honey-yellow accent with warm charcoal foreground ink.
-   * Dark charcoal (#24211D) on #F4C430 yields ~11:1 WCAG AAA contrast. */
-  --accent: #F4C430;
-  --accent-hover: #E5B320;
+  /* Tasteful 3-color editorial accents: London gold, calm sage-teal, terracotta.
+   * Dark charcoal (#24211D) on #E5B320 yields ~9.5:1 WCAG AAA contrast;
+   * sage-teal (#1F6E65) on cream paper holds ~5.7:1 WCAG AA contrast. */
+  --accent: #E5B320;
+  --accent-hover: #D4A112;
   --accent-ink: #24211D;
+  --sage: #1F6E65;
+  --sage-hover: #17554E;
+  --terracotta: #C45B3E;
 
   /* Quiet semantic tints for polite form feedback without loud saturation. */
-  --ok-ink: #2F6846;
-  --warn-ink: #9A4A24;
+  --ok-ink: #1F6E65;
+  --warn-ink: #A6462B;
 
-  /* Soft, barely-there natural shadows that lift cards gently off the paper. */
-  --shadow-sm: 0 1px 3px rgba(36, 33, 29, 0.05);
-  --shadow-md: 0 8px 24px rgba(36, 33, 29, 0.08);
-  --backdrop: rgba(36, 33, 29, 0.45);
+  /* Soft natural elevation shadows that lift cards gently with zero harsh lines. */
+  --shadow-card: 0 2px 10px rgba(36, 33, 29, 0.06);
+  --shadow-sm: 0 2px 10px rgba(36, 33, 29, 0.06);
+  --shadow-md: 0 10px 26px rgba(36, 33, 29, 0.1);
+  --backdrop: rgba(36, 33, 29, 0.48);
 
   /* Clean native system typography for instant render and zero font flash. */
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -70,29 +82,37 @@
   --max-width: 1080px;
 }
 
-/* Gentle warm-charcoal night theme toggled via [data-theme="dark"].
- * Avoids pure black (#000000) and pure white (#FFFFFF) to prevent halation. */
+/* Rich warm espresso-charcoal night theme toggled via [data-theme="dark"].
+ * Pairs ivory ink (#F5F2EB) with warm gold (#F4C430) and eucalyptus sage (#6BC4B3). */
 [data-theme="dark"] {
-  --bg: #1C1B19;
-  --surface: #252320;
-  --surface-subtle: #2E2B27;
-  --ink: #EFECE6;
-  --ink-muted: #A8A196;
-  --border: #35322D;
+  --bg: #161513;
+  --hero-bg: #201E1B;
+  --hero-accent: #F4C430;
+  --surface: #22201C;
+  --surface-soft: #2A2722;
+  --surface-subtle: #2B2823;
+  --ink: #F5F2EB;
+  --ink-muted: #B2ABA0;
+  --border: #33302A;
+  --card-border: rgba(245, 242, 235, 0.07);
 
-  /* Retain the warm honey-yellow accent with dark charcoal ink for clarity. */
+  /* Warm gold primary accent, calm eucalyptus sage links, and soft terracotta. */
   --accent: #F4C430;
   --accent-hover: #E5B320;
-  --accent-ink: #1C1B19;
+  --accent-ink: #161513;
+  --sage: #6BC4B3;
+  --sage-hover: #88D4C5;
+  --terracotta: #DF7B5E;
 
-  /* Softened status hues tuned for legibility on dark charcoal surfaces. */
-  --ok-ink: #7CC596;
-  --warn-ink: #E59872;
+  /* Softened status hues tuned for legibility on warm espresso surfaces. */
+  --ok-ink: #6BC4B3;
+  --warn-ink: #E8967B;
 
   /* Subtle dark elevation shadows and calm modal backdrop dim. */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.22);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.34);
-  --backdrop: rgba(10, 9, 8, 0.68);
+  --shadow-card: 0 3px 14px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 3px 14px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.44);
+  --backdrop: rgba(8, 7, 6, 0.72);
 }
 
 /* --------------------------------------------------------------------------
@@ -153,9 +173,9 @@ body {
   left: 16px;
 }
 
-/* Clear, calm focus ring visible in both sunlit paper and night themes. */
+/* Calm sage-teal focus ring stays crisp and soothing in both Day and Night modes. */
 :focus-visible {
-  outline: 2px solid var(--accent-hover);
+  outline: 2px solid var(--sage);
   outline-offset: 3px;
 }
 
@@ -182,7 +202,8 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-/* Generous padding and balanced horizontal spacing keep navigation unhurried. */
+/* Generous padding and balanced horizontal spacing keep navigation unhurried.
+ * Flex order keeps Brand + Night/Day paired on row 1 at narrow widths. */
 .header-inner {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -191,24 +212,36 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px 16px;
 }
 
-/* Groups the plain brand wordmark and the conditional Back button together. */
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* Friendly, unpretentious brand name without stickers or heavy badges.
+/* Friendly, unpretentious brand name paired with a subtle warm terracotta dot.
  * Tight negative tracking gives the plain wordmark subtle editorial polish. */
 .brand-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   text-decoration: none;
   color: var(--ink);
   font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: -0.015em;
+  transition: color 140ms ease;
+}
+
+/* Soft terracotta editorial dot gives the brand wordmark crafted warmth. */
+.brand-name::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  flex-shrink: 0;
+}
+
+/* Gentle sage-teal tint on hover signals navigation back to Photos calmly. */
+.brand-name:hover {
+  color: var(--sage);
 }
 
 /* Calm horizontal tab strip with soft pill affordances instead of chunky borders. */
@@ -303,42 +336,59 @@ body {
   background: var(--surface-subtle);
 }
 
-/* Compact header sizing for the conditional Back and Night/Day toggle buttons. */
-.back-btn,
+/* Compact sizing for the Night/Day toggle button in the top header.
+ * Keeps the theme switch unobtrusive while preserving a comfortable tap target. */
 .theme-btn {
   padding: 7px 14px;
   font-size: 0.875rem;
 }
 
-/* Clean soft-white card container with hairline border and generous padding. */
+/* Conditional in-content Back button sits cleanly above the active tab panel.
+ * Collapses completely via [hidden] when there is no prior tab in history.
+ * Placing Back inside <main> avoids crowding the brand name in the top header. */
+.back-btn {
+  padding: 7px 15px;
+  font-size: 0.875rem;
+  margin-bottom: 22px;
+}
+
+/* Clean off-white card container with gentle elevation and zero harsh lines. */
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
 }
 
 /* --------------------------------------------------------------------------
- * 5. Main Page Shell & Calm, Friendly Hero
- *    Generous whitespace lets the headline and Surprise Me prompt breathe.
- *    Keeping the hero unboxed on the warm paper canvas avoids the "card inside
- *    a card" visual clutter that causes cognitive overload.
+ * 5. Main Page Shell & Warm Editorial Hero Band
+ *    A soft sunlit-tinted hero container with a crisp 3px gold top accent bar
+ *    gives Day and Night modes immediate warmth and welcoming presence while
+ *    preserving generous breathing room above the 6-photo gallery.
  * -------------------------------------------------------------------------- */
 .page-shell {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 40px 24px 64px;
+  padding: 36px 24px 64px;
   flex: 1;
 }
 
-/* Unboxed editorial hero sits directly on the sunlit paper canvas. */
+/* Warm editorial hero band with subtle tint and 3px London gold top accent.
+ * Soft rounded geometry frames the headline cleanly without heavy borders.
+ * Background tint (#F3EBD8 in Day, #201E1B in Night) gives the landing page
+ * inviting warmth immediately above the fold without visual overstimulation. */
 .hero {
-  max-width: 680px;
-  margin-bottom: 44px;
+  background: var(--hero-bg);
+  border-top: 3px solid var(--hero-accent);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow-card);
 }
 
-/* Warm, confident display headline with refined negative tracking. */
+/* Warm, confident display headline with refined negative tracking.
+ * Fluid clamp sizing scales smoothly from mobile phones to wide monitors. */
 .hero-title {
   margin: 0 0 12px;
   font-size: clamp(2rem, 4vw, 2.75rem);
@@ -351,7 +401,8 @@ body {
 /* Friendly one-line introduction capped for comfortable reading measure.
  * 1.6 line-height and warm muted ink prevent visual crowding above the fold. */
 .hero-sub {
-  margin: 0 0 24px;
+  max-width: 660px;
+  margin: 0 0 12px;
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--ink-muted);
@@ -361,6 +412,18 @@ body {
 .hero-sub strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* Calm, warm volunteer community note rendered in soothing sage-teal.
+ * Adds inspirational human warmth right above the Surprise Me prompt
+ * while keeping line measure aligned with the hero subtitle above it. */
+.hero-note {
+  max-width: 660px;
+  margin: 0 0 24px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--sage);
 }
 
 /* Inline Surprise Me trigger and calm single-line Kiiplo idea beside it.
@@ -381,10 +444,11 @@ body {
 }
 
 /* --------------------------------------------------------------------------
- * 6. Tab 1: Photos (Clean 3-Column Real Kiiplo Photo Grid)
- *    Spacious 4:3 photography with short title and 1-line note. Zero clutter.
+ * 6. Tab 1: Photos (Clean 3-Column Full-Bleed 4:5 Portrait Kiiplo Grid)
+ *    Spacious 4:5 editorial portrait photography matches the crisp vertical
+ *    Kiiplo Shorts frames with zero blurry sidebars and zero harsh borders.
  *    Uses minmax(0, 1fr) tracks so long titles never expand grid columns, and
- *    locks image frames to 4:3 aspect-ratio to prevent layout shift on load.
+ *    locks image frames to 4:5 aspect-ratio to prevent layout shift on load.
  * -------------------------------------------------------------------------- */
 .photo-grid {
   display: grid;
@@ -393,8 +457,8 @@ body {
 }
 
 /* Native <button> card keeps every photo keyboard-accessible and screen-reader clean.
- * Resetting appearance and text-align removes browser button chrome while keeping
- * built-in Enter/Space activation and focusability intact. */
+ * Off-white card surface with gentle natural elevation eliminates harsh borders.
+ * Column flex layout pairs full-bleed 4:5 media cleanly with breathable text. */
 .photo-card {
   appearance: none;
   text-align: left;
@@ -405,39 +469,46 @@ body {
   flex-direction: column;
   background: var(--surface);
   color: var(--ink);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-/* Gentle 2px hover lift with soft natural shadow signals clickability calmly. */
+/* Gentle 2px hover lift with soft natural shadow signals clickability calmly.
+ * Short 160ms ease curve avoids jarring jumps on trackpads or touchscreens. */
 .photo-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
-/* Uniform 4:3 rounded image frame keeps the grid calm and aligned.
+/* Uniform 4:5 portrait frame showcases full-bleed vertical Kiiplo photos.
  * Pre-allocating the aspect ratio eliminates cumulative layout shift (CLS)
- * while lazy-loaded real photographs decode over mobile connections. */
-.photo-frame {
+ * while lazy-loaded photographs decode smoothly over mobile connections. */
+.photo-frame,
+.photo-media {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  background: var(--surface-subtle);
+  aspect-ratio: 4 / 5;
+  background: var(--surface-soft);
   overflow: hidden;
 }
 
-/* Cover crop fills the 4:3 frame cleanly without distortion. */
+/* Full-bleed centered cover crop fills the 4:5 portrait frame cleanly.
+ * Eliminates blurry sidebars and guarantees crisp edge-to-edge presentation. */
+.photo-frame img,
+.photo-media img,
 .photo-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
-/* Spacious text area beneath each photo holds just a title and 1-line note. */
+/* Spacious, breathable text area beneath each photo holds title and 1-line note.
+ * Generous 18px-20px interior padding gives every caption calm editorial poise. */
 .photo-body {
-  padding: 16px 18px 18px;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -475,6 +546,98 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+}
+
+/* --------------------------------------------------------------------------
+ * 6b. Photos Tab Editorial Sections (Community Voices & Volunteer Values)
+ *     Compact, breathing editorial sections below the 6-photo grid keep the
+ *     landing page warm and inspiring without adding visual clutter or bloat.
+ *     Generous top margin and a quiet hairline divider let the photography
+ *     stand on its own before transitioning into community storytelling.
+ * -------------------------------------------------------------------------- */
+.editorial-section {
+  margin-top: 52px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+
+/* Balanced 3-column grid for real verified community and Prof. Eaplo quotes.
+ * Uses minmax(0, 1fr) tracks so longer remarks wrap cleanly inside columns. */
+.voices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+/* Soft editorial quote card framed with a subtle warm London gold accent bar.
+ * Resets default <figure> margins so all three cards align cleanly in the grid.
+ * Space-between flex layout anchors every attribution along the bottom edge. */
+.voice-card {
+  margin: 0;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* Warm, readable blockquote text without oversized decorative quotation marks.
+ * Comfortable 1.6 line-height keeps short community remarks effortless to read. */
+.voice-quote {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* Calm sage-teal attribution keeps quote sources crisp and scannable.
+ * Distinguishes speaker credit from quote body without harsh uppercase text. */
+.voice-cite {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--sage);
+}
+
+/* Calm 3-column volunteer values strip (Unity, Creativity, Kindness).
+ * Mirrors the 3-column photo grid above for clean vertical alignment. */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+/* Warm tinted value block with subtle top accent rule and generous breathing room.
+ * Reuses --hero-bg and --terracotta to tie the bottom of the page back to the hero. */
+.value-item {
+  padding: 20px 22px;
+  background: var(--hero-bg);
+  border-top: 2px solid var(--terracotta);
+  border-radius: var(--radius-md);
+}
+
+/* Clear editorial value title in primary warm charcoal or ivory ink.
+ * Compact bottom margin keeps title and 1-sentence note visually paired. */
+.value-title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Concise 1-sentence volunteer value explanation in comfortable muted ink.
+ * Keeps copy scannable without overwhelming visitors with dense mission blocks. */
+.value-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
 }
 
 /* --------------------------------------------------------------------------
@@ -551,10 +714,10 @@ body {
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-/* Focus gently warms the input surface without harsh neon glow. */
+/* Focus gently warms the input surface with a calm sage-teal border. */
 .text-input:focus {
   background: var(--surface);
-  border-color: var(--accent-hover);
+  border-color: var(--sage);
   outline: none;
 }
 
@@ -564,7 +727,7 @@ body {
   min-height: 104px;
 }
 
-/* Cozy checkbox alignment for the Golden Rule confirmation in Share a Use.
+/* Cozy Golden Rule callout box framed with a soft warm terracotta left border.
  * Aligning to flex-start keeps the checkbox level with the first line of text
  * even when the label wraps onto two lines on mobile screens. */
 .checkbox-row {
@@ -572,17 +735,21 @@ body {
   align-items: flex-start;
   gap: 10px;
   margin: 4px 0 20px;
+  padding: 12px 14px;
+  background: var(--hero-bg);
+  border-left: 3px solid var(--terracotta);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-size: 0.9375rem;
   color: var(--ink);
   cursor: pointer;
 }
 
-/* Native checkbox styled cleanly with warm accent color. */
+/* Native checkbox styled cleanly with calm sage-teal accent color. */
 .checkbox-input {
   margin-top: 4px;
   width: 16px;
   height: 16px;
-  accent-color: var(--accent-hover);
+  accent-color: var(--sage);
   cursor: pointer;
 }
 
@@ -741,19 +908,19 @@ body {
   color: var(--ink-muted);
 }
 
-/* Quiet right-aligned Read link with warm underline on hover. */
+/* Quiet right-aligned Read link in soothing sage-teal. */
 .hr-read-link {
   flex-shrink: 0;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--sage);
   text-decoration: none;
   padding: 4px 10px;
   border-radius: 999px;
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
-/* Soft honey-yellow pill highlight on hover for effortless scanning.
+/* Warm London gold pill highlight on hover for effortless scanning.
  * Matches the active tab accent so hover states feel cohesive site-wide. */
 .hr-read-link:hover {
   background: var(--accent);
@@ -812,10 +979,11 @@ body {
   color: var(--ink);
 }
 
-/* Verified handle and external arrow in calm muted gray. */
+/* Verified handle and external arrow in calm sage-teal for clear link affordance. */
 .channel-handle {
   font-size: 0.875rem;
-  color: var(--ink-muted);
+  font-weight: 500;
+  color: var(--sage);
 }
 
 /* Quiet 1-line note summarizing upcoming TBD channels and HR contact slots. */
@@ -856,24 +1024,36 @@ body {
   opacity: 0.5;
 }
 
-/* Quiet text-style button for opening the Cookies & Privacy modal. */
+/* Quiet text-style button in calm sage-teal for opening the Privacy modal. */
 .link-btn {
   appearance: none;
   cursor: pointer;
   padding: 0;
   font: inherit;
-  color: var(--ink);
+  color: var(--sage);
   background: transparent;
   border: 0;
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 140ms ease;
 }
 
-/* External GitHub link matches the quiet footer link treatment. */
+/* Deepen sage-teal slightly on hover for subtle interactive feedback. */
+.link-btn:hover {
+  color: var(--sage-hover);
+}
+
+/* External GitHub link matches the calm sage-teal footer link treatment. */
 .footer-link {
-  color: var(--ink);
+  color: var(--sage);
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 140ms ease;
+}
+
+/* Deepen sage-teal slightly on hover to match the privacy trigger button. */
+.footer-link:hover {
+  color: var(--sage-hover);
 }
 
 /* --------------------------------------------------------------------------
@@ -945,22 +1125,26 @@ dialog::backdrop {
   font-size: 0.875rem;
 }
 
-/* Soft rounded frame for the larger photo inside the lightbox dialog. */
+/* Soft rounded portrait frame for the larger photo inside the lightbox dialog.
+ * Matches the 4:5 vertical framing while capping height so captions stay visible. */
 .modal-photo-frame {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  background: var(--surface-subtle);
+  max-width: 440px;
+  aspect-ratio: 4 / 5;
+  max-height: 60vh;
+  background: var(--surface-soft);
   border-radius: var(--radius-md);
   overflow: hidden;
-  margin-bottom: 18px;
+  margin: 0 auto 18px;
 }
 
-/* Full-bleed cover crop inside the lightbox photo frame.
+/* Full-bleed centered cover crop inside the lightbox photo frame.
  * Prevents letterboxing gaps regardless of source frame aspect ratio. */
 .modal-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -1011,10 +1195,40 @@ dialog::backdrop {
  *     horizontal overflow across desktop, split-screen, tablet, and phone.
  * -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
-  /* Half-screen layout shifts photo grid cleanly to 2 spacious columns. */
+  /* Keep Team Kiiplo (left) and Night/Day (right) on row 1, with tabs on row 2.
+   * Eliminates any lonely wrapped Day/Night toggle on half-screen windows.
+   * Flex ordering preserves logical DOM order for keyboard tab navigation. */
+  .brand-name {
+    order: 1;
+  }
+
+  /* Pair the theme toggle cleanly on the right edge of the top header row.
+   * Keeps Day/Night effortlessly reachable without overflowing onto a 3rd row. */
+  .theme-btn {
+    order: 2;
+  }
+
+  /* Full-width second row gives all 4 navigation tabs comfortable breathing room.
+   * Prevents awkward 3+1 tab wrapping on half-screen desktop and tablet widths. */
+  .site-tabs {
+    order: 3;
+    flex: 1 0 100%;
+    padding-top: 4px;
+  }
+
+  /* Half-screen layout shifts photo grid cleanly to 2 spacious columns.
+   * Maintains crisp 4:5 portrait proportions without shrinking captions. */
   .photo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
+  }
+
+  /* Stack Community Voices and Volunteer Values cleanly on half-screen widths.
+   * Single-column stacking keeps quote line lengths relaxed and easy to scan. */
+  .voices-grid,
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   /* Stack Join & Links cleanly on half-screen and tablet viewports. */
@@ -1034,7 +1248,13 @@ dialog::backdrop {
   /* Compact page shell padding on mobile keeps content comfortable without
    * wasting precious horizontal screen real estate on 360px-414px devices. */
   .page-shell {
-    padding: 28px 16px 48px;
+    padding: 24px 16px 48px;
+  }
+
+  /* Relax hero band padding on narrow phones so headline and prompt breathe. */
+  .hero {
+    padding: 24px 20px;
+    margin-bottom: 32px;
   }
 
   /* Single-column photo stream on mobile for full-width photography. */

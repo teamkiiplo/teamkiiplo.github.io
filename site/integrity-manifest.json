@@ -30,36 +30,36 @@
       "integrity": "sha384-+XfTpNwrIx2FrAWzxJZev84gFzj+wMvICueVKcTM6PPXDNQxY2fZCUF0rWG92Ujf"
     },
     "assets/kiiplo-real-01-soft-cheese.jpg": {
-      "bytes": 9222,
-      "integrity": "sha384-W8bEdw1r5xMPIYDE6iMgduKd3AX3qW/KWwvfIrvE2rjW2CMVMBIjU7S1LiOlrO8X"
+      "bytes": 156804,
+      "integrity": "sha384-5ZUZABoSWGyVD1bVZ8NEKm23ijTw0PLYAzidM1+w5UKiTZLPd0H8Y+lveDbHOkuQ"
     },
     "assets/kiiplo-real-02-french-fries.jpg": {
-      "bytes": 10146,
-      "integrity": "sha384-TMoXh8v6K1eXqcj7udtEUqb47j6XI1uf52Hwa1LzwFo5CONajhvnl8mA6clqKhb3"
+      "bytes": 61970,
+      "integrity": "sha384-kHA4XZRrgutAeJBqvRpVqVnAZa7K4e0SpXeEXh5bmt/2l53w2wIdaCMNPbf1fpJK"
     },
     "assets/kiiplo-real-03-pizza-prep.jpg": {
-      "bytes": 23438,
-      "integrity": "sha384-uWGvA9GLb/fjuLajxbzBrFv76W3wA7hWxQmYwhlyf0MaUbpwk3ZQg8spGthKW4fY"
+      "bytes": 194494,
+      "integrity": "sha384-DUnQvprlOGNFSeCsECKmgYZ7/vULXilbFfYKA6+XhChbVQlAhhMqvFBJWWf8Uitf"
     },
     "assets/kiiplo-real-04-handmade-uk.jpg": {
-      "bytes": 11697,
-      "integrity": "sha384-S1qKD0hpoY8VNXG9DGY68vjZJjNBIJL9e2seJFTn3BUZewcp05AeVIDb9dkQgCC5"
+      "bytes": 219163,
+      "integrity": "sha384-m1LJrNPHRAl2wg+ypkA1zHPhIdJr0uFIuP3Mtj7rhAXHvt62OI07s4zmB3GRnqm+"
     },
     "assets/kiiplo-real-05-indefinite-use.jpg": {
-      "bytes": 10964,
-      "integrity": "sha384-PSwM0Qi3u7XsjrjVJlcGkBe+rA+uQ2hJUI6irzjHJIqM/QSpLOq0uxLWUPsjc/rR"
+      "bytes": 211184,
+      "integrity": "sha384-LB3e0LlakwvYSgTSBr5vxPDAnz067yrB9gXcTlQNmm87NZs/1aACmewUHo3qgMk0"
     },
     "assets/kiiplo-real-06-field-demo.jpg": {
-      "bytes": 11095,
-      "integrity": "sha384-yK2tG7YEGEVL5EMtDMihBjGWjNKFauu61wBpJMsVDBVFn0bOb/v64hdxyP/RRPjm"
+      "bytes": 247319,
+      "integrity": "sha384-1ltTtE9l+iszzIkMKsGKcpBNoQUtn9pMPT3bUqKX7a23CcdHTkWNUNJnY26soXfn"
     },
     "data/kiiplo_catalog.json": {
       "bytes": 10216,
       "integrity": "sha384-wrurA5WKBzWdwX4Mjjfn25avLm8KrQBQVShCbX3E8tdiA77T65Zbo9HXDjrfgK2I"
     },
     "styles.css": {
-      "bytes": 31086,
-      "integrity": "sha384-G+nH2We3rqac08V8IP5wS9e0DgjtkHzwPnzmuPpZBDr73DK200ei0ErbKKg69gjv"
+      "bytes": 38925,
+      "integrity": "sha384-JJ/wfFP5kWCAj8BIibUSOI1XsUmPNh6rHiDIN7/gHycuoimRmKiFkxrUI8YWvoAa"
     }
   },
   "schema": "team-kiiplo-sri-manifest/v1"
