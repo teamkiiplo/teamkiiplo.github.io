@@ -6,7 +6,7 @@
  * PURPOSE:        Main controller for the Team Kiiplo v3 calm, warm community
  *                 portal. Manages sunlit-paper / gentle-night theme switching,
  *                 tabbed navigation with conditional Back history, the subtle
- *                 Surprise Me prompt, the 6-photo real Kiiplo gallery + native
+ *                 Surprise Me prompt, the 9-photo real Kiiplo gallery + native
  *                 <dialog> lightbox, the cozy Share a Use report builder, the
  *                 HR handbook index, the Zero-PII-at-Rest contact intake form,
  *                 official links directory, and Cookies & Privacy dialog.
@@ -40,52 +40,52 @@
    */
   const RANDOM_USES: readonly RandomUseEntry[] = [
     {
-      // Real field footage entry #1 from Prof. Eaplo's YouTube Shorts.
-      label: "Soft Cheese Protocol",
-      tag: "@kiiplobyeaplo",
-      note: "Glides through delicate cheese boards with calm East London precision.",
-    },
-    {
-      // Real field footage entry #2 from Prof. Eaplo's YouTube Shorts.
-      label: "Friday Fry Duty",
-      tag: "@kiiplobyeaplo",
-      note: "Steady hands and golden-crisp kitchen poise beside the fryer.",
-    },
-    {
-      // Real field footage entry #3 from Prof. Eaplo's YouTube Shorts.
-      label: "Pizza Night Readiness",
-      tag: "@kiiplobyeaplo",
-      note: "From dough bench to final slice without ever breaking character.",
-    },
-    {
-      // Verified hashtag mission from Prof. Eaplo's handmade-in-UK showcase.
-      label: "Supermarket #trolleyhack",
+      // Everyday supermarket utility from Prof. Eaplo's YouTube Shorts.
+      label: "Shopping Trolley Hack",
       tag: "#trolleyhack",
-      note: "Unlocks everyday shopping trolley missions straight from your pocket.",
+      note: "Unlocks supermarket trolleys in seconds when you forgot a coin.",
     },
     {
-      // Verified kitchen rescue hashtag from official community field demos.
-      label: "Kitchen #detergentscraper",
-      tag: "#detergentscraper",
-      note: "Rescues stubborn dish duty with calm, methodical composure.",
-    },
-    {
-      // Verified creative studio hashtag from Prof. Eaplo's indefinite-use demo.
-      label: "Studio #guitarpickholder",
+      // Musician gear organization from Prof. Eaplo's creative Shorts.
+      label: "Guitar Pick Holder",
       tag: "#guitarpickholder",
-      note: "Keeps your favorite guitar picks staged and ready for the next riff.",
+      note: "Keeps your favorite guitar pick staged and ready between jams.",
     },
     {
-      // Verified desktop organization hashtag from official Shorts archive.
-      label: "Desk #todolistholder",
+      // Desktop productivity clip from official East London field demos.
+      label: "To-Do List Holder",
       tag: "#todolistholder",
-      note: "Holds your daily checklist upright so priorities never wander off.",
+      note: "Holds your daily checklist upright on your desk so priorities stay visible.",
+    },
+    {
+      // Household laundry room helper from Prof. Eaplo's utility showcase.
+      label: "Detergent Scraper",
+      tag: "#detergentscraper",
+      note: "Gets every last bit out of the laundry tray with zero waste.",
+    },
+    {
+      // Practical household utility around UK outlets and tight spaces.
+      label: "Wall Socket Helper",
+      tag: "@kiiplobyeaplo",
+      note: "Handy around UK wall outlets and tight household spots in seconds.",
     },
     {
       // Official HR Field Observation #003 for volunteer workstation morale.
       label: "Desk Morale Anchor",
       tag: "HR Verified",
       note: "Quiet executive presence beside your keyboard that calms inbox panic.",
+    },
+    {
+      // Studio clip keeping spare guitar picks out of couch cushions.
+      label: "Studio Pick Clip",
+      tag: "#pickholder",
+      note: "A clean, reliable clip for musicians tired of losing picks mid-session.",
+    },
+    {
+      // Everyday pocket and keychain carry for errands and workshop tasks.
+      label: "Workshop Pocket Carry",
+      tag: "@kiiplobyeaplo",
+      note: "Small enough for a keychain, ready for whatever Tuesday throws at you.",
     },
   ];
 
@@ -415,8 +415,8 @@
   }
 
   // --------------------------------------------------------------------------
-  // 6. Tab 1: Photos (6 Real Kiiplo Photos + Clean Native <dialog> Lightbox)
-  //    Displays only Prof. Eaplo's 6 real photographs with zero HUD clutter.
+  // 6. Tab 1: Photos (9 Real Kiiplo Photos + Clean Native <dialog> Lightbox)
+  //    Displays only Prof. Eaplo's 9 real photographs with zero HUD clutter.
   // --------------------------------------------------------------------------
 
   /**
@@ -441,7 +441,7 @@
   }
 
   /**
-   * Render the clean 3-column grid of the 6 real Kiiplo photos using pure DOM
+   * Render the clean 3-column grid of the 9 real Kiiplo photos using pure DOM
    * creation (zero innerHTML). Each card shows only a 4:3 photo, title, and note.
    */
   function renderPhotoGrid(): void {
@@ -450,7 +450,7 @@
       return;
     }
 
-    // Isolate the 6 real Kiiplo photos from Prof. Eaplo for a calm, real grid.
+    // Isolate the 9 real Kiiplo photos from Prof. Eaplo for a calm, real grid.
     const realPhotos = catalogData.gallery.filter(isRealPhoto);
     grid.replaceChildren();
 
@@ -1833,7 +1833,7 @@
       const parsed = (await response.json()) as KiiploCatalog;
       catalogData = parsed;
 
-      // Hydrate the 6 real Kiiplo photos, HR handbook index, and official links.
+      // Hydrate the 9 real Kiiplo photos, HR handbook index, and official links.
       renderPhotoGrid();
       renderHrDocIndex();
       renderOfficialLinks();

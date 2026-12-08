@@ -2,8 +2,8 @@
   "algorithm": "sha384",
   "files": {
     "app.js": {
-      "bytes": 80579,
-      "integrity": "sha384-lJ73IwHYT2oHM+Z6y7r17T920hTdqR18VRRipPZDrY5E3WEtCqIZ9TRxEo/QLwJp"
+      "bytes": 80549,
+      "integrity": "sha384-MR3zglbyxyOMWORGXUbezqcWvzDCiiskfPuiqY/XmYkL0PgY4LM7SEOidw8s1Ti4"
     },
     "assets/kiiplo-01-pizza-protocol.svg": {
       "bytes": 5304,
@@ -53,9 +53,45 @@
       "bytes": 247319,
       "integrity": "sha384-1ltTtE9l+iszzIkMKsGKcpBNoQUtn9pMPT3bUqKX7a23CcdHTkWNUNJnY26soXfn"
     },
+    "assets/kiiplo-real-detergent-scraper.jpg": {
+      "bytes": 196814,
+      "integrity": "sha384-1ju2cG0IIBaQNzcpJiE4s5N64Eiy57cyu164ENrr2WH/Dt30NmmMtwf5kQK48aFs"
+    },
+    "assets/kiiplo-real-guitar-pick.jpg": {
+      "bytes": 383502,
+      "integrity": "sha384-fCPiQeAlRhn1h43+LZw3eI+lSqHXCHoCXLlJn0BYR2EkcDZTRgvhPPflT9WeRo40"
+    },
+    "assets/kiiplo-real-pick-holder.jpg": {
+      "bytes": 418257,
+      "integrity": "sha384-oomloNPkb6qdXohnZtw9k0cGwoEM9JetOriJH1wFd9ecDGOStdXw2Uu89Qux5Qp9"
+    },
+    "assets/kiiplo-real-pizza.jpg": {
+      "bytes": 194494,
+      "integrity": "sha384-DUnQvprlOGNFSeCsECKmgYZ7/vULXilbFfYKA6+XhChbVQlAhhMqvFBJWWf8Uitf"
+    },
+    "assets/kiiplo-real-todo-holder.jpg": {
+      "bytes": 251073,
+      "integrity": "sha384-SDLX6hAPbVqvY2WfJj7MYOfyPPuQ51MGvz+ZYy1vzRr1gG1GTTjyZ2p0CbZBUae3"
+    },
+    "assets/kiiplo-real-trolley-01.jpg": {
+      "bytes": 252739,
+      "integrity": "sha384-5ld0t8SGTBS1bDx2a8K4AIBM4595HXr8tmQL8xPrk7IAqjiFlc50oiV2RtiItlWM"
+    },
+    "assets/kiiplo-real-trolley-02.jpg": {
+      "bytes": 96515,
+      "integrity": "sha384-XD0vT/INJgTEe6KUIMxt2uoH+kpnKKK3o7//zvQZBVNhDsJpBA6iTMSWmVXkRied"
+    },
+    "assets/kiiplo-real-trolley-03.jpg": {
+      "bytes": 382304,
+      "integrity": "sha384-shX+rtrOGLxrwrdfNMY+haMcH2NjUwbENMoqTU1qeoa8hfkdxzIiWuFI65XS7XLx"
+    },
+    "assets/kiiplo-real-uk-plug.jpg": {
+      "bytes": 247319,
+      "integrity": "sha384-1ltTtE9l+iszzIkMKsGKcpBNoQUtn9pMPT3bUqKX7a23CcdHTkWNUNJnY26soXfn"
+    },
     "data/kiiplo_catalog.json": {
-      "bytes": 10216,
-      "integrity": "sha384-wrurA5WKBzWdwX4Mjjfn25avLm8KrQBQVShCbX3E8tdiA77T65Zbo9HXDjrfgK2I"
+      "bytes": 12276,
+      "integrity": "sha384-9UYXQixCLja1AAD877WKAkHGombKDkhLvQYMjQEquABqkP2ndqNfovr1ocWrU+8H"
     },
     "styles.css": {
       "bytes": 45327,
