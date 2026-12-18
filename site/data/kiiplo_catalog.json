@@ -98,6 +98,18 @@
   ],
   "gallery": [
     {
+      "id": "kiiplo-yt-JQTxVeG3oyE",
+      "title": "Kiiplo Field Demo",
+      "category": "Everyday",
+      "image_path": "./assets/kiiplo-yt-JQTxVeG3oyE.jpg",
+      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Kiiplo Field Demo.",
+      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Kiiplo Field Demo. Shared on 2026-11-25.",
+      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
+      "difficulty": "Effortless",
+      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
+      "source_url": "https://www.youtube.com/shorts/JQTxVeG3oyE"
+    },
+    {
       "id": "kiiplo-yt-7tzL7x6bBSw",
       "title": "Kiiplo Field Demo",
       "category": "Everyday",
@@ -228,18 +240,6 @@
       "difficulty": "Effortless",
       "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
       "source_url": "https://www.youtube.com/shorts/IsQkpqSFZ9I"
-    },
-    {
-      "id": "kiiplo-yt-vdneDMyennA",
-      "title": "Kiiplo Field Demo",
-      "category": "Everyday",
-      "image_path": "./assets/kiiplo-yt-vdneDMyennA.jpg",
-      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Kiiplo Field Demo.",
-      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Kiiplo Field Demo. Shared on 2026-11-25.",
-      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
-      "difficulty": "Effortless",
-      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
-      "source_url": "https://www.youtube.com/shorts/vdneDMyennA"
     }
   ],
   "hr_documents": [
