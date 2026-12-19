@@ -98,6 +98,30 @@
   ],
   "gallery": [
     {
+      "id": "kiiplo-yt-Q5UnACO6-So",
+      "title": "Its only limitation is your imagination",
+      "category": "Everyday",
+      "image_path": "./assets/kiiplo-yt-Q5UnACO6-So.jpg",
+      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Its only limitation is your imagination.",
+      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Its only limitation is your imagination. Shared on 2026-12-19.",
+      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
+      "difficulty": "Effortless",
+      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
+      "source_url": "https://www.youtube.com/shorts/Q5UnACO6-So"
+    },
+    {
+      "id": "kiiplo-yt-zQm0X7kXwWM",
+      "title": "Kiiplo Field Demo",
+      "category": "Everyday",
+      "image_path": "./assets/kiiplo-yt-zQm0X7kXwWM.jpg",
+      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Kiiplo Field Demo.",
+      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Kiiplo Field Demo. Shared on 2026-11-26.",
+      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
+      "difficulty": "Effortless",
+      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
+      "source_url": "https://www.youtube.com/shorts/zQm0X7kXwWM"
+    },
+    {
       "id": "kiiplo-yt-qN83qQqaing",
       "title": "Kiiplo Field Demo",
       "category": "Everyday",
@@ -216,30 +240,6 @@
       "difficulty": "Effortless",
       "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
       "source_url": "https://www.youtube.com/shorts/pazSgVmPpXA"
-    },
-    {
-      "id": "kiiplo-yt-0ykPjnA5GoI",
-      "title": "Kiiplo Field Demo",
-      "category": "Everyday",
-      "image_path": "./assets/kiiplo-yt-0ykPjnA5GoI.jpg",
-      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Kiiplo Field Demo.",
-      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Kiiplo Field Demo. Shared on 2026-11-26.",
-      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
-      "difficulty": "Effortless",
-      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
-      "source_url": "https://www.youtube.com/shorts/0ykPjnA5GoI"
-    },
-    {
-      "id": "kiiplo-yt-jsyGR57e0l4",
-      "title": "How to cook French fries",
-      "category": "Culinary",
-      "image_path": "./assets/kiiplo-yt-jsyGR57e0l4.jpg",
-      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: How to cook French fries.",
-      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: How to cook French fries. Shared on 2026-12-03.",
-      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
-      "difficulty": "Effortless",
-      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
-      "source_url": "https://www.youtube.com/shorts/jsyGR57e0l4"
     }
   ],
   "hr_documents": [
