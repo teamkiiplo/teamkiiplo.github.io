@@ -12,7 +12,7 @@
       "Official TikTok & Threads (@kiiplo.eaplo)",
       "Handmade in London, UK (£4.95 pre-order)"
     ],
-    "last_updated": "2026-12-19"
+    "last_updated": "2026-12-20"
   },
   "contacts": {
     "hr_email": "TBD",
@@ -97,6 +97,30 @@
     }
   ],
   "gallery": [
+    {
+      "id": "kiiplo-yt-pzoV2dNGNq4",
+      "title": "How to eat soft cheese",
+      "category": "Culinary",
+      "image_path": "./assets/kiiplo-yt-pzoV2dNGNq4.jpg",
+      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: How to eat soft cheese.",
+      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: How to eat soft cheese. Shared on 2026-12-07.",
+      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
+      "difficulty": "Effortless",
+      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
+      "source_url": "https://www.youtube.com/shorts/pzoV2dNGNq4"
+    },
+    {
+      "id": "kiiplo-yt-pazSgVmPpXA",
+      "title": "How to prepare a pizza",
+      "category": "Culinary",
+      "image_path": "./assets/kiiplo-yt-pazSgVmPpXA.jpg",
+      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: How to prepare a pizza.",
+      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: How to prepare a pizza. Shared on 2026-12-02.",
+      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
+      "difficulty": "Effortless",
+      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
+      "source_url": "https://www.youtube.com/shorts/pazSgVmPpXA"
+    },
     {
       "id": "kiiplo-yt-jsyGR57e0l4",
       "title": "How to cook French fries",
@@ -216,30 +240,6 @@
       "difficulty": "Effortless",
       "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
       "source_url": "https://www.youtube.com/shorts/A-thUGnhFNc"
-    },
-    {
-      "id": "kiiplo-yt-FR2TlJlj02o",
-      "title": "Kiiplo Field Demo",
-      "category": "Everyday",
-      "image_path": "./assets/kiiplo-yt-FR2TlJlj02o.jpg",
-      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Kiiplo Field Demo.",
-      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Kiiplo Field Demo. Shared on 2026-11-25.",
-      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
-      "difficulty": "Effortless",
-      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
-      "source_url": "https://www.youtube.com/shorts/FR2TlJlj02o"
-    },
-    {
-      "id": "kiiplo-yt-ESz5p2QE2n4",
-      "title": "Kiiplo Field Demo",
-      "category": "Everyday",
-      "image_path": "./assets/kiiplo-yt-ESz5p2QE2n4.jpg",
-      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Kiiplo Field Demo.",
-      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Kiiplo Field Demo. Shared on 2026-11-25.",
-      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
-      "difficulty": "Effortless",
-      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
-      "source_url": "https://www.youtube.com/shorts/ESz5p2QE2n4"
     }
   ],
   "hr_documents": [
