@@ -98,6 +98,18 @@
   ],
   "gallery": [
     {
+      "id": "kiiplo-yt-o8K2opS4-Js",
+      "title": "By Prof. Eaplo. \"Its limitation is your imagination!\"",
+      "category": "Everyday",
+      "image_path": "./assets/kiiplo-yt-o8K2opS4-Js.jpg",
+      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: By Prof. Eaplo. \"Its limitation is your imagination!\".",
+      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: By Prof. Eaplo. \"Its limitation is your imagination!\". Shared on 2026-12-22.",
+      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
+      "difficulty": "Effortless",
+      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
+      "source_url": "https://www.youtube.com/shorts/o8K2opS4-Js"
+    },
+    {
       "id": "kiiplo-yt-IsQkpqSFZ9I",
       "title": "Kiiplo Field Demo",
       "category": "Everyday",
@@ -228,18 +240,6 @@
       "difficulty": "Effortless",
       "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
       "source_url": "https://www.youtube.com/shorts/Kl0IzRQl5vw"
-    },
-    {
-      "id": "kiiplo-yt-2dOcaWSULjQ",
-      "title": "By Prof. Eaplo. \"Its limitation is your imagination!\"",
-      "category": "Everyday",
-      "image_path": "./assets/kiiplo-yt-2dOcaWSULjQ.jpg",
-      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: By Prof. Eaplo. \"Its limitation is your imagination!\".",
-      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: By Prof. Eaplo. \"Its limitation is your imagination!\". Shared on 2026-12-22.",
-      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
-      "difficulty": "Effortless",
-      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
-      "source_url": "https://www.youtube.com/shorts/2dOcaWSULjQ"
     }
   ],
   "hr_documents": [
