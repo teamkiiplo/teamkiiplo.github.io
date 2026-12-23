@@ -12,7 +12,7 @@
       "Official TikTok & Threads (@kiiplo.eaplo)",
       "Handmade in London, UK (£4.95 pre-order)"
     ],
-    "last_updated": "2026-12-22"
+    "last_updated": "2026-12-23"
   },
   "contacts": {
     "hr_email": "TBD",
@@ -97,6 +97,18 @@
     }
   ],
   "gallery": [
+    {
+      "id": "kiiplo-yt-IsQkpqSFZ9I",
+      "title": "Kiiplo Field Demo",
+      "category": "Everyday",
+      "image_path": "./assets/kiiplo-yt-IsQkpqSFZ9I.jpg",
+      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Kiiplo Field Demo.",
+      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Kiiplo Field Demo. Shared on 2026-12-16.",
+      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
+      "difficulty": "Effortless",
+      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
+      "source_url": "https://www.youtube.com/shorts/IsQkpqSFZ9I"
+    },
     {
       "id": "kiiplo-yt-Q5UnACO6-So",
       "title": "Its only limitation is your imagination",
@@ -228,18 +240,6 @@
       "difficulty": "Effortless",
       "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
       "source_url": "https://www.youtube.com/shorts/2dOcaWSULjQ"
-    },
-    {
-      "id": "kiiplo-yt-o8K2opS4-Js",
-      "title": "By Prof. Eaplo. \"Its limitation is your imagination!\"",
-      "category": "Everyday",
-      "image_path": "./assets/kiiplo-yt-o8K2opS4-Js.jpg",
-      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: By Prof. Eaplo. \"Its limitation is your imagination!\".",
-      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: By Prof. Eaplo. \"Its limitation is your imagination!\". Shared on 2026-12-22.",
-      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
-      "difficulty": "Effortless",
-      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
-      "source_url": "https://www.youtube.com/shorts/o8K2opS4-Js"
     }
   ],
   "hr_documents": [
