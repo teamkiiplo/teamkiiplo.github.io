@@ -12,7 +12,7 @@
       "Official TikTok & Threads (@kiiplo.eaplo)",
       "Handmade in London, UK (£4.95 pre-order)"
     ],
-    "last_updated": "2026-12-25"
+    "last_updated": "2026-12-26"
   },
   "contacts": {
     "hr_email": "TBD",
@@ -97,6 +97,18 @@
     }
   ],
   "gallery": [
+    {
+      "id": "kiiplo-yt-T2_fUZY-ZqA",
+      "title": "By Prof. Eaplo. \"Its limitation is your imagination!\"",
+      "category": "Everyday",
+      "image_path": "./assets/kiiplo-yt-T2_fUZY-ZqA.jpg",
+      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: By Prof. Eaplo. \"Its limitation is your imagination!\".",
+      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: By Prof. Eaplo. \"Its limitation is your imagination!\". Shared on 2026-12-22.",
+      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
+      "difficulty": "Effortless",
+      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
+      "source_url": "https://www.youtube.com/shorts/T2_fUZY-ZqA"
+    },
     {
       "id": "kiiplo-yt-FKzd9abkPSo",
       "title": "By Prof. Eaplo. \"Its limitation is your imagination!\"",
@@ -228,18 +240,6 @@
       "difficulty": "Effortless",
       "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
       "source_url": "https://www.youtube.com/shorts/zQm0X7kXwWM"
-    },
-    {
-      "id": "kiiplo-yt-qN83qQqaing",
-      "title": "Kiiplo Field Demo",
-      "category": "Everyday",
-      "image_path": "./assets/kiiplo-yt-qN83qQqaing.jpg",
-      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Kiiplo Field Demo.",
-      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Kiiplo Field Demo. Shared on 2026-11-26.",
-      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
-      "difficulty": "Effortless",
-      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
-      "source_url": "https://www.youtube.com/shorts/qN83qQqaing"
     }
   ],
   "hr_documents": [
