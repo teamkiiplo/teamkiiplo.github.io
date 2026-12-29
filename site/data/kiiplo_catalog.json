@@ -98,6 +98,18 @@
   ],
   "gallery": [
     {
+      "id": "kiiplo-yt-Q5UnACO6-So",
+      "title": "Its only limitation is your imagination",
+      "category": "Everyday",
+      "image_path": "./assets/kiiplo-yt-Q5UnACO6-So.jpg",
+      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Its only limitation is your imagination.",
+      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Its only limitation is your imagination. Shared on 2026-12-19.",
+      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
+      "difficulty": "Effortless",
+      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
+      "source_url": "https://www.youtube.com/shorts/Q5UnACO6-So"
+    },
+    {
       "id": "kiiplo-yt-pzoV2dNGNq4",
       "title": "How to eat soft cheese",
       "category": "Culinary",
@@ -228,18 +240,6 @@
       "difficulty": "Effortless",
       "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
       "source_url": "https://www.youtube.com/shorts/o8K2opS4-Js"
-    },
-    {
-      "id": "kiiplo-yt-IsQkpqSFZ9I",
-      "title": "Kiiplo Field Demo",
-      "category": "Everyday",
-      "image_path": "./assets/kiiplo-yt-IsQkpqSFZ9I.jpg",
-      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Kiiplo Field Demo.",
-      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Kiiplo Field Demo. Shared on 2026-12-16.",
-      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
-      "difficulty": "Effortless",
-      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
-      "source_url": "https://www.youtube.com/shorts/IsQkpqSFZ9I"
     }
   ],
   "hr_documents": [
