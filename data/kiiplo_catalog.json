@@ -12,7 +12,7 @@
       "Official TikTok & Threads (@kiiplo.eaplo)",
       "Handmade in London, UK (£4.95 pre-order)"
     ],
-    "last_updated": "2026-12-28"
+    "last_updated": "2026-12-29"
   },
   "contacts": {
     "hr_email": "TBD",
@@ -97,6 +97,18 @@
     }
   ],
   "gallery": [
+    {
+      "id": "kiiplo-yt-pzoV2dNGNq4",
+      "title": "How to eat soft cheese",
+      "category": "Culinary",
+      "image_path": "./assets/kiiplo-yt-pzoV2dNGNq4.jpg",
+      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: How to eat soft cheese.",
+      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: How to eat soft cheese. Shared on 2026-12-07.",
+      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
+      "difficulty": "Effortless",
+      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
+      "source_url": "https://www.youtube.com/shorts/pzoV2dNGNq4"
+    },
     {
       "id": "kiiplo-yt-jsyGR57e0l4",
       "title": "How to cook French fries",
@@ -228,18 +240,6 @@
       "difficulty": "Effortless",
       "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
       "source_url": "https://www.youtube.com/shorts/IsQkpqSFZ9I"
-    },
-    {
-      "id": "kiiplo-yt-Q5UnACO6-So",
-      "title": "Its only limitation is your imagination",
-      "category": "Everyday",
-      "image_path": "./assets/kiiplo-yt-Q5UnACO6-So.jpg",
-      "image_alt": "Photo from Prof. Eaplo's YouTube Short showing a Kiiplo in action: Its only limitation is your imagination.",
-      "what_it_does": "Prof. Eaplo demonstrates another real Kiiplo moment: Its only limitation is your imagination. Shared on 2026-12-19.",
-      "verified_by": "Prof. Eaplo (@kiiplobyeaplo)",
-      "difficulty": "Effortless",
-      "community_prompt": "Tried this with your Kiiplo? Share your own twist with the team.",
-      "source_url": "https://www.youtube.com/shorts/Q5UnACO6-So"
     }
   ],
   "hr_documents": [
