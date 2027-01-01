@@ -161,6 +161,10 @@
       "bytes": 107040,
       "integrity": "sha384-yl2/MSNk9GqUO3I9LjIEgirCYDa5y2EqFioeDnz4xCXjlMc+ryKPGXAickeSqW39"
     },
+    "assets/kiiplo-yt-oSINVLxQ0is.jpg": {
+      "bytes": 32068,
+      "integrity": "sha384-CcfoiWM7nvhG0w2Dkko4tLUTHFZeLxdRuNV8GfE/vfS4IG+17ZWKX0bPeWjdASVm"
+    },
     "assets/kiiplo-yt-pazSgVmPpXA.jpg": {
       "bytes": 194494,
       "integrity": "sha384-DUnQvprlOGNFSeCsECKmgYZ7/vULXilbFfYKA6+XhChbVQlAhhMqvFBJWWf8Uitf"
@@ -182,8 +186,8 @@
       "integrity": "sha384-m1LJrNPHRAl2wg+ypkA1zHPhIdJr0uFIuP3Mtj7rhAXHvt62OI07s4zmB3GRnqm+"
     },
     "data/kiiplo_catalog.json": {
-      "bytes": 14935,
-      "integrity": "sha384-4mb0w9u8J3pQxBALFm7I1bT9mIUuEVycw+koWWFZQDNdBR4u7FpgTR8FvUm1shZV"
+      "bytes": 14977,
+      "integrity": "sha384-TydMV9ioWJwmjHzrYIxIrLKnyjbu2C0qwM7aCXekppLmzcj9wXY6qA891pR7OmH5"
     },
     "styles.css": {
       "bytes": 45327,
